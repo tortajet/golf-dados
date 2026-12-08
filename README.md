@@ -21,3 +21,7 @@ Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 | Amarillo | 9, 9, 10, 10, 11, 11 |
 | Rojo | 9, 10, 10, 11, 11, 12 |
 | Violeta fuerte | 10, 10, 11, 12, 13, 14 |
+
+## Cartas de habilidad
+
+Las 21 cartas de habilidad, el draft "elige 2 y pasa" y la composición del mazo (89 cartas) están en [`cartas.md`](cartas.md). Los mismos datos, en formato para código, están en [`cartas.json`](cartas.json).
