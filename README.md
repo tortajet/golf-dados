@@ -9,6 +9,7 @@ Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 - Carta "Cambio de grado": un dado sube o baja un grado en la escalera.
 - Vista en hexágonos o en una mesa a escala en centímetros (2 cm por punto de dado).
 - Distribución exacta de distancias para cada combinación de dados.
+- Minijuego del green: fieltro con caídas, apunte a ojo y porcentaje de putts que entran con cada dado.
 
 ## Dados (por grado)
 
@@ -24,4 +25,8 @@ Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 
 ## Cartas de habilidad
 
-Las 21 cartas de habilidad, el draft "elige 2 y pasa" y la composición del mazo (89 cartas) están en [`cartas.md`](cartas.md). Los mismos datos, en formato para código, están en [`cartas.json`](cartas.json).
+Las 24 cartas de habilidad, el draft "elige 2 y pasa" y la composición del mazo (98 cartas) están en [`cartas.md`](cartas.md). Los mismos datos, en formato para código, están en [`cartas.json`](cartas.json).
+
+## El green
+
+El minijuego de putt (fieltro aparte, un dado de cualquier color, caídas y plantillas curvas) está en [`green.md`](green.md).

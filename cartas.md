@@ -1,6 +1,6 @@
 # Cartas de habilidad
 
-Mazo de 89 cartas: 21 habilidades distintas, con copias según su frecuencia. Los datos de este documento también están en [`cartas.json`](cartas.json).
+Mazo de 98 cartas: 24 habilidades distintas, con copias según su frecuencia. Los datos de este documento también están en [`cartas.json`](cartas.json).
 
 ## Reglas generales
 
@@ -8,6 +8,7 @@ Mazo de 89 cartas: 21 habilidades distintas, con copias según su frecuencia. Lo
   - **Preparación:** antes de tirar los dados.
   - **Reacción:** después de tirar, antes de mover la bola.
   - **Aterrizaje:** cuando la bola cae o termina de rodar.
+  - **Green:** en el minijuego de putt (ver [`green.md`](green.md)).
 - **Coste.** Las cartas cuestan 1 o 2. Se pueden jugar cartas por un coste total de 2 en cada tiro. Una carta de coste 2 ocupa el tiro entero y no se combina con ninguna otra.
 - **Copias.** No se pueden jugar dos cartas iguales en el mismo tiro.
 - **Cartas ocultas.** Las cartas elegidas en el draft se guardan boca abajo hasta que se juegan.
@@ -78,15 +79,23 @@ Varias cartas dependen de estas reglas:
 | 20 | **Pendiente a favor** | Desplazas la posición final 1 punto (2 cm) en cualquier dirección. | 1 | 3 |
 | 21 | **Salvada en la orilla** | Si la bola acaba en el agua, la dejas en la orilla más cercana sin penalización. | 2 | 2 |
 
+### Green (minijuego de putt)
+
+| # | Carta | Efecto | Coste | Copias |
+|---|---|---|---|---|
+| 22 | **Leer la caída** | Puedes colocar la plantilla antes de apuntar: es la única forma de medir en el green. | 1 | 3 |
+| 23 | **Ojo de caddie** | Mides la distancia al hoyo antes de elegir el dado. | 1 | 3 |
+| 24 | **Putt firme** | La bola entra aunque le queden 3–4 puntos al pasar por el hoyo. | 1 | 3 |
+
 ## Composición del mazo
 
 | Frecuencia | Copias | Cartas | Total |
 |---|---|---|---|
 | Común | ×6 | Leer el viento, Juego desde el rough, Segunda oportunidad, Ajuste fino, Bote afortunado | 30 |
 | Normal | ×5 | Swing seguro, Mordida, Bump & run, Caddie, Cambio de grado, Medio swing, Freno en seco | 35 |
-| Especial | ×3 | Golpe perfecto, Stinger, Moldear el golpe, Bola alta, Cambio de tramo, Pendiente a favor | 18 |
+| Especial | ×3 | Golpe perfecto, Stinger, Moldear el golpe, Bola alta, Cambio de tramo, Pendiente a favor, Leer la caída, Ojo de caddie, Putt firme | 27 |
 | Rara | ×2 | Brazo fuerte, Mulligan, Salvada en la orilla | 6 |
-| | | **21 cartas distintas** | **89** |
+| | | **24 cartas distintas** | **98** |
 
 Un par 5 con 6 jugadores reparte 72 cartas, así que siempre quedan cartas fuera del draft.
 
@@ -96,5 +105,4 @@ Violeta → Azul → Verde → Blanco → Amarillo → Rojo → Violeta fuerte
 
 ## Pendiente
 
-- Cartas para el putt (por ejemplo "Leer la caída" o "Putt firme"), cuando esté diseñado el juego en el green.
 - Medir el valor de cada carta con el simulador y revisar costes y copias.

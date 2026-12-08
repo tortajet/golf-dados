@@ -1,5 +1,5 @@
 {
-  "total_cartas": 89,
+  "total_cartas": 98,
   "cartas": [
     {
       "id": "golpe-perfecto",
@@ -189,6 +189,33 @@
       "coste": 2,
       "copias": 2,
       "frecuencia": "rara"
+    },
+    {
+      "id": "leer-la-caida",
+      "nombre": "Leer la caída",
+      "momento": "green",
+      "efecto": "Puedes colocar la plantilla antes de apuntar: es la única forma de medir en el green.",
+      "coste": 1,
+      "copias": 3,
+      "frecuencia": "especial"
+    },
+    {
+      "id": "ojo-de-caddie",
+      "nombre": "Ojo de caddie",
+      "momento": "green",
+      "efecto": "Mides la distancia al hoyo antes de elegir el dado.",
+      "coste": 1,
+      "copias": 3,
+      "frecuencia": "especial"
+    },
+    {
+      "id": "putt-firme",
+      "nombre": "Putt firme",
+      "momento": "green",
+      "efecto": "La bola entra aunque le queden 3–4 puntos al pasar por el hoyo.",
+      "coste": 1,
+      "copias": 3,
+      "frecuencia": "especial"
     }
   ]
 }
