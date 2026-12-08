@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador golf a dados</title>
+<meta name="claude:search" content="Simulador de golpes para un juego de mesa de golf con dados de colores. Eliges palo, asignas cada dado al golpe, al vuelo o al rebote, fijas efecto y viento, y ves la trayectoria sobre un hoyo con rejilla de hexágonos, el perfil de la parábola y la distribución exacta de distancias. Cada palo limita los colores de dado por tramo. Tiene un modo mesa que dibuja el hoyo a escala sobre una mesa en centímetros. Parecido a un libro de yardas o a una calculadora de probabilidades de dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a designer's prototyping tool for a board game
+   IDEA a golf yardage book page: the hole drawn from above with a hex grid, notes beside it
+   PICTURE the hole with the live shot path, die badges on each segment, and a side-view parabola
+   COLOUR grass greens for the course, white page, flag red as the one accent; dice keep their own colours
+   TYPE Barlow Condensed (scorecard figures) + Barlow
+   LAYOUT laptop: map + result left, controls right; phone: title, map, result, controls */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ef,#0e1711);--ink:light-dark(#13241a,#e6eee4);--mut:light-dark(#566a5d,#9fb3a5);--pan:light-dark(#ffffff,#16241b);--line:light-dark(#d6ddd0,#2a3b2f);--acc:light-dark(#1d6a3d,#86d495);--flag:#e2402e;--wind:light-dark(#dbeefa,#1a3442)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:0 0 4px;text-wrap:balance}
+h2{font:700 30px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px}
+h3{font:600 15px/1.2 Barlow,sans-serif;margin:0 0 6px;color:var(--mut)}
+.lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.top{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.top{grid-template-columns:minmax(0,1fr) 370px}}
+.map{position:relative;aspect-ratio:82/27;border-radius:12px;overflow:hidden;background:#4e8c3c}
+.map svg,.prof svg{position:absolute;inset:0;width:100%;height:100%}
+.prof{position:relative;height:130px;margin-top:10px;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lab{font:600 13px Barlow,sans-serif;fill:#fff;paint-order:stroke;stroke:#1e3b1f;stroke-width:3px}
+.plab{font:500 13px Barlow,sans-serif;fill:var(--mut)}
+.res{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:700px){.res{grid-template-columns:220px minmax(0,1fr)}}
+.big{font:700 clamp(44px,6vw,60px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.sub{color:var(--mut);font-size:15px}
+.note{font-size:14px;margin-top:6px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--flag) 14%,transparent)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tr td:first-child{white-space:nowrap;font-weight:600}
+.die{display:inline-grid;place-items:center;min-width:30px;height:28px;padding:0 5px;border-radius:7px;background:var(--c);color:#fff;font:700 17px "Barlow Condensed",sans-serif}
+.die[data-w="1"]{color:#222;box-shadow:inset 0 0 0 1px #0004}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grp{margin-bottom:14px}
+.segs{display:flex;flex-wrap:wrap;gap:4px}
+.seg{min-height:42px;padding:0 11px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:500 15px Barlow,sans-serif;cursor:pointer}
+.seg:hover{border-color:var(--acc)}
+.seg.on{background:var(--acc);color:var(--pan);border-color:var(--acc)}
+.slot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.slot b{font-weight:600}
+.slot small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.chips{display:flex;gap:5px}
+.chip{width:40px;height:40px;border-radius:9px;background:var(--c);border:2px solid color-mix(in srgb,var(--c) 70%,#000);cursor:pointer;padding:0}
+.chip.on{outline:3px solid var(--ink);outline-offset:2px}
+.chip:disabled{opacity:.2;cursor:not-allowed}
+.chip.ext{border-style:dashed;opacity:.6}
+.chip.ext.on{opacity:1}
+.cl td{white-space:nowrap}
+.cl .dot{margin-right:3px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.go{width:100%;min-height:54px;background:var(--flag);color:#fff;border:0;border-radius:10px;font:700 24px "Barlow Condensed",sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.08)}
+.row2{display:flex;gap:6px;margin-top:8px}
+.row2 .seg{flex:1}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.hist{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line)}
+.hist div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:1px}
+.hx{display:flex;gap:2px;font-size:13px;color:var(--mut)}
+.hx span{flex:1;text-align:center;white-space:nowrap;overflow:visible}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-bottom:14px}
+.stats b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.stats span{font-size:14px;color:var(--mut)}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+#dice input{width:2.9em;font:16px Barlow,sans-serif;padding:5px 2px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
+#dice td{padding:5px 3px}#dice td.n{padding:5px 6px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#dice th{white-space:nowrap}
+.dot{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--c);vertical-align:-3px;margin-right:6px;box-shadow:inset 0 0 0 1px #0003}
+ol{padding-left:1.3em;margin:0}
+li{margin-bottom:6px}
+.btn2{min-height:42px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:500 15px Barlow,sans-serif;cursor:pointer;margin-top:10px}
+.tbar{font-size:14px;color:var(--mut);margin-top:6px}
+.warn{color:var(--flag);font-weight:600}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:15px}
+.dims input{width:4.6em;font:16px Barlow,sans-serif;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.map.mesa{background:transparent;border-radius:0}
+.tlab{font:600 13px Barlow,sans-serif;fill:#fff;paint-order:stroke;stroke:#6e4a2c;stroke-width:3px}
+.fly{stroke-dasharray:1;stroke-dashoffset:1;animation:fly .9s ease-out forwards}
+.late{opacity:0;animation:fade .3s .85s forwards}
+@keyframes fly{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fly{animation:none;stroke-dashoffset:0}.late{animation:none;opacity:1}}
+</style></head><body>
+<div class="band"><div class="wrap">
+<h1>Golf a dados: simulador de golpe</h1>
+<p class="lead">Cada dado es un tramo del golpe: el primero sale del tee, los del medio vuelan y el último rueda. Un punto de dado equivale a 7 m: una casilla en el tablero de hexágonos o 2 cm en la mesa (ajustable). Hoyo de ejemplo: par 5, 504 m.</p>
+<div class="top">
+ <div>
+  <div class="map" id="map"><svg aria-label="Vista aérea del hoyo con la trayectoria del golpe"></svg></div>
+  <div class="prof" id="prof"><svg aria-label="Perfil de la parábola del golpe"></svg></div>
+  <div class="tbar" id="tbar"></div>
+  <div class="res" id="res"></div>
+ </div>
+ <div class="panel">
+  <div class="grp"><h3>Vista</h3><div class="segs" id="mode"></div></div>
+  <div class="grp" id="mesaG"><h3>Escala y mesa</h3><div class="segs" id="sc"></div><div class="dims"><label for="tw">Mesa</label><input type="number" id="tw" min="40" max="400" inputmode="numeric" aria-label="Largo de la mesa en cm"> × <input type="number" id="th" min="40" max="300" inputmode="numeric" aria-label="Ancho de la mesa en cm"> cm</div></div>
+  <div class="grp"><h3>Palo</h3><div class="segs" id="clubs"></div></div>
+  <div class="grp"><h3>Dados por tramo</h3><div id="slots"></div></div>
+  <div class="grp"><h3>Efecto lateral</h3><div class="segs" id="lat"></div></div>
+  <div class="grp"><h3>Efecto vertical</h3><div class="segs" id="spin"></div></div>
+  <div class="grp"><h3>Viento: dirección y fuerza</h3><div class="segs" id="wdir"></div><div class="segs" id="wf" style="margin-top:6px"></div></div>
+  <div class="grp"><h3 id="aimL">Apuntar</h3><input type="range" id="aim" min="-20" max="20" step="1" value="0" aria-label="Ángulo de apunte"></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="grado"> Carta Cambio de grado: un dado sube o baja un grado, aunque el palo no lo permita</label></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="fallo" checked> Golpe fallado si el dado de golpe saca su cara más baja</label></div>
+  <button class="go" id="go">Tirar dados</button>
+  <div class="row2"><button class="seg" id="next">Jugar desde la bola</button><button class="seg" id="tee">Volver al tee</button></div>
+ </div>
+</div>
+</div></div>
+
+<div class="band" style="background:var(--pan);border-block:1px solid var(--line)"><div class="wrap two">
+ <div><h2 id="distT">Distribución de este golpe</h2><p class="sub" id="distS"></p><div class="stats" id="stats"></div><div class="hist" id="hist"></div><div class="hx" id="hx"></div></div>
+ <div><h2>Los dados</h2>
+  <p class="sub">Ordenados por grado, de menos a más: violeta, azul, verde, blanco, amarillo, rojo y violeta fuerte. El amarillo es un rojo más seguro (9–11). El violeta fuerte es el más potente y el más irregular (10–14). El blanco y el violeta son los más estables.</p>
+  <div class="scroll"><table id="dice"><thead><tr><th>Dado</th><th colspan="6">Caras</th><th>Media</th><th>Rango</th><th>Desv.</th><th>Media</th></tr></thead><tbody></tbody></table></div>
+  <button class="btn2" id="reset">Restaurar valores originales</button>
+ </div>
+</div></div>
+
+<div class="band"><div class="wrap"><h2>Palos y dados permitidos</h2>
+<p class="sub">Distancia media con la combinación más corta y la más larga que permite cada palo, cayendo en calle, sin viento ni efecto.</p>
+<div class="scroll"><table class="cl" id="clubT"><thead><tr><th>Palo</th><th>Golpe</th><th>Vuelo</th><th>Rebote</th><th>Distancia media</th><th>En la mesa</th></tr></thead><tbody></tbody></table></div></div></div>
+<div class="band" style="padding-top:0"><div class="wrap"><h2>Reglas que aplica el simulador</h2>
+<ol>
+ <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afectan el viento ni la curva.</li>
+ <li><b>Vuelo:</b> cada dado del medio es un tramo alto. Avanza su valor y el viento lo desplaza tantas casillas como su fuerza.</li>
+ <li><b>Curva:</b> el efecto lateral desplaza el tramo en vuelo n.º k: k casillas con draw o fade y 2k con hook o slice. La curva crece hacia el final, como en el golf real.</li>
+ <li><b>Palos de 2 dados:</b> no tienen tramo de vuelo, así que el dado de golpe cuenta como alto.</li>
+ <li><b>Rebote:</b> el último dado se multiplica por el terreno donde cae la bola: calle y green ×1, rough ×½ redondeando hacia abajo, búnker y agua ×0. El backspin resta 3 y el topspin suma 2. La bola rueda en la dirección en que venía, así que si hace hook rueda aún más a la izquierda.</li>
+ <li><b>Dados por palo:</b> cada tramo admite solo los colores que marca el palo. La carta Cambio de grado deja que un dado del tiro suba o baje un grado en la escalera, aunque ese color no esté permitido.</li>
+ <li><b>Golpe fallado:</b> si el dado de golpe saca su cara más baja, la bola tuerce 1 casilla más a la derecha en cada tramo de vuelo.</li>
+ <li><b>Modo mesa:</b> cada punto de dado son 2 cm. Los tramos se miden con una regla transparente, la curva con una escuadra perpendicular apoyada al final del tramo y el viento con una flecha marcada cada 2 cm. Para saber el terreno, cuenta el centro de la ficha de bola.</li>
+ <li><b>Agua o fuera de límites:</b> un golpe de penalización y se repite desde el mismo sitio.</li>
+</ol></div></div>
+
+<script>
+{
+const M=7;
+const COL={rojo:'#d23b2c',blanco:'#f3f0e6',verde:'#2f9a52',azul:'#2c66cf',violeta:'#8547c9',amarillo:'#f2c230',fuerte:'#4a1d86'};
+const GRD=['violeta','azul','verde','blanco','amarillo','rojo','fuerte'];
+const LIGHT=d=>d==='blanco'||d==='amarillo';
+const NM={rojo:'Rojo',blanco:'Blanco',verde:'Verde',azul:'Azul',violeta:'Violeta',amarillo:'Amarillo',fuerte:'Violeta fuerte'};
+const DEF={rojo:[9,10,10,11,11,12],blanco:[8,9,9,10,10,10],verde:[6,7,7,8,8,9],azul:[5,6,6,7,7,8],violeta:[3,3,4,4,4,5],amarillo:[9,9,10,10,11,11],fuerte:[10,10,11,12,13,14]};
+let V=null;
+try{V=JSON.parse(localStorage.getItem('golfdados.v1'))}catch(e){}
+if(!V||!Array.isArray(V.rojo)||!Array.isArray(V.violeta))V=JSON.parse(JSON.stringify(DEF));
+if(V.violeta.every(x=>x==null))V.violeta=[...DEF.violeta];
+for(const k of GRD)if(!Array.isArray(V[k]))V[k]=[...DEF[k]];
+const save=()=>{try{localStorage.setItem('golfdados.v1',JSON.stringify(V))}catch(e){}};
+const ok=d=>V[d].every(x=>typeof x==='number'&&isFinite(x)&&x>=0);
+const CLUBS={
+ drive:{n:'Drive',sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['rojo','amarillo'],['verde']],def:['rojo','rojo','amarillo','verde'],spin:0},
+ madera:{n:'Madera 3',sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','amarillo'],['amarillo','blanco'],['amarillo','blanco'],['verde','azul']],def:['amarillo','amarillo','blanco','verde'],spin:0},
+ hibrido:{n:'Híbrido',sl:['golpe','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['verde','azul']],def:['rojo','amarillo','verde'],spin:0},
+ h5:{n:'Hierro 5',sl:['golpe','vuelo','rebote'],al:[['rojo','amarillo','blanco'],['blanco','verde'],['azul','violeta']],def:['amarillo','blanco','azul'],spin:0},
+ h8:{n:'Hierro 8',sl:['golpe','vuelo','rebote'],al:[['blanco','verde'],['verde','azul'],['violeta']],def:['blanco','verde','violeta'],spin:0},
+ pw:{n:'Pitching',sl:['golpe','rebote'],al:[['blanco','verde'],['azul','violeta']],def:['verde','azul'],spin:0},
+ wedge:{n:'Wedge',sl:['golpe','rebote'],al:[['azul','violeta'],['violeta']],def:['azul','violeta'],spin:0}};
+const base=i=>CLUBS[st.club].al[i];
+const near=i=>{const b=base(i),z=new Set();for(const d of b){const g=GRD.indexOf(d);if(g>0)z.add(GRD[g-1]);if(g<GRD.length-1)z.add(GRD[g+1])}return[...z].filter(d=>!b.includes(d))};
+function normalize(){
+ let used=false;
+ st.slots=st.slots.map((d,i)=>{const b=base(i),dflt=b.find(ok)||b[0];
+  if(b.includes(d)&&ok(d))return d;
+  if(st.grado&&!used&&near(i).includes(d)&&ok(d)){used=true;return d}
+  return dflt});
+}
+const WN=['a favor','de lado ↘','de lado ↙','en contra','de lado ↖','de lado ↗'];
+const WA=['→','↘','↙','←','↖','↗'];
+const LB={calle:'Calle',green:'Green',rough:'Rough',bunker:'Búnker',agua:'Agua',fuera:'Fuera de límites'};
+const FACT={calle:1,green:1,rough:.5,bunker:0,agua:0,fuera:0};
+const GX=74,GY=-0.6,GR=4.2,TEE={x:2,y:0};
+const cy=x=>2.2*Math.sin((x-10)/11);
+const BUNK=[{x:40,y:5.4,r:2},{x:34,y:-3.6,r:1.6},{x:69.5,y:-4.8,r:1.6},{x:70,y:3.6,r:1.4}];
+const LAKE={x:55,y:8,rx:6.5,ry:3.6};
+function terr(x,y){
+ if(x<0||x>81||Math.abs(y)>13)return'fuera';
+ if(Math.hypot(x-GX,y-GY)<=GR)return'green';
+ for(const b of BUNK)if(Math.hypot(x-b.x,y-b.y)<=b.r)return'bunker';
+ if(((x-LAKE.x)/LAKE.rx)**2+((y-LAKE.y)/LAKE.ry)**2<=1)return'agua';
+ if(x>=10&&x<=71&&Math.abs(y-cy(x))<=3.2)return'calle';
+ if(Math.hypot(x-TEE.x,y-TEE.y)<=1.5)return'calle';
+ return'rough';
+}
+const st={club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],grado:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
+let fresh=true;
+const $=s=>document.querySelector(s);
+const MS={mode:'mesa',sc:2,tw:190,th:100};
+try{Object.assign(MS,JSON.parse(localStorage.getItem('golfdados.mesa.v1'))||{})}catch(e){}
+const saveMS=()=>{try{localStorage.setItem('golfdados.mesa.v1',JSON.stringify(MS))}catch(e){}};
+const mesa=()=>MS.mode==='mesa';
+const nf=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const cm=u=>nf(u*MS.sc)+' cm';
+const du=u=>mesa()?cm(u):Math.round(u*M)+' m';
+const rng=(a,b)=>mesa()?`${nf(a*MS.sc)}–${nf(b*MS.sc)} cm`:`${Math.round(a*M)}–${Math.round(b*M)} m`;
+
+function sim(vals,start,useT){
+ const sl=CLUBS[st.club].sl,two=sl.length===2;
+ const base=Math.atan2(GY-start.y,GX-start.x)+st.aim*Math.PI/180;
+ const ux=Math.cos(base),uy=Math.sin(base),rx=-uy,ry=ux;
+ const fallo=st.fallo&&vals[0]===Math.min(...V[st.slots[0]]);
+ const lat=st.lat+(fallo?1:0);
+ const wa=st.wdir*Math.PI/3,wx=Math.cos(wa)*st.wf,wy=Math.sin(wa)*st.wf;
+ let p={...start},k=0,last={x:ux,y:uy};const segs=[];
+ for(let i=0;i<sl.length-1;i++){
+  const d=vals[i],w=sl[i]==='vuelo'||two;let dx=ux*d,dy=uy*d,l=0;
+  if(w){k++;l=lat*k;dx+=rx*l+wx;dy+=ry*l+wy}
+  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:st.slots[i],v:d,a,b:{...p},l,w});last={x:dx,y:dy};
+ }
+ const T=useT?terr(p.x,p.y):'calle',f=FACT[T],rv=vals[sl.length-1];
+ const sp=st.spin<0?-3:st.spin>0?2:0;
+ const roll=f>0?Math.max(0,Math.floor(rv*f)+sp):0;
+ const L=Math.hypot(last.x,last.y)||1,end={x:p.x+last.x/L*roll,y:p.y+last.y/L*roll};
+ segs.push({role:'rebote',die:st.slots[sl.length-1],v:rv,a:{...p},b:end,roll,T,f,sp});
+ return{segs,land:{...p},T,end,fin:useT?terr(end.x,end.y):'calle',fallo,start:{...start},u:{x:ux,y:uy}};
+}
+
+function distro(){
+ const ds=st.slots;if(!ds.every(ok))return null;
+ const H=new Map();let n=0,sum=0,lmin=1e9,lmax=-1e9;const all=[];
+ const rec=(i,acc)=>{
+  if(i===ds.length){const r=sim(acc,st.start,false);const ex=r.end.x-r.start.x,ey=r.end.y-r.start.y;const d=Math.round(Math.hypot(ex,ey));
+   H.set(d,(H.get(d)||0)+1);n++;sum+=d;all.push(d);const off=ex*-r.u.y+ey*r.u.x;lmin=Math.min(lmin,off);lmax=Math.max(lmax,off);return}
+  for(const v of V[ds[i]])rec(i+1,[...acc,v]);
+ };
+ rec(0,[]);all.sort((a,b)=>a-b);
+ const g=V[ds[0]],pf=st.fallo?g.filter(x=>x===Math.min(...g)).length/6:0;
+ return{H,n,mean:sum/n,lo:all[0],hi:all[n-1],p10:all[Math.floor(n*.1)],p90:all[Math.min(n-1,Math.floor(n*.9))],lmin,lmax,pf};
+}
+
+function seg(sel,opts,cur,key){$(sel).innerHTML=opts.map(([v,t,a])=>`<button class="seg ${cur===v?'on':''}" data-k="${key}" data-v="${v}"${a?` aria-label="${a}"`:''}>${t}</button>`).join('')}
+function renderControls(){
+ seg('#mode',[['hex','Hexágonos'],['mesa','Mesa (cm)']],MS.mode,'mode');
+ $('#mesaG').hidden=!mesa();
+ seg('#sc',[[1.5,'1,5 cm'],[2,'2 cm'],[2.5,'2,5 cm']].map(([v,t])=>[v,t+' por punto']),MS.sc,'sc');
+ $('#clubs').innerHTML=Object.entries(CLUBS).map(([k,c])=>`<button class="seg ${st.club===k?'on':''}" data-club="${k}">${c.n}</button>`).join('');
+ const sl=CLUBS[st.club].sl;let vc=0;
+ $('#slots').innerHTML=sl.map((r,i)=>{
+  const lab=r==='golpe'?'Golpe':r==='vuelo'?`Vuelo ${++vc}`:'Rebote';
+  const hint=r==='golpe'?(sl.length===2?'cuenta como alto: viento y curva':'sale bajo, sin viento'):r==='vuelo'?'alto: viento y curva':'rueda según el terreno';
+  return`<div class="slot"><div><b>${lab}</b><small>${hint}</small></div><div class="chips">${GRD.map(d=>{const inB=base(i).includes(d),ext=!inB&&st.grado&&near(i).includes(d),en=(inB||ext)&&ok(d);return`<button class="chip ${st.slots[i]===d?'on':''} ${ext?'ext':''}" data-slot="${i}" data-die="${d}" ${en?'':'disabled'} style="--c:${COL[d]}" aria-label="${NM[d]}" title="${NM[d]}${ext?' (con la carta Cambio de grado)':en?'':' (no permitido con este palo)'}"></button>`}).join('')}</div></div>`}).join('');
+ seg('#lat',[[-2,'Hook'],[-1,'Draw'],[0,'Recto'],[1,'Fade'],[2,'Slice']],st.lat,'lat');
+ seg('#spin',[[-1,'Backspin −3'],[0,'Neutro'],[1,'Topspin +2']],st.spin,'spin');
+ seg('#wdir',WA.map((a,i)=>[i,a,'Viento '+WN[i]]),st.wdir,'wdir');
+ seg('#wf',[0,1,2,3].map(f=>[f,f?'Fuerza '+f:'Sin viento']),st.wf,'wf');
+ $('#aimL').textContent=`Apuntar: ${st.aim===0?'a la bandera':Math.abs(st.aim)+'° a la '+(st.aim<0?'izquierda':'derecha')}`;
+}
+
+function renderResult(){
+ const r=st.res,dm=Math.hypot(r.end.x-r.start.x,r.end.y-r.start.y)*M,rem=Math.hypot(GX-r.end.x,GY-r.end.y)*M;let vc=0;
+ const rows=r.segs.map(s=>{
+  const lab=s.role==='golpe'?'Golpe':s.role==='vuelo'?`Vuelo ${++vc}`:'Rebote';let det;
+  if(s.role!=='rebote'&&mesa()){det=`regla ${cm(s.v)}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&st.wf)det+=`, flecha de viento ${cm(st.wf)} ${WN[st.wdir]}`}
+  else if(s.role!=='rebote'){det=`avanza ${s.v}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&st.wf)det+=`, viento ${st.wf} ${WN[st.wdir]}`}
+  else if(s.f===0)det=s.T==='bunker'?'cae en búnker: se clava':s.T==='agua'?'cae al agua':'sale fuera de límites';
+  else det=`${s.v} × ${LB[s.T]} ${s.f===1?'×1':'×½'}${s.sp<0?' − 3 backspin':s.sp>0?' + 2 topspin':''} → rueda ${s.roll}${mesa()&&s.roll?`: regla ${cm(s.roll)}`:''}`;
+  return`<tr><td>${lab}</td><td><span class="die" style="--c:${COL[s.die]}" data-w="${LIGHT(s.die)?1:''}">${s.v}</span></td><td>${det}${base(r.segs.indexOf(s)).includes(s.die)?'':' <b>(carta Cambio de grado)</b>'}</td></tr>`}).join('');
+ let notes='';
+ if(r.fallo)notes+=`<div class="note">Golpe fallado: el dado de golpe sacó su cara más baja y la bola tuerce a la derecha.</div>`;
+ if(r.fin==='agua'||r.fin==='fuera')notes+=`<div class="note">${LB[r.fin]}: +1 golpe de penalización. Se repite desde el mismo sitio.</div>`;
+ if(r.fin==='green')notes+=`<div class="note" style="background:color-mix(in srgb,var(--acc) 16%,transparent)">En el green. El putt queda fuera de este simulador.</div>`;
+ $('#res').innerHTML=`<div><div class="sub">Golpe ${st.shot} · ${CLUBS[st.club].n}</div><div class="big">${Math.round(dm)} m</div><div class="sub">Queda en <b>${LB[r.fin]}</b>, a ${Math.round(rem)} m de la bandera</div>${mesa()?`<div class="sub">En la mesa: ${cm(dm/M)} recorridos, faltan ${cm(rem/M)}</div>`:''}${notes}</div><div class="scroll"><table class="tr"><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderDist(){
+ const d=distro();
+ if(!d){$('#stats').innerHTML='';$('#hist').innerHTML='';$('#hx').innerHTML='';$('#distS').textContent='Algún dado elegido no tiene valores.';return}
+ $('#distT').textContent=`Distribución: ${CLUBS[st.club].n} con ${st.slots.map(s=>NM[s].toLowerCase()).join(', ')}`;
+ $('#distS').textContent=`Las ${d.n} combinaciones posibles de caras, suponiendo que cae en calle, con el efecto y el viento actuales.`;
+ const lat=Math.abs(d.lmin-d.lmax)<.01?du(d.lmin):rng(d.lmin,d.lmax).replace('–',' a ');
+ $('#stats').innerHTML=[[du(d.mean),'distancia media'],[rng(d.p10,d.p90),'el 80 % central'],[rng(d.lo,d.hi),'mínimo y máximo'],[lat,'desvío lateral (+ derecha)'],[Math.round(d.pf*100)+' %','golpe fallado']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ const xs=[];for(let x=d.lo;x<=d.hi;x++)xs.push(x);
+ const mx=Math.max(...d.H.values()),ev=Math.ceil(xs.length/9);
+ $('#hist').innerHTML=xs.map(x=>{const c=d.H.get(x)||0;return`<div style="height:${c/mx*100}%" title="${du(x)}: ${(c/d.n*100).toFixed(1)} %"></div>`}).join('');
+ $('#hx').innerHTML=xs.map((x,i)=>`<span>${i%ev===0?(mesa()?nf(x*MS.sc):x*M):''}</span>`).join('');
+}
+
+function renderDice(){
+ $('#dice tbody').innerHTML=GRD.map(d=>`<tr><th><span class="dot" style="--c:${COL[d]}"></span>${NM[d]}</th>${V[d].map((x,i)=>`<td><input type="number" inputmode="numeric" id="v-${d}-${i}" data-d="${d}" data-i="${i}" value="${x??''}" placeholder="?" aria-label="${NM[d]}, cara ${i+1}"></td>`).join('')}<td class="n" id="m-${d}"></td><td class="n" id="r-${d}"></td><td class="n" id="s-${d}"></td><td class="n" id="mm-${d}"></td></tr>`).join('');
+ diceStats();
+}
+function diceStats(){
+ for(const d of GRD){
+  if(!ok(d)){for(const p of['m','r','s','mm'])$(`#${p}-${d}`).textContent='—';continue}
+  const v=V[d],m=v.reduce((a,b)=>a+b,0)/6,sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/6);
+  $(`#m-${d}`).textContent=m.toFixed(2).replace('.',',');$(`#r-${d}`).textContent=`${Math.min(...v)}–${Math.max(...v)}`;
+  $(`#s-${d}`).textContent=sd.toFixed(2).replace('.',',');$(`#mm-${d}`).textContent=Math.round(m*M)+' m';
+ }
+}
+
+const mapS=$('#map svg'),profS=$('#prof svg');
+function drawMap(){
+ const W=mapS.clientWidth,H=mapS.clientHeight;if(!W||!st.res)return;
+ const ms=mesa(),TW=MS.tw/MS.sc,TH=MS.th/MS.sc,VW=ms?Math.max(TW,82)+4:82;
+ const k=W/VW,X=x=>(x-40.5)*k+W/2,Y=y=>H/2+y*k,f1=n=>n.toFixed(1);
+ const up=[],dn=[];for(let x=10;x<=71;x+=.5){up.push(`${f1(X(x))},${f1(Y(cy(x)-3.2))}`);dn.unshift(`${f1(X(x))},${f1(Y(cy(x)+3.2))}`)}
+ const fw=up.concat(dn).join(' '),r=.57735;
+ const hx=`M0,${-r*k}L${.5*k},${-r/2*k}L${.5*k},${r/2*k}L0,${r*k}L${-.5*k},${r/2*k}L${-.5*k},${-r/2*k}Z`;
+ const A=fresh?' class="late"':'';
+ let s=`<defs><pattern id="hx" width="${k}" height="${1.732*k}" patternUnits="userSpaceOnUse" patternTransform="translate(${X(0)} ${H/2})">${[[0,0],[1,0],[.5,.866],[0,1.732],[1,1.732]].map(([a,b])=>`<path d="${hx}" transform="translate(${a*k} ${b*k})" fill="none" stroke="#0b2a12" stroke-opacity=".16" stroke-width=".7"/>`).join('')}</pattern>
+ <pattern id="mow" width="${4*k}" height="10" patternUnits="userSpaceOnUse" patternTransform="translate(${X(0)} 0)"><rect width="${2*k}" height="10" fill="#fff" opacity=".08"/></pattern></defs>
+ `;
+ if(ms){const tx=X(40.5-TW/2),ty=Y(-TH/2);
+  s+=`<rect x="${tx}" y="${ty}" width="${TW*k}" height="${TH*k}" rx="8" fill="#a8774b" stroke="#6e4a2c" stroke-width="3"/>`;
+  for(let c=10;c<MS.tw;c+=10)s+=`<line x1="${tx+c/MS.sc*k}" x2="${tx+c/MS.sc*k}" y1="${ty}" y2="${ty+TH*k}" stroke="#000" stroke-opacity="${c%50?.07:.16}"/>`;
+  for(let c=10;c<MS.th;c+=10)s+=`<line x1="${tx}" x2="${tx+TW*k}" y1="${ty+c/MS.sc*k}" y2="${ty+c/MS.sc*k}" stroke="#000" stroke-opacity="${c%50?.07:.16}"/>`;
+  s+=`<rect x="${X(-.5)}" y="${Y(-13.5)}" width="${82*k}" height="${27*k}" fill="#3b6f30"/><rect x="${X(-.5)}" y="${Y(-13)}" width="${82*k}" height="${26*k}" fill="#4e8c3c"/>`;
+  if(W>=420)s+=`<text class="tlab" x="${tx+8}" y="${ty+18}">Mesa ${MS.tw} × ${MS.th} cm · líneas cada 10 cm</text>`;
+ }else s+=`<rect width="${W}" height="${H}" fill="#4e8c3c"/><rect width="${W}" height="${Math.max(0,Y(-13))}" fill="#3b6f30"/><rect y="${Y(13)}" width="${W}" height="${Math.max(0,H-Y(13))}" fill="#3b6f30"/>`;
+ for(let x=0;x<=81;x+=4)s+=`<circle cx="${X(x)}" cy="${Y(-13)}" r="2" fill="#fff"/><circle cx="${X(x)}" cy="${Y(13)}" r="2" fill="#fff"/>`;
+ s+=`<polygon points="${fw}" fill="#7dbd57"/><polygon points="${fw}" fill="url(#mow)"/>
+ <rect x="${X(1)}" y="${Y(-1.2)}" width="${2*k}" height="${2.4*k}" rx="3" fill="#8fca63"/>
+ <ellipse cx="${X(LAKE.x)}" cy="${Y(LAKE.y)}" rx="${LAKE.rx*k}" ry="${LAKE.ry*k}" fill="#3d93c0" stroke="#9ad4ec" stroke-width="2"/>
+ ${BUNK.map(b=>`<circle cx="${X(b.x)}" cy="${Y(b.y)}" r="${b.r*k}" fill="#ecdba6" stroke="#cdb57a" stroke-width="1.5"/>`).join('')}
+ <circle cx="${X(GX)}" cy="${Y(GY)}" r="${(GR+.7)*k}" fill="#8ccb64"/><circle cx="${X(GX)}" cy="${Y(GY)}" r="${GR*k}" fill="#a0dc77"/>`;
+ if(k>=5&&!ms)s+=`<rect width="${W}" height="${H}" fill="url(#hx)"/>`;
+ if(W>=420)for(const[u,t]of ms?[40,80,120,160].map(c=>[c/MS.sc,c+' cm']).filter(a=>TEE.x+a[0]<80):[100,200,300,400].map(m=>[m/M,m+' m']))s+=`<line x1="${X(TEE.x+u)}" x2="${X(TEE.x+u)}" y1="${Y(11.3)}" y2="${Y(12.6)}" stroke="#fff" stroke-width="2"/><text class="lab" x="${X(TEE.x+u)+4}" y="${Y(12.4)}">${t}</text>`;
+ if(ms&&(82*MS.sc>MS.tw||27*MS.sc>MS.th))s+=`<rect x="${X(-.5)}" y="${Y(-13.5)}" width="${82*k}" height="${27*k}" fill="none" stroke="#e2402e" stroke-width="3" stroke-dasharray="8 5"/>`;
+ s+=`<circle cx="${X(GX)}" cy="${Y(GY)}" r="3" fill="#111"/><line x1="${X(GX)}" x2="${X(GX)}" y1="${Y(GY)}" y2="${Y(GY)-30}" stroke="#fff" stroke-width="2"/><path d="M${X(GX)},${Y(GY)-30}l16,5l-16,5z" fill="#e2402e"/>`;
+ if(W>=420){const wx=X(1.5),wy=Y(-10.5);s+=`<text class="lab" x="${wx}" y="${wy+5}">Viento ${st.wf}</text>${st.wf?`<g transform="translate(${wx+78} ${wy}) rotate(${st.wdir*60})"><path d="M-12,0H8M2,-6L10,0L2,6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}`}
+ for(const t of st.trail)s+=`<polyline points="${t.map(p=>`${f1(X(p.x))},${f1(Y(p.y))}`).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${X(t[0].x)}" cy="${Y(t[0].y)}" r="3" fill="#fff" fill-opacity=".6"/>`;
+ const r0=st.res,air=r0.segs.slice(0,-1),rb=r0.segs.at(-1);
+ const pts=[r0.start,...air.map(g=>g.b)].map(p=>`${f1(X(p.x))},${f1(Y(p.y))}`).join(' ');
+ s+=`<polyline points="${pts}" pathLength="1" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"${fresh?' class="fly"':''}/>`;
+ s+=`<g${A}><line x1="${X(rb.a.x)}" y1="${Y(rb.a.y)}" x2="${X(rb.b.x)}" y2="${Y(rb.b.y)}" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+ s+=`<path d="M${X(r0.land.x)-5},${Y(r0.land.y)-5}l10,10m0,-10l-10,10" stroke="#13241a" stroke-width="2.5"/>`;
+ const badge=(p,dy,g)=>{const tc=LIGHT(g.die)?'#222':'#fff';return`<g transform="translate(${f1(X(p.x))} ${f1(Y(p.y)+dy)})"><rect x="-12" y="-11" width="24" height="22" rx="5" fill="${COL[g.die]}" stroke="#0005"/><text x="0" y="5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16" fill="${tc}">${g.v}</text></g>`};
+ air.forEach(g=>s+=badge({x:(g.a.x+g.b.x)/2,y:(g.a.y+g.b.y)/2},-16,g));
+ s+=badge(rb.roll?{x:(rb.a.x+rb.b.x)/2,y:(rb.a.y+rb.b.y)/2}:rb.a,18,rb);
+ s+=`<circle cx="${X(r0.end.x)}" cy="${Y(r0.end.y)}" r="5.5" fill="#fff" stroke="#0006" stroke-width="1.5"/></g>`;
+ s+=`<circle cx="${X(r0.start.x)}" cy="${Y(r0.start.y)}" r="4" fill="#fff" stroke="#0006"/>`;
+ mapS.innerHTML=s;
+}
+
+function drawProf(){
+ const W=profS.clientWidth,H=profS.clientHeight;if(!W||!st.res)return;
+ const segs=st.res.segs,air=segs.slice(0,-1),rb=segs.at(-1);
+ const lens=air.map(g=>Math.hypot(g.b.x-g.a.x,g.b.y-g.a.y)),S=lens.reduce((a,b)=>a+b,0),tot=S+rb.roll;
+ const L=16,G=H-26,sx=(W-32)/Math.max(tot,1),Hm=(G-24)*Math.min(1,.45+air.length*.18);
+ const hy=t=>G-Hm*4*(t/S)*(1-t/S);
+ let o=`<line x1="0" x2="${W}" y1="${G}" y2="${G}" style="stroke:var(--line)" stroke-width="2"/>`,c=0,lines='';
+ air.forEach((g,i)=>{
+  const a=c,b=c+lens[i],x0=L+a*sx,w=(b-a)*sx;
+  if(g.w&&st.wf){o+=`<rect x="${x0}" y="0" width="${w}" height="${G}" style="fill:var(--wind)"/>`;if(w>=64)o+=`<text class="plab" x="${x0+6}" y="17">viento ${st.wf}</text>`}
+  const p=[];for(let j=0;j<=20;j++){const t=a+(b-a)*j/20;p.push(`${(L+t*sx).toFixed(1)},${hy(t).toFixed(1)}`)}
+  lines+=`<polyline points="${p.join(' ')}" fill="none" style="stroke:var(--ink)" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><polyline points="${p.join(' ')}" fill="none" stroke="${COL[g.die]}" stroke-width="4.5" stroke-linecap="round"/>`;
+  if(w>=70)lines+=`<text class="plab" x="${x0+w/2}" y="${G+18}" text-anchor="middle">${g.role==='golpe'?'Golpe':'Vuelo'} ${g.v}</text>`;
+  c=b;
+ });
+ o+=lines;
+ if(rb.roll)o+=`<line x1="${L+S*sx}" x2="${L+tot*sx}" y1="${G-3}" y2="${G-3}" stroke="${COL[rb.die]}" stroke-width="4" stroke-dasharray="6 4"/>`;
+ if(rb.roll*sx>=70||!rb.roll)o+=`<text class="plab" x="${L+(S+rb.roll/2)*sx}" y="${G+18}" text-anchor="${rb.roll?'middle':'end'}">Rebote ${rb.roll?'+'+rb.roll:'0'}</text>`;
+ o+=`<circle cx="${L+tot*sx}" cy="${G-5}" r="5" fill="#fff" stroke="#0006"/>`;
+ profS.innerHTML=o;
+}
+
+function update(){
+ const ms=mesa(),mp=$('#map');mp.classList.toggle('mesa',ms);
+ mp.style.aspectRatio=ms?`${Math.max(MS.tw/MS.sc,82)+4}/${Math.max(MS.th/MS.sc,27)+4}`:'';
+ const hw=82*MS.sc,hh=27*MS.sc,fit=hw<=MS.tw&&hh<=MS.th;
+ $('#tbar').innerHTML=ms?`Mesa ${MS.tw} × ${MS.th} cm a ${nf(MS.sc)} cm por punto (1 cm = ${nf(M/MS.sc)} m). El tapete del hoyo mide ${nf(hw)} × ${nf(hh)} cm${fit?'.':' <span class="warn">y no cabe en la mesa.</span>'}`:'Rejilla de hexágonos: 1 casilla = 1 punto de dado = 7 m.';
+ renderControls();st.res=sim(st.vals,st.start,true);renderResult();renderDist();drawMap();drawProf();fresh=false;
+}
+function roll(){st.vals=st.slots.map(d=>V[d][Math.floor(Math.random()*6)]);fresh=true;update()}
+function setClub(c){st.club=c;st.slots=CLUBS[c].def.slice();st.spin=CLUBS[c].spin;normalize()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.club){setClub(ds.club);roll()}
+ else if(ds.slot!=null){const i=+ds.slot;if(!base(i).includes(ds.die))st.slots=st.slots.map((d,j)=>j!==i&&!base(j).includes(d)?(base(j).find(ok)||base(j)[0]):d);st.slots[i]=ds.die;normalize();roll()}
+ else if(ds.k==='mode'){MS.mode=ds.v;saveMS();update()}
+ else if(ds.k==='sc'){MS.sc=+ds.v;saveMS();renderClubs();update()}
+ else if(ds.k){st[ds.k]=+ds.v;update()}
+ else if(b.id==='go')roll();
+ else if(b.id==='next'){
+  const r=st.res;st.shot++;
+  if(r.fin==='agua'||r.fin==='fuera')st.shot++;
+  else{st.trail.push([r.start,...r.segs.map(g=>g.b)]);st.start={...r.end}}
+  const rem=Math.hypot(GX-st.start.x,GY-st.start.y)*M;
+  setClub(rem>240?'madera':rem>185?'hibrido':rem>150?'h5':rem>115?'h8':rem>80?'pw':'wedge');st.aim=0;$('#aim').value=0;roll();
+ }
+ else if(b.id==='tee'){st.start={...TEE};st.trail=[];st.shot=1;st.aim=0;$('#aim').value=0;setClub('drive');roll()}
+ else if(b.id==='reset'){V=JSON.parse(JSON.stringify(DEF));save();renderDice();roll()}
+});
+$('#aim').addEventListener('input',e=>{st.aim=+e.target.value;update()});
+$('#fallo').addEventListener('change',e=>{st.fallo=e.target.checked;update()});
+$('#grado').addEventListener('change',e=>{st.grado=e.target.checked;const old=st.slots.join();normalize();if(st.slots.join()!==old)roll();else update()});
+$('#dice').addEventListener('input',e=>{
+ const t=e.target;if(!t.dataset.d)return;const v=parseFloat(t.value);
+ V[t.dataset.d][+t.dataset.i]=isFinite(v)?v:null;save();diceStats();
+ renderClubs();if(!st.slots.every(ok)){normalize();roll()}else update();
+});
+const ro=new ResizeObserver(()=>{drawMap();drawProf()});ro.observe(mapS);ro.observe(profS);
+$('#tw').value=MS.tw;$('#th').value=MS.th;
+for(const id of['tw','th'])$('#'+id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>=40&&v<=400){MS[id]=v;saveMS();update()}});
+function renderClubs(){
+ const mean=d=>V[d].reduce((a,b)=>a+b,0)/6,dots=a=>a.map(d=>`<span class="dot" style="--c:${COL[d]}" title="${NM[d]}"></span>`).join('');
+ $('#clubT tbody').innerHTML=Object.values(CLUBS).map(c=>{
+  const al=c.al.map(a=>a.filter(ok));if(al.some(a=>!a.length))return'';
+  const lo=al.reduce((t,a)=>t+Math.min(...a.map(mean)),0),hi=al.reduce((t,a)=>t+Math.max(...a.map(mean)),0);
+  const vi=c.sl.indexOf('vuelo');
+  return`<tr><td><b>${c.n}</b></td><td>${dots(c.al[0])}</td><td>${vi>0?dots(c.al[vi])+(c.sl.filter(x=>x==='vuelo').length>1?' ×2':''):'—'}</td><td>${dots(c.al.at(-1))}</td><td>${Math.round(lo*M)}–${Math.round(hi*M)} m</td><td>${nf(lo*MS.sc)}–${nf(hi*MS.sc)} cm</td></tr>`}).join('');
+}
+renderClubs();renderDice();update();fresh=true;drawMap();fresh=false;
+}
+</script>
+</body></html>

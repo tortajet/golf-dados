@@ -1,0 +1,23 @@
+# Golf a dados
+
+Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
+
+`index.html` es un simulador de golpe que se abre directamente en el navegador, sin instalar nada:
+
+- Eliges palo y asignas un dado a cada tramo del golpe (golpe, vuelo, rebote), con las restricciones de color de cada palo.
+- Efecto lateral y vertical, viento, apunte y regla de golpe fallado.
+- Carta "Cambio de grado": un dado sube o baja un grado en la escalera.
+- Vista en hexágonos o en una mesa a escala en centímetros (2 cm por punto de dado).
+- Distribución exacta de distancias para cada combinación de dados.
+
+## Dados (por grado)
+
+| Dado | Caras |
+|---|---|
+| Violeta | 3, 3, 4, 4, 4, 5 |
+| Azul | 5, 6, 6, 7, 7, 8 |
+| Verde | 6, 7, 7, 8, 8, 9 |
+| Blanco | 8, 9, 9, 10, 10, 10 |
+| Amarillo | 9, 9, 10, 10, 11, 11 |
+| Rojo | 9, 10, 10, 11, 11, 12 |
+| Violeta fuerte | 10, 10, 11, 12, 13, 14 |
