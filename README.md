@@ -5,11 +5,13 @@ Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 `index.html` es un simulador de golpe que se abre directamente en el navegador, sin instalar nada:
 
 - Eliges palo y asignas un dado a cada tramo del golpe (golpe, vuelo, rebote), con las restricciones de color de cada palo.
-- Efecto lateral y vertical, viento, apunte y regla de golpe fallado.
+- Efecto lateral y vertical, viento acumulado (cada tramo sigue la dirección del anterior), apunte y regla de golpe fallado.
 - Carta "Cambio de grado": un dado sube o baja un grado en la escalera.
 - Vista en hexágonos o en una mesa a escala en centímetros (2 cm por punto de dado).
 - Distribución exacta de distancias para cada combinación de dados.
 - Minijuego del green: fieltro con caídas, apunte a ojo y porcentaje de putts que entran con cada dado.
+
+Las reglas para mover la bola en el recorrido están en [`golpe.md`](golpe.md).
 
 ## Dados (por grado)
 
