@@ -58,7 +58,7 @@ Varias cartas dependen de estas reglas:
 | 9 | **Bump & run** | Si la bola cae en calle o green, el rebote cuenta ×2. | 1 |
 | 10 | **Caddie** | Giras la dirección del viento 1 lado (60°) o cambias su fuerza en ±1. | 1 |
 | 11 | **Cambio de grado** | Un dado del tiro sube o baja un grado en la escalera de dados, aunque el palo no permita ese color. | 2 |
-| 12 | **Juego desde el rough** | Ignoras la penalización por jugar desde rough o búnker. | 2 |
+| 12 | **Juego desde el rough** | Ignoras la penalización por jugar desde rough y todas las restricciones del búnker: puedes usar cualquier palo, el dado de golpe no baja de grado y no hay golpe pesado. | 2 |
 
 ### Reacción (después de tirar, antes de mover)
 

@@ -83,7 +83,7 @@
       "id": "juego-desde-el-rough",
       "nombre": "Juego desde el rough",
       "momento": "preparacion",
-      "efecto": "Ignoras la penalización por jugar desde rough o búnker.",
+      "efecto": "Ignoras la penalización por jugar desde rough y todas las restricciones del búnker: puedes usar cualquier palo, el dado de golpe no baja de grado y no hay golpe pesado.",
       "copias": 2
     },
     {

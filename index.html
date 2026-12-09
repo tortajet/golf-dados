@@ -127,6 +127,7 @@ li{margin-bottom:6px}
   <div class="grp"><h3>Viento: dirección y fuerza</h3><div class="segs" id="wdir"></div><div class="segs" id="wf" style="margin-top:6px"></div></div>
   <div class="grp"><h3 id="aimL">Apuntar</h3><input type="range" id="aim" min="-20" max="20" step="1" value="0" aria-label="Ángulo de apunte"></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="grado"> Carta Cambio de grado: un dado sube o baja un grado, aunque el palo no lo permita</label></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="rough"> Carta Juego desde el rough: desde el búnker, cualquier palo, sin bajar el dado ni golpe pesado</label></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="acum" checked> Viento acumulado: cada tramo sigue la dirección en que acabó el anterior</label></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="fallo" checked> Golpe fallado si el dado de golpe saca su cara más baja</label></div>
   <button class="go" id="go">Tirar dados</button>
@@ -184,7 +185,7 @@ li{margin-bottom:6px}
  <li><b>Golpe fallado:</b> si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha.</li>
  <li><b>Modo mesa:</b> cada punto de dado son 2 cm. Los tramos se miden con una regla transparente, la curva con una escuadra perpendicular apoyada al final del tramo y el viento con una flecha marcada cada 2 cm. Para saber el terreno, cuenta el centro de la ficha de bola.</li>
  <li><b>Green:</b> se juega en un fieltro aparte a 3 cm por punto, con 1 dado de cualquier color. Se apunta a ojo con un marcador. Cuesta abajo el dado suma la fuerza de la caída, cuesta arriba la resta, y de lado la bola sigue la plantilla curva. Si pasa por el hoyo con 0–2 puntos de sobra entra; con 3–4 toca el borde; a 1 punto o menos es putt dado.</li>
- <li><b>Búnker:</b> desde un búnker de calle se juega con Hierro 5 o un palo más corto; desde uno de green, solo con Pitching o Wedge. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un golpe pesado: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Esta regla sustituye al golpe fallado normal.</li>
+ <li><b>Búnker:</b> desde un búnker de calle se juega con Hierro 5 o un palo más corto; desde uno de green, solo con Pitching o Wedge. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un golpe pesado: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Esta regla sustituye al golpe fallado normal. La carta Juego desde el rough anula todas estas restricciones.</li>
  <li><b>Agua o fuera de límites:</b> un golpe de penalización y se repite desde el mismo sitio.</li>
 </ol></div></div>
 
@@ -240,12 +241,12 @@ function terr(x,y){
 const BOK={calle:['h5','h8','pw','wedge'],green:['pw','wedge']};
 const BKN={calle:'Búnker de calle',green:'Búnker de green'};
 const bunkAt=p=>{for(const b of BUNK)if(Math.hypot(p.x-b.x,p.y-b.y)<=b.r)return b.g?'green':'calle';return null};
-const bunk=()=>bunkAt(st.start);
+const bunk=()=>st.rough?null:bunkAt(st.start);
 const clubOk=c=>{const b=bunk();return!b||BOK[b].includes(c)};
 const down=d=>{const g=GRD.indexOf(d);return g>0&&ok(GRD[g-1])?GRD[g-1]:d};
 const eff=i=>i===0&&bunk()?down(st.slots[0]):st.slots[i];
 const WDA=[0,.5,1,2];
-const st={acum:true,club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],f0:3,grado:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
+const st={acum:true,club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],f0:3,grado:false,rough:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
 let fresh=true;
 const $=s=>document.querySelector(s);
 const MS={mode:'mesa',sc:2,tw:190,th:100};
@@ -261,7 +262,7 @@ function sim(vals,start,useT,f0){
  const sl=CLUBS[st.club].sl,two=sl.length===2;
  const base=Math.atan2(GY-start.y,GX-start.x)+st.aim*Math.PI/180;
  const ux=Math.cos(base),uy=Math.sin(base),rx=-uy,ry=ux;
- const bk=bunkAt(start),d0=bk?down(st.slots[0]):st.slots[0];
+ const bk=st.rough?null:bunkAt(start),d0=bk?down(st.slots[0]):st.slots[0];
  const pesado=!!bk&&f0<2;
  const fallo=bk?pesado:st.fallo&&vals[0]===Math.min(...V[d0]);
  const lat=st.lat+(fallo?1:0);
@@ -301,7 +302,7 @@ function renderControls(){
  $('#mesaG').hidden=!mesa();
  seg('#sc',[[1.5,'1,5 cm'],[2,'2 cm'],[2.5,'2,5 cm']].map(([v,t])=>[v,t+' por punto']),MS.sc,'sc');
  $('#clubs').innerHTML=Object.entries(CLUBS).map(([k,c])=>`<button class="seg ${st.club===k?'on':''}" data-club="${k}" ${clubOk(k)?'':'disabled'}${clubOk(k)?'':` title="No se puede usar desde el búnker"`}>${c.n}</button>`).join('');
- const bk=bunk();$('#bnote').innerHTML=bk?`<b>${BKN[bk]}:</b> ${bk==='calle'?'Hierro 5 o más corto':'solo Pitching o Wedge'}. El dado de golpe baja un grado y sus caras 1 y 2 son golpe pesado.`:'';
+ const bk=bunk(),bk0=bunkAt(st.start);$('#bnote').innerHTML=!bk&&bk0?`<b>${BKN[bk0]}:</b> la carta Juego desde el rough anula todas las restricciones.`:bk?`<b>${BKN[bk]}:</b> ${bk==='calle'?'Hierro 5 o más corto':'solo Pitching o Wedge'}. El dado de golpe baja un grado y sus caras 1 y 2 son golpe pesado.`:'';
  const sl=CLUBS[st.club].sl;let vc=0;
  $('#slots').innerHTML=sl.map((r,i)=>{
   const lab=r==='golpe'?'Golpe':r==='vuelo'?`Vuelo ${++vc}`:'Rebote';
@@ -459,6 +460,7 @@ document.addEventListener('click',e=>{
 });
 $('#aim').addEventListener('input',e=>{st.aim=+e.target.value;update()});
 $('#fallo').addEventListener('change',e=>{st.fallo=e.target.checked;update()});
+$('#rough').addEventListener('change',e=>{st.rough=e.target.checked;if(!clubOk(st.club))setClub(BOK[bunk()][0]);roll()});
 $('#acum').addEventListener('change',e=>{st.acum=e.target.checked;update()});
 $('#grado').addEventListener('change',e=>{st.grado=e.target.checked;const old=st.slots.join();normalize();if(st.slots.join()!==old)roll();else update()});
 $('#dice').addEventListener('input',e=>{
