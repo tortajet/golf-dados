@@ -308,5 +308,30 @@
       "Corba lliure",
       "Tries l'efecte lateral després de veure els daus."
     ]
+  },
+  "papeles": {
+    "drive": "El més llarg. El porten tots els jugadors i no té trets.",
+    "madera3": "Gairebé tan llarga com el drive i més estable amb vent, també des del carrer.",
+    "madera4": "Una mica més curta que la 3 i més fàcil de colpejar des del carrer.",
+    "madera5": "La fusta fàcil: perdona el mal contacte i surt dels búnquers de carrer.",
+    "madera7": "Bola alta i suau que surt bé del rough.",
+    "madera9": "La més alta de les fustes: surt del rough i frena, però el vent la mou.",
+    "hibrido2": "Potència màxima des de qualsevol lloc, també des del rough, però tira a l'esquerra.",
+    "hibrido3": "El comodí per sortir lluny del rough, tot i que tira a l'esquerra.",
+    "hibrido4": "Substitueix els ferros llargs: mateixa distància, molt més fàcil, també des de la sorra.",
+    "hibrido5": "L'híbrid més alt: perdona, surt del rough i s'atura al green.",
+    "hierro1": "Ferro de sortida: bola rasa que corre molt, però només rendeix des del tee.",
+    "hierro2": "Bola baixa i sense efecte que no pateix amb el vent, però castiga el mal contacte.",
+    "hierro3": "Trajectòria baixa i estable: es pot tapar per jugar per sota del vent.",
+    "hierro4": "El ferro llarg més manejable: treballa la corba i el seu vol és regular.",
+    "hierro5": "Molt de rang i control de la corba, també des del rough, però castiga el mal contacte.",
+    "hierro6": "Un ferro mitjà que treballa la corba i es juga per sota del vent.",
+    "hierro7": "El més versàtil: corba a voluntat, surt bé del rough i perdona el mal contacte.",
+    "hierro8": "Per atacar el green: s'ajusta la distància i la bola frena.",
+    "hierro9": "Aproximació curta amb ferro: la bola frena i es queda al green.",
+    "pitching": "Aproximacions de distància mitjana. El porten tots els jugadors i no té trets.",
+    "gap": "Cobreix el buit entre el pitching i el sand: distància a mida.",
+    "sand": "Treu la bola del búnquer i la frena, però vola alta.",
+    "lob": "Cops molt curts i alts que cauen morts o fins i tot retrocedeixen."
   }
 }

@@ -27,7 +27,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (BaseDocTemplate, Frame, Image, KeepTogether, PageBreak, PageTemplate,
+from reportlab.platypus import (BaseDocTemplate, Flowable, Frame, Image, KeepTogether, PageBreak, PageTemplate,
                                 Paragraph, Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,6 +53,8 @@ for _p in PALOS['palos']:
     _p['nombre'] = _ca('palos', _p['id'])
 for _c in CARTAS['cartas']:
     _c['nombre'], _c['efecto'] = _ca('cartas', _c['id'])
+for _p in PALOS['palos']:
+    _p['papel'] = _ca('papeles', _p['id'])
 for _k, _f in PALOS['fallos'].items():
     _f['nombre'], _f['efecto'] = _ca('fallos', _k)
 for _k, _f in PALOS['maximos'].items():
@@ -92,6 +94,7 @@ st['body'] = ParagraphStyle('body', fontName='Sans', fontSize=9.6, leading=14, t
 st['small'] = ParagraphStyle('small', parent=st['body'], fontSize=8.2, leading=11, textColor=MUTE)
 st['cell'] = ParagraphStyle('cell', parent=st['body'], fontSize=8.4, leading=11, spaceAfter=0)
 st['cellb'] = ParagraphStyle('cellb', parent=st['cell'], fontName='Sans-Bold')
+st['cellh'] = ParagraphStyle('cellh', parent=st['cellb'], textColor=colors.white)
 st['h1'] = ParagraphStyle('h1', fontName='Cond-Bold', fontSize=22, leading=26, textColor=VERDE, spaceBefore=4, spaceAfter=8, keepWithNext=1)
 st['h2'] = ParagraphStyle('h2', fontName='Cond-Bold', fontSize=14, leading=18, textColor=TINTA, spaceBefore=10, spaceAfter=4, keepWithNext=1)
 st['h3'] = ParagraphStyle('h3', fontName='Sans-Bold', fontSize=10, leading=14, textColor=VERDE, spaceBefore=6, spaceAfter=2, keepWithNext=1)
@@ -113,15 +116,21 @@ def numbered(items):
     return [Paragraph(t, st['num'], bulletText=f'{i}.') for i, t in enumerate(items, 1)]
 
 
-def tabla(rows, widths, header=True, zebra=True, extra=None):
-    data = [[c if not isinstance(c, str) else Paragraph(c, st['cellb' if header and r == 0 else 'cell']) for c in row]
+ANCHO = 170 * mm  # ancho útil: todas las tablas ocupan el ancho completo, salvo las que van junto a una figura
+
+
+def tabla(rows, widths, header=True, zebra=True, extra=None, full=True):
+    if full:
+        k = ANCHO / sum(widths)
+        widths = [w * k for w in widths]
+    data = [[c if not isinstance(c, str) else Paragraph(c, st['cellh' if header and r == 0 else 'cell']) for c in row]
             for r, row in enumerate(rows)]
-    t = Table(data, colWidths=widths, repeatRows=1 if header else 0)
+    t = Table(data, colWidths=widths, repeatRows=1 if header else 0, hAlign='LEFT')
     cmds = [('VALIGN', (0, 0), (-1, -1), 'MIDDLE'), ('LINEBELOW', (0, 0), (-1, -1), 0.4, LINEA),
             ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-            ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]
+            ('LEFTPADDING', (0, 0), (-1, -1), 5), ('RIGHTPADDING', (0, 0), (-1, -1), 5)]
     if header:
-        cmds += [('LINEBELOW', (0, 0), (-1, 0), 1, VERDE)]
+        cmds += [('BACKGROUND', (0, 0), (-1, 0), VERDE), ('TOPPADDING', (0, 0), (-1, 0), 4), ('BOTTOMPADDING', (0, 0), (-1, 0), 4)]
     if zebra:
         for r in range(1 if header else 0, len(rows)):
             if r % 2 == 0:
@@ -354,6 +363,109 @@ def portada(canvas, doc):
     canvas.restoreState()
 
 
+# ---------- fichas de palos (como fichas.html) ----------
+FICHA = {'fam': {'madera': 'Fusta', 'hibrido': 'Híbrid', 'hierro': 'Ferro', 'wedge': 'Wedge'},
+         'bolsa': {'fijo': 'sempre a la bossa', 'draft': 'draft', 'fuera': 'fora del draft'},
+         'tramo': {'golpe': 'Cop', 'vuelo': 'Vol', 'rebote': 'Rebot', 'alto': 'Trams alts', 'palo': 'Pal'},
+         'tipo': {'ventaja': 'Avantatge', 'inconveniente': 'Inconvenient', 'restriccion': 'Restricció'},
+         'fallo': '✗ Fallada', 'maximo': '★ Màxim', 'especial': 'Cop especial', 'mesa': 'a la taula'}
+FAM_COL = {'madera': '#2b4f3a', 'hibrido': '#3f5f2a', 'hierro': '#4a5560', 'wedge': '#7a5a2a'}
+TAG_COL = {'ventaja': '#1d6a3d', 'inconveniente': '#b8432f', 'restriccion': '#7a5a12', 'especial': '#2c4a6a'}
+FW = 84 * mm  # ancho de una ficha
+st['fk'] = ParagraphStyle('fk', fontName='Sans-Bold', fontSize=6.3, leading=8, textColor=colors.HexColor('#dce6de'))
+st['fn'] = ParagraphStyle('fn', fontName='Cond-Bold', fontSize=16, leading=19, textColor=colors.white)
+st['fp'] = ParagraphStyle('fp', fontName='Sans', fontSize=7.4, leading=9.6, textColor=colors.white)
+st['ftr'] = ParagraphStyle('ftr', fontName='Sans-Bold', fontSize=6.3, leading=8, textColor=MUTE, alignment=TA_CENTER)
+st['fd'] = ParagraphStyle('fd', fontName='Cond-Bold', fontSize=13, leading=15, textColor=TINTA)
+st['fdr'] = ParagraphStyle('fdr', fontName='Sans', fontSize=7, leading=9, textColor=MUTE, alignment=2)
+st['fi'] = ParagraphStyle('fi', fontName='Sans', fontSize=7.4, leading=9.4, textColor=TINTA)
+st['ftag'] = ParagraphStyle('ftag', fontName='Sans-Bold', fontSize=5.8, leading=7, textColor=colors.white)
+
+
+class Dados(Flowable):
+    """Cuadrados con los colores de dado permitidos en un tramo."""
+    L, G = 4.2 * mm, 1.2 * mm
+
+    def __init__(self, ds):
+        super().__init__()
+        self.ds = ds
+        self.width = len(ds) * self.L + (len(ds) - 1) * self.G
+        self.height = self.L
+        self.hAlign = 'CENTER'
+
+    def wrap(self, aw, ah):
+        return self.width, self.height
+
+    def draw(self):
+        for i, d in enumerate(self.ds):
+            self.canv.setFillColor(colors.HexColor(DADOS[d][1]))
+            self.canv.setStrokeColor(colors.HexColor('#00000040'))
+            self.canv.setLineWidth(0.4)
+            self.canv.roundRect(i * (self.L + self.G), 0, self.L, self.L, 0.9 * mm, fill=1, stroke=1)
+
+
+def etiqueta(txt, col):
+    w = pdfmetrics.stringWidth(txt.upper(), 'Sans-Bold', 5.8) + 6
+    t = Table([[Paragraph(txt.upper(), st['ftag'])]], colWidths=[w])
+    t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), colors.HexColor(col)), ('LEFTPADDING', (0, 0), (-1, -1), 2),
+                           ('RIGHTPADDING', (0, 0), (-1, -1), 2), ('TOPPADDING', (0, 0), (-1, -1), 1), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.5),
+                           ('ROUNDEDCORNERS', [1.5, 1.5, 1.5, 1.5])]))
+    t.hAlign = 'LEFT'
+    return t
+
+
+def ficha(p):
+    R, FA, MX, G = PALOS['rasgos'], PALOS['fallos'], PALOS['maximos'], PALOS['golpes']
+    fc = colors.HexColor(FAM_COL[p['familia']])
+    cab = [Paragraph(f"{FICHA['fam'][p['familia']]} · {FICHA['bolsa'][p['bolsa']]}".upper(), st['fk']),
+           Paragraph(p['nombre'], st['fn']), Paragraph(p['papel'], st['fp'])]
+    n = len(p['tramos'])
+    tr = Table([[[Paragraph(FICHA['tramo'][t['tramo']].upper(), st['ftr']), Spacer(1, 2), Dados(t['dados'])] for t in p['tramos']]],
+               colWidths=[FW / n] * n)
+    tr.setStyle(TableStyle([('LINEAFTER', (0, 0), (-2, -1), 0.4, LINEA), ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+                            ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 5)]))
+    d = p['distancia']
+    rg = lambda a, u: f'{a[0]} {u}' if a[0] == a[1] else f'{a[0]}–{a[1]} {u}'
+    dist = Table([[Paragraph(rg(d['m'], 'm'), st['fd']), Paragraph(f"{rg(d['cm'], 'cm')} {FICHA['mesa']}", st['fdr'])]],
+                 colWidths=[FW * .45, FW * .55])
+    dist.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'BOTTOM'), ('LEFTPADDING', (0, 0), (-1, -1), 7), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
+                              ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 4)]))
+    items = [(FICHA['fallo'], TAG_COL['inconveniente'], FA[p['fallo']]['nombre'], '', FA[p['fallo']]['efecto']),
+             (FICHA['maximo'], TAG_COL['ventaja'], MX[p['maximo']]['nombre'], '', MX[p['maximo']]['efecto'])]
+    for k in p['rasgos']:
+        r = R[k]
+        items.append((FICHA['tipo'][r['tipo']], TAG_COL[r['tipo']], r['nombre'], FICHA['tramo'][r['tramo']], r['efecto']))
+    if p['golpe']:
+        g = G[p['golpe']]
+        items.append((FICHA['especial'], TAG_COL['especial'], g['nombre'], '', g['efecto']))
+    tw = max(pdfmetrics.stringWidth(i[0].upper(), 'Sans-Bold', 5.8) for i in items) + 6 + 7 + 2
+    filas = [[etiqueta(t, c), Paragraph(f'<b>{nom}</b>' + (f' <font color="#566a5d" size="6.3">· {tramo}</font>' if tramo else '') + f'<br/>{ef}', st['fi'])]
+             for t, c, nom, tramo, ef in items]
+    it = Table(filas, colWidths=[tw, FW - tw - 2])
+    it.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (0, -1), 7), ('RIGHTPADDING', (0, 0), (0, -1), 0), ('LEFTPADDING', (1, 0), (1, -1), 4), ('RIGHTPADDING', (1, 0), (1, -1), 6),
+                            ('TOPPADDING', (0, 0), (-1, -1), 2.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5), ('TOPPADDING', (0, 0), (-1, 0), 6)]))
+    t = Table([[cab], [tr], [dist], [it]], colWidths=[FW])
+    t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), fc), ('BOX', (0, 0), (-1, -1), 0.6, LINEA),
+                           ('LINEBELOW', (0, 1), (-1, 2), 0.4, LINEA), ('ROUNDEDCORNERS', [5, 5, 5, 5]),
+                           ('LEFTPADDING', (0, 0), (-1, -1), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+                           ('TOPPADDING', (0, 0), (-1, -1), 0), ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
+                           ('LEFTPADDING', (0, 0), (-1, 0), 8), ('RIGHTPADDING', (0, 0), (-1, 0), 8), ('TOPPADDING', (0, 0), (-1, 0), 6), ('BOTTOMPADDING', (0, 0), (-1, 0), 7),
+                           ('BOTTOMPADDING', (0, 3), (-1, 3), 5)]))
+    return t
+
+
+def fichas():
+    out = []
+    ps = PALOS['palos']
+    for i in range(0, len(ps), 2):
+        par = [ficha(p) for p in ps[i:i + 2]] + ([''] if i + 1 >= len(ps) else [])
+        row = Table([par], colWidths=[ANCHO / 2] * 2, hAlign='LEFT')
+        row.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 0),
+                                 ('RIGHTPADDING', (0, 0), (-1, -1), 0), ('LEFTPADDING', (1, 0), (1, 0), ANCHO / 2 - FW)]))
+        out += [row, Spacer(1, 5 * mm)]
+    return out
+
+
 def construir(salida):
     doc = BaseDocTemplate(str(salida), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm,
                           bottomMargin=20 * mm, title='Hole in one · Manual de joc', author='Hole in one',
@@ -448,7 +560,7 @@ def construir(salida):
 
     # ---------- viento ----------
     t1 = tabla([['Força', 'Desplaçament per tram', 'A la taula'], ['0', '0', '0 cm'], ['1', '½ punt', '1 cm'],
-                ['2', '1 punt', '2 cm'], ['3', '2 punts', '4 cm']], [18 * mm, 42 * mm, 24 * mm])
+                ['2', '1 punt', '2 cm'], ['3', '2 punts', '4 cm']], [18 * mm, 42 * mm, 24 * mm], full=False)
     S.append(KeepTogether([P('El vent', 'h2'),
                            P('La carta de vent marca una de sis direccions i una força. En cada tram afectat, després d’avançar el que marca el dau, '
                              'la bola es desplaça en la direcció del vent amb la fletxa de vent:'),
@@ -585,23 +697,19 @@ def construir(salida):
         rs = ', '.join(R[k]['nombre'] for k in p['rasgos']) or '—'
         tag = ' <font color="#1d6a3d">(fix)</font>' if p['bolsa'] == 'fijo' else ''
         rows.append([f"<b>{p['nombre']}</b>{tag}", dd, f'{d[0]}–{d[1]} m', rs, G[p['golpe']]['nombre'] if p['golpe'] else '—'])
-    A(tabla(rows, [27 * mm, 52 * mm, 20 * mm, 45 * mm, 26 * mm]))
+    A(tabla(rows, [24 * mm, 50 * mm, 23 * mm, 45 * mm, 28 * mm]))
     fuera = [p['nombre'] for p in PALOS['palos'] if p['bolsa'] == 'fuera']
     if fuera:
         A(P(f"Fora del draft de moment: {', '.join(fuera)}.", 'small'))
     FA, MX = PALOS['fallos'], PALOS['maximos']
-    A(P('Fallada i cop màxim de cada pal', 'h2'))
-    rows = [['Pal', '✗ Fallada', '★ Cop màxim']]
-    for p in PALOS['palos']:
-        if p['bolsa'] != 'fuera':
-            rows.append([f"<b>{p['nombre']}</b>", FA[p['fallo']]['nombre'], MX[p['maximo']]['nombre']])
-    A(tabla(rows, [40 * mm, 50 * mm, 50 * mm]))
-    A(Spacer(1, 4))
-    rows = [['✗ Fallada', 'Efecte']] + [[f"<b>{f['nombre']}</b>", f['efecto']] for f in FA.values()]
-    A(tabla(rows, [36 * mm, 134 * mm]))
-    A(Spacer(1, 4))
-    rows = [['★ Cop màxim', 'Efecte']] + [[f"<b>{f['nombre']}</b>", f['efecto']] for f in MX.values()]
-    A(tabla(rows, [36 * mm, 134 * mm]))
+    NP = lambda campo, k: ', '.join(p['nombre'] for p in PALOS['palos'] if p[campo] == k and p['bolsa'] != 'fuera')
+    A(P('Fallades (cara ✗)', 'h2'))
+    rows = [['Fallada', 'Efecte', 'Pals']] + [[f"<b>{f['nombre']}</b>", f['efecto'], NP('fallo', k)] for k, f in FA.items()]
+    A(tabla(rows, [28 * mm, 92 * mm, 50 * mm]))
+    A(P('Cops màxims (cara ★)', 'h2'))
+    rows = [['Cop màxim', 'Efecte', 'Pals']] + [[f"<b>{f['nombre']}</b>", f['efecto'], NP('maximo', k)] for k, f in MX.items()]
+    A(tabla(rows, [28 * mm, 92 * mm, 50 * mm]))
+    A(P('Les fitxes completes de cada pal són al capítol 8.', 'small'))
     A(P('Cops especials', 'h2'))
     A(P('Cada pal del draft <b>desbloqueja un cop especial</b>, que es declara abans de tirar sense gastar cap carta. La carta d’habilitat del mateix nom '
         'permet fer aquest cop amb qualsevol pal. Com a màxim es fa un cop especial per cop.'))
@@ -619,7 +727,7 @@ def construir(salida):
     rows = [['Tret', 'Tram', 'Tipus', 'Regla']]
     for k, r in R.items():
         rows.append([f"<b>{r['nombre']}</b>", TR[r['tramo']], TIPO[r['tipo']], r['efecto']])
-    A(tabla(rows, [36 * mm, 22 * mm, 24 * mm, 88 * mm]))
+    A(tabla(rows, [36 * mm, 22 * mm, 27 * mm, 85 * mm]))
     A(P('Si una carta i un tret canvien el mateix, mana la carta.', 'small'))
 
     # ---------- 6. cartas ----------
@@ -644,7 +752,7 @@ def construir(salida):
         for c in cs:
             rows.append([f"<b>{c['nombre']}</b>" + (' <font color="#1d6a3d">(cop especial)</font>' if c.get('golpe_especial') else ''),
                          c['efecto'], str(c['copias'])])
-        A(tabla(rows, [40 * mm, 116 * mm, 14 * mm]))
+        A(tabla(rows, [40 * mm, 112 * mm, 18 * mm]))
 
     # ---------- 7. referencia rápida ----------
     A(PageBreak())
@@ -670,6 +778,13 @@ def construir(salida):
                'Proposta: cop d’aproximació amb qualsevol pal, tirant només el dau de rebot.',
                'Què fer amb el Gap wedge, el Sand wedge i el Lob wedge, que ara queden fora del draft.',
                'Escala del green (3 o 4 cm per punt) i si es recull la bola després del tercer putt.']))
+    # ---------- 8. fichas ----------
+    A(PageBreak())
+    A(P('8. Fitxes dels pals', 'h1'))
+    A(P('Les mateixes fitxes que s’imprimeixen per jugar: els daus de cada tram, la distància, la fallada (cara ✗), el cop màxim (cara ★), '
+        'els trets i el cop especial. També es poden imprimir a mida de joc des de fichas.html.'))
+    for f in fichas():
+        A(f)
     doc.build(S)
 
 
