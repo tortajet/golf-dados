@@ -11,20 +11,22 @@ Reglas para mover la bola en el recorrido. Son las que aplica el simulador (`ind
 
 Cada palo tira un número fijo de dados, uno por tramo, en este orden:
 
-| Tramo | Dado | Viento y curva |
-|---|---|---|
-| **Golpe** | El primero | No: la bola sale baja |
-| **Vuelo** | Los del medio | Sí: tramos altos |
-| **Rebote** | El último | No: la bola rueda |
+| Tramo | Dado | Viento | Curva |
+|---|---|---|---|
+| **Golpe** | El primero | Sí | No: la bola sale baja |
+| **Vuelo** | Los del medio | Sí | Sí: tramos altos |
+| **Rebote** | El último | No | No: la bola rueda |
 
-En los palos de 2 dados no hay tramo de vuelo, así que el dado de golpe cuenta como alto.
+En los palos de 2 dados no hay tramo de vuelo, así que el dado de golpe cuenta como alto: le afectan el viento y la curva.
+
+Drive y Madera 3 tienen el rasgo **golpe raso**: el viento no afecta a su dado de golpe. Los rasgos de cada palo están en [`palos.md`](palos.md).
 
 Cada palo limita los colores que se pueden usar en cada tramo (ver la tabla de palos en el simulador).
 
 ## Viento acumulado
 
 1. Al empezar el hoyo se revela la carta de viento: dirección y fuerza (0–3).
-2. En cada tramo de vuelo, la bola avanza lo que marca el dado y después el viento la desplaza:
+2. En el tramo de golpe y en cada tramo de vuelo, la bola avanza lo que marca el dado y después el viento la desplaza:
 
 | Fuerza | Desplazamiento por tramo | En la mesa |
 |---|---|---|

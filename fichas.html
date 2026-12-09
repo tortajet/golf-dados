@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fichas de palos · Golf a dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6ef;--ink:#13241a;--mut:#566a5d;--line:#d6ddd0;--pan:#fff;--v:#1d6a3d;--i:#b8432f;--r:#7a5a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
+header{padding:24px max(4vw,16px) 8px;max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,44px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px}
+header p{color:var(--mut);margin:0 0 6px;max-width:75ch}
+header a{color:var(--v)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;padding:16px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.top{padding:12px 16px 10px;color:#fff;background:var(--fc)}
+.top .fam{font:600 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.top h2{font:700 34px/1 "Barlow Condensed",sans-serif;margin:2px 0 4px}
+.top .papel{font-size:14px;opacity:.95}
+.tramos{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:1px solid var(--line)}
+.tramo{padding:8px 6px;text-align:center;border-right:1px solid var(--line)}
+.tramo:last-child{border-right:0}
+.tramo b{display:block;font:600 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:5px}
+.dots{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.dot{width:20px;height:20px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px #0003}
+.dist{display:flex;justify-content:space-between;align-items:baseline;padding:8px 16px;border-bottom:1px solid var(--line)}
+.dist strong{font:700 26px/1 "Barlow Condensed",sans-serif}
+.dist span{color:var(--mut);font-size:14px}
+ul{list-style:none;margin:0;padding:10px 16px 14px;display:grid;gap:9px}
+li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.tag{font:700 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:5px;color:#fff;background:var(--t);margin-top:2px;white-space:nowrap}
+li strong{font-weight:600}
+li small{color:var(--mut)}
+.err{padding:20px max(4vw,16px);color:var(--i)}
+@media print{
+ @page{size:A4;margin:10mm}
+ body{background:#fff;font-size:12px}
+ header{display:none}
+ .grid{grid-template-columns:repeat(2,95mm);gap:6mm;padding:0;justify-content:center}
+ .card{height:132mm;border-color:#999;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<header>
+<h1>Fichas de palos</h1>
+<p>Una ficha por palo: dados permitidos en cada tramo y sus rasgos. Las reglas completas están en <a href="https://github.com/tortajet/golf-dados/blob/main/palos.md">palos.md</a>. Al imprimir salen 4 fichas por página A4.</p>
+<p><a href="./">← Volver al simulador</a></p>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+const COL={rojo:'#d23b2c',blanco:'#f3f0e6',verde:'#2f9a52',azul:'#2c66cf',violeta:'#8547c9',amarillo:'#f2c230',fuerte:'#4a1d86'};
+const NM={rojo:'Rojo',blanco:'Blanco',verde:'Verde',azul:'Azul',violeta:'Violeta',amarillo:'Amarillo',fuerte:'Violeta fuerte'};
+const FAM={madera:['Madera','#2b4f3a'],hibrido:['Híbrido','#3f5f2a'],hierro:['Hierro','#4a5560'],wedge:['Wedge','#7a5a2a']};
+const TIP={ventaja:['Ventaja','var(--v)'],inconveniente:['Inconveniente','var(--i)'],restriccion:['Restricción','var(--r)']};
+const TR={golpe:'Golpe',vuelo:'Vuelo',rebote:'Rebote',alto:'Tramos altos',palo:'Palo'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('palos.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ document.getElementById('grid').innerHTML=d.palos.map(p=>{
+  const [fam,fc]=FAM[p.familia]||[p.familia,'#333'];
+  const tr=p.tramos.map(t=>`<div class="tramo"><b>${TR[t.tramo]}</b><div class="dots">${t.dados.map(x=>`<span class="dot" style="--c:${COL[x]}" title="${NM[x]}" aria-label="${NM[x]}"></span>`).join('')}</div></div>`).join('');
+  const rs=p.rasgos.map(id=>{const r=d.rasgos[id],[tl,tc]=TIP[r.tipo];return`<li><span class="tag" style="--t:${tc}">${tl}</span><div><strong>${esc(r.nombre)}</strong> <small>· ${TR[r.tramo]}</small><br>${esc(r.efecto)}</div></li>`}).join('');
+  return`<article class="card"><div class="top" style="--fc:${fc}"><div class="fam">${esc(fam)}</div><h2>${esc(p.nombre)}</h2><div class="papel">${esc(p.papel)}</div></div><div class="tramos" style="--n:${p.tramos.length}">${tr}</div><div class="dist"><strong>${p.distancia.m[0]}–${p.distancia.m[1]} m</strong><span>${p.distancia.cm[0]}–${p.distancia.cm[1]} cm en la mesa</span></div><ul>${rs}</ul></article>`}).join('');
+}).catch(e=>{document.getElementById('grid').outerHTML=`<p class="err">No se pudo cargar palos.json (${esc(e.message)}). Abre esta página desde GitHub Pages o desde un servidor local.</p>`});
+</script>
+</body></html>

@@ -171,12 +171,12 @@ li{margin-bottom:6px}
 </div></div>
 
 <div class="band"><div class="wrap"><h2>Palos y dados permitidos</h2>
-<p class="sub">Distancia media con la combinación más corta y la más larga que permite cada palo, cayendo en calle, sin viento ni efecto.</p>
+<p class="sub">Distancia media con la combinación más corta y la más larga que permite cada palo, cayendo en calle, sin viento ni efecto. Los rasgos de cada palo están en las <a href="https://tortajet.github.io/golf-dados/fichas.html" target="_blank" rel="noopener" style="color:var(--acc)">fichas de palos</a>; el simulador solo aplica, de momento, el golpe raso de Drive y Madera 3.</p>
 <div class="scroll"><table class="cl" id="clubT"><thead><tr><th>Palo</th><th>Golpe</th><th>Vuelo</th><th>Rebote</th><th>Distancia media</th><th>En la mesa</th></tr></thead><tbody></tbody></table></div></div></div>
 <div class="band" style="padding-top:0"><div class="wrap"><h2>Reglas que aplica el simulador</h2>
 <ol>
- <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afectan el viento ni la curva.</li>
- <li><b>Vuelo:</b> cada dado del medio es un tramo alto. Avanza su valor y el viento lo desplaza ½, 1 o 2 puntos según su fuerza (1, 2 o 3).</li>
+ <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afecta la curva, pero sí el viento, igual que a un tramo de vuelo. Drive y Madera 3 tienen <b>golpe raso</b>: el viento tampoco afecta a su dado de golpe.</li>
+ <li><b>Vuelo:</b> cada dado del medio es un tramo alto. Avanza su valor y el viento lo desplaza ½, 1 o 2 puntos según su fuerza (1, 2 o 3). La curva solo afecta a los tramos de vuelo.</li>
  <li><b>Viento acumulado:</b> cada tramo sale en la dirección en que acabó el anterior, así que el desvío crece tramo a tramo. En la mesa, la regla se apoya en los dos últimos puntos de la bola. Si se desactiva, el viento desplaza tantos puntos como su fuerza y la dirección no cambia.</li>
  <li><b>Curva:</b> el efecto lateral desplaza cada tramo en vuelo 1 punto con draw o fade y 2 con hook o slice. Como cada tramo hereda la dirección del anterior, la curva crece hacia el final, como en el golf real. Sin viento acumulado, el tramo n.º k se desplaza k puntos (2k con hook o slice).</li>
  <li><b>Palos de 2 dados:</b> no tienen tramo de vuelo, así que el dado de golpe cuenta como alto.</li>
@@ -205,8 +205,8 @@ for(const k of GRD)if(!Array.isArray(V[k]))V[k]=[...DEF[k]];
 const save=()=>{try{localStorage.setItem('golfdados.v1',JSON.stringify(V))}catch(e){}};
 const ok=d=>V[d].every(x=>typeof x==='number'&&isFinite(x)&&x>=0);
 const CLUBS={
- drive:{n:'Drive',sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['rojo','amarillo'],['verde']],def:['rojo','rojo','amarillo','verde'],spin:0},
- madera:{n:'Madera 3',sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','amarillo'],['amarillo','blanco'],['amarillo','blanco'],['verde','azul']],def:['amarillo','amarillo','blanco','verde'],spin:0},
+ drive:{n:'Drive',raso:1,sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['rojo','amarillo'],['verde']],def:['rojo','rojo','amarillo','verde'],spin:0},
+ madera:{n:'Madera 3',raso:1,sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','amarillo'],['amarillo','blanco'],['amarillo','blanco'],['verde','azul']],def:['amarillo','amarillo','blanco','verde'],spin:0},
  hibrido:{n:'Híbrido',sl:['golpe','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['verde','azul']],def:['rojo','amarillo','verde'],spin:0},
  h5:{n:'Hierro 5',sl:['golpe','vuelo','rebote'],al:[['rojo','amarillo','blanco'],['blanco','verde'],['azul','violeta']],def:['amarillo','blanco','azul'],spin:0},
  h8:{n:'Hierro 8',sl:['golpe','vuelo','rebote'],al:[['blanco','verde'],['verde','azul'],['violeta']],def:['blanco','verde','violeta'],spin:0},
@@ -271,9 +271,11 @@ function sim(vals,start,useT,f0){
  let p={...start},k=0,last={x:ux,y:uy},hx=ux,hy=uy,bent=false;const segs=[];
  for(let i=0;i<sl.length-1;i++){
   const ph=i===0&&pesado,d=ph?Math.floor(vals[0]/2):vals[i],w=sl[i]==='vuelo'||two;let dx=hx*d,dy=hy*d,l=0;const inh=acum&&bent;
-  if(w){k++;l=acum?lat:lat*k;dx+=-hy*l+wx;dy+=hx*l+wy}
-  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:i===0?d0:st.slots[i],sel:st.slots[i],raw:vals[i],ph,v:d,a,b:{...p},l,w,wm:w?wm:0,inh});last={x:dx,y:dy};
-  if(acum){const L=Math.hypot(dx,dy)||1;hx=dx/L;hy=dy/L;if(w&&(l||wm))bent=true}
+  const vw=w||(i===0&&!CLUBS[st.club].raso);
+  if(w){k++;l=acum?lat:lat*k;dx+=-hy*l;dy+=hx*l}
+  if(vw){dx+=wx;dy+=wy}
+  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:i===0?d0:st.slots[i],sel:st.slots[i],raw:vals[i],ph,v:d,a,b:{...p},l,w,wm:vw?wm:0,inh});last={x:dx,y:dy};
+  if(acum){const L=Math.hypot(dx,dy)||1;hx=dx/L;hy=dy/L;if(l||(vw&&wm))bent=true}
  }
  const T=useT?terr(p.x,p.y):'calle',f=FACT[T],rv=vals[sl.length-1];
  const sp=st.spin<0?-3:st.spin>0?2:0;
@@ -306,7 +308,7 @@ function renderControls(){
  const sl=CLUBS[st.club].sl;let vc=0;
  $('#slots').innerHTML=sl.map((r,i)=>{
   const lab=r==='golpe'?'Golpe':r==='vuelo'?`Vuelo ${++vc}`:'Rebote';
-  const hint=r==='golpe'?(sl.length===2?'cuenta como alto: viento y curva':'sale bajo, sin viento')+(i===0&&bunk()?(down(st.slots[0])!==st.slots[0]?`. En búnker se tira ${NM[down(st.slots[0])].toLowerCase()}`:'. En búnker: no puede bajar más'):''):r==='vuelo'?'alto: viento y curva':'rueda según el terreno';
+  const hint=r==='golpe'?(sl.length===2?'cuenta como alto: viento y curva':(CLUBS[st.club].raso?'golpe raso: sin viento ni curva':'sale bajo: viento, sin curva'))+(i===0&&bunk()?(down(st.slots[0])!==st.slots[0]?`. En búnker se tira ${NM[down(st.slots[0])].toLowerCase()}`:'. En búnker: no puede bajar más'):''):r==='vuelo'?'alto: viento y curva':'rueda según el terreno';
   return`<div class="slot"><div><b>${lab}</b><small>${hint}</small></div><div class="chips">${GRD.map(d=>{const inB=base(i).includes(d),ext=!inB&&st.grado&&near(i).includes(d),en=(inB||ext)&&ok(d);return`<button class="chip ${st.slots[i]===d?'on':''} ${ext?'ext':''}" data-slot="${i}" data-die="${d}" ${en?'':'disabled'} style="--c:${COL[d]}" aria-label="${NM[d]}" title="${NM[d]}${ext?' (con la carta Cambio de grado)':en?'':' (no permitido con este palo)'}"></button>`}).join('')}</div></div>`}).join('');
  seg('#lat',[[-2,'Hook'],[-1,'Draw'],[0,'Recto'],[1,'Fade'],[2,'Slice']],st.lat,'lat');
  seg('#spin',[[-1,'Backspin −3'],[0,'Neutro'],[1,'Topspin +2']],st.spin,'spin');
@@ -320,8 +322,8 @@ function renderResult(){
  const rows=r.segs.map(s=>{
   const lab=s.role==='golpe'?'Golpe':s.role==='vuelo'?`Vuelo ${++vc}`:'Rebote';let det;
   const ph=s.ph?`golpe pesado, el ${s.raw} cuenta la mitad: `:'';
-  if(s.role!=='rebote'&&mesa()){det=ph+`regla ${cm(s.v)}${s.inh?' apoyada en el tramo anterior':''}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, flecha de viento ${cm(s.wm)} ${WN[st.wdir]}`}
-  else if(s.role!=='rebote'){det=ph+`avanza ${s.v}${s.inh?' siguiendo el tramo anterior':''}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, viento ${nf(s.wm)} ${WN[st.wdir]}`}
+  if(s.role!=='rebote'&&mesa()){det=ph+`regla ${cm(s.v)}${s.inh?' apoyada en el tramo anterior':''}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.wm)det+=`, flecha de viento ${cm(s.wm)} ${WN[st.wdir]}`}
+  else if(s.role!=='rebote'){det=ph+`avanza ${s.v}${s.inh?' siguiendo el tramo anterior':''}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.wm)det+=`, viento ${nf(s.wm)} ${WN[st.wdir]}`}
   else if(s.f===0)det=s.T==='bunker'?'cae en búnker: se clava':s.T==='agua'?'cae al agua':'sale fuera de límites';
   else det=`${s.v} × ${LB[s.T]} ${s.f===1?'×1':'×½'}${s.sp<0?' − 3 backspin':s.sp>0?' + 2 topspin':''} → rueda ${s.roll}${mesa()&&s.roll?`: regla ${cm(s.roll)}`:''}`;
   return`<tr><td>${lab}</td><td><span class="die" style="--c:${COL[s.die]}" data-w="${LIGHT(s.die)?1:''}">${s.raw??s.v}</span></td><td>${det}${s.sel&&s.sel!==s.die?` (${NM[s.sel].toLowerCase()} bajado un grado por el búnker)`:''}${base(r.segs.indexOf(s)).includes(s.sel??s.die)?'':' <b>(carta Cambio de grado)</b>'}</td></tr>`}).join('');
@@ -412,7 +414,7 @@ function drawProf(){
  let o=`<line x1="0" x2="${W}" y1="${G}" y2="${G}" style="stroke:var(--line)" stroke-width="2"/>`,c=0,lines='';
  air.forEach((g,i)=>{
   const a=c,b=c+lens[i],x0=L+a*sx,w=(b-a)*sx;
-  if(g.w&&st.wf){o+=`<rect x="${x0}" y="0" width="${w}" height="${G}" style="fill:var(--wind)"/>`;if(w>=64)o+=`<text class="plab" x="${x0+6}" y="17">viento ${st.wf}</text>`}
+  if(g.wm){o+=`<rect x="${x0}" y="0" width="${w}" height="${G}" style="fill:var(--wind)"/>`;if(w>=64)o+=`<text class="plab" x="${x0+6}" y="17">viento ${st.wf}</text>`}
   const p=[];for(let j=0;j<=20;j++){const t=a+(b-a)*j/20;p.push(`${(L+t*sx).toFixed(1)},${hy(t).toFixed(1)}`)}
   lines+=`<polyline points="${p.join(' ')}" fill="none" style="stroke:var(--ink)" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><polyline points="${p.join(' ')}" fill="none" stroke="${COL[g.die]}" stroke-width="4.5" stroke-linecap="round"/>`;
   if(w>=70)lines+=`<text class="plab" x="${x0+w/2}" y="${G+18}" text-anchor="middle">${g.role==='golpe'?'Golpe':'Vuelo'} ${g.v}</text>`;

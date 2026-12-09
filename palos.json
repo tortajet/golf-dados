@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "notas": "Fichas de los palos. Los rasgos tienen nombre y regla fijos para reutilizarlos en el catálogo. Distancia: media con la combinación de dados más corta y la más larga que permite el palo, cayendo en calle, sin viento ni efecto ni rasgos.",
+  "rasgos": {
+    "golpe_raso": {
+      "nombre": "Golpe raso",
+      "tramo": "golpe",
+      "tipo": "ventaja",
+      "efecto": "El viento no afecta al dado de golpe."
+    },
+    "potente": {
+      "nombre": "Potente",
+      "tramo": "golpe",
+      "tipo": "ventaja",
+      "efecto": "Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo."
+    },
+    "expuesto": {
+      "nombre": "Expuesto al viento",
+      "tramo": "alto",
+      "tipo": "inconveniente",
+      "efecto": "En los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada."
+    },
+    "solo_tee": {
+      "nombre": "Solo desde el tee",
+      "tramo": "palo",
+      "tipo": "restriccion",
+      "efecto": "Fuera del tee, el dado de golpe baja un grado."
+    },
+    "penetrante": {
+      "nombre": "Vuelo penetrante",
+      "tramo": "vuelo",
+      "tipo": "ventaja",
+      "efecto": "Con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos."
+    },
+    "se_engancha": {
+      "nombre": "Se engancha en el rough",
+      "tramo": "golpe",
+      "tipo": "inconveniente",
+      "efecto": "Desde el rough, además del −2, el dado de golpe baja un grado."
+    },
+    "corta_hierba": {
+      "nombre": "Corta la hierba",
+      "tramo": "golpe",
+      "tipo": "ventaja",
+      "efecto": "Desde el rough no hay −2 al dado de golpe."
+    },
+    "sin_backspin": {
+      "nombre": "Sin backspin",
+      "tramo": "rebote",
+      "tipo": "inconveniente",
+      "efecto": "No se puede declarar backspin."
+    },
+    "trabajable": {
+      "nombre": "Trabajable",
+      "tramo": "vuelo",
+      "tipo": "ventaja",
+      "efecto": "Tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto."
+    },
+    "exigente": {
+      "nombre": "Exigente",
+      "tramo": "golpe",
+      "tipo": "inconveniente",
+      "efecto": "Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2."
+    },
+    "dosificable": {
+      "nombre": "Dosificable",
+      "tramo": "vuelo",
+      "tipo": "ventaja",
+      "efecto": "Después de tirar, puedes restar 1 o 2 al dado de vuelo."
+    },
+    "efecto": {
+      "nombre": "Efecto",
+      "tramo": "rebote",
+      "tipo": "ventaja",
+      "efecto": "El backspin resta 4 en vez de 3."
+    },
+    "medio_golpe": {
+      "nombre": "Medio golpe",
+      "tramo": "golpe",
+      "tipo": "ventaja",
+      "efecto": "Antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba."
+    },
+    "explosion": {
+      "nombre": "Explosión",
+      "tramo": "golpe",
+      "tipo": "ventaja",
+      "efecto": "Desde el búnker no hay golpe pesado. El dado de golpe sí baja un grado."
+    },
+    "retroceso": {
+      "nombre": "Retroceso",
+      "tramo": "rebote",
+      "tipo": "ventaja",
+      "efecto": "El backspin resta 5 en vez de 3. Si el rebote queda en negativo, la bola retrocede esos puntos."
+    }
+  },
+  "palos": [
+    {
+      "id": "drive",
+      "nombre": "Drive",
+      "familia": "madera",
+      "papel": "El más largo, pero solo rinde desde el tee y sufre con el viento.",
+      "tramos": [
+        {
+          "tramo": "golpe",
+          "dados": [
+            "rojo",
+            "fuerte"
+          ]
+        },
+        {
+          "tramo": "vuelo",
+          "dados": [
+            "rojo",
+            "amarillo"
+          ]
+        },
+        {
+          "tramo": "vuelo",
+          "dados": [
+            "rojo",
+            "amarillo"
+          ]
+        },
+        {
+          "tramo": "rebote",
+          "dados": [
+            "verde"
+          ]
+        }
+      ],
+      "rasgos": [
+        "golpe_raso",
+        "potente",
+        "expuesto",
+        "solo_tee"
+      ],
+      "distancia": {
+        "m": [
+          266,
+          281
+        ],
+        "cm": [
+          76,
+          80
+        ]
+      }
+    },
+    {
+      "id": "madera3",
+      "nombre": "Madera 3",
+      "familia": "madera",
+      "papel": "Casi tan larga como el drive y más estable con viento, también desde la calle.",
+      "tramos": [
+        {
+          "tramo": "golpe",
+          "dados": [
+            "rojo",
+            "amarillo"
+          ]
+        },
+        {
+          "tramo": "vuelo",
+          "dados": [
+            "amarillo",
+            "blanco"
+          ]
+        },
+        {
+          "tramo": "vuelo",
+          "dados": [
+            "amarillo",
+            "blanco"
+          ]
+        },
+        {
+          "tramo": "rebote",
+          "dados": [
+            "verde",
+            "azul"
+          ]
+        }
+      ],
+      "rasgos": [
+        "golpe_raso",
+        "penetrante",
+        "se_engancha"
+      ],
+      "distancia": {
+        "m": [
+          246,
+          266
+        ],
+        "cm": [
+          70,
+          76
+        ]
+      }
+    },
+    {
+      "id": "hibrido",
+      "nombre": "Híbrido",
+      "familia": "hibrido",
+      "papel": "El comodín para salir lejos del rough.",
+      "tramos": [
+        {
+          "tramo": "golpe",
+          "dados": [
+            "rojo",
+            "fuerte"
+          ]
+        },
+        {
+          "tramo": "vuelo",
+          "dados": [
+            "rojo",
+            "amarillo"
+          ]
+        },
+        {
+          "tramo": "rebote",
+          "dados": [
+            "verde",
+            "azul"
+          ]
+        }
+      ],
+      "rasgos": [
+        "corta_hierba",
+        "sin_backspin"
+      ],
+      "distancia": {
+        "m": [
+          189,
+          208
+        ],
+        "cm": [
+          54,
+          59
+        ]
+      }
+    },
+    {
+      "id": "hierro5",
+      "nombre": "Hierro 5",
+      "familia": "hierro",
+      "papel": "Mucho rango y control de la curva, pero castiga el mal contacto.",
+      "tramos": [
+        {
+          "tramo": "golpe",
+          "dados": [
+            "rojo",
+            "amarillo",
+            "blanco"
+          ]
+        },
+        {
+          "tramo": "vuelo",
+          "dados": [
+            "blanco",
+            "verde"
+          ]
+        },
+        {
+          "tramo": "rebote",
+          "dados": [
+            "azul",
+            "violeta"
+          ]
+        }
+      ],
+      "rasgos": [
+        "exigente",
+        "trabajable"
+      ],
+      "distancia": {
+        "m": [
+          145,
+          184
+        ],
+        "cm": [
+          41,
+          53
+        ]
+      }
+    },
+    {
+      "id": "hierro8",
+      "nombre": "Hierro 8",
+      "familia": "hierro",
+      "papel": "Para atacar el green: se ajusta la distancia y la bola frena.",
+      "tramos": [
+        {
+          "tramo": "golpe",
+          "dados": [
+            "blanco",
+            "verde"
+          ]
+        },
+        {
+          "tramo": "vuelo",
+          "dados": [
+            "verde",
+            "azul"
+          ]
+        },
+        {
+          "tramo": "rebote",
+          "dados": [
+            "violeta"
+          ]
+        }
+      ],
+      "rasgos": [
+        "dosificable",
+        "efecto"
+      ],
+      "distancia": {
+        "m": [
+          125,
+          145
+        ],
+        "cm": [
+          36,
+          41
+        ]
+      }
+    },
+    {
+      "id": "pitching",
+      "nombre": "Pitching",
+      "familia": "wedge",
+      "papel": "Aproximaciones de media distancia, con golpe completo o medio.",
+      "tramos": [
+        {
+          "tramo": "golpe",
+          "dados": [
+            "blanco",
+            "verde"
+          ]
+        },
+        {
+          "tramo": "rebote",
+          "dados": [
+            "azul",
+            "violeta"
+          ]
+        }
+      ],
+      "rasgos": [
+        "medio_golpe",
+        "efecto"
+      ],
+      "distancia": {
+        "m": [
+          79,
+          111
+        ],
+        "cm": [
+          23,
+          32
+        ]
+      }
+    },
+    {
+      "id": "wedge",
+      "nombre": "Wedge",
+      "familia": "wedge",
+      "papel": "Saca la bola del búnker y la para en seco, pero vuela alta.",
+      "tramos": [
+        {
+          "tramo": "golpe",
+          "dados": [
+            "azul",
+            "violeta"
+          ]
+        },
+        {
+          "tramo": "rebote",
+          "dados": [
+            "violeta"
+          ]
+        }
+      ],
+      "rasgos": [
+        "explosion",
+        "retroceso",
+        "expuesto"
+      ],
+      "distancia": {
+        "m": [
+          54,
+          72
+        ],
+        "cm": [
+          15,
+          21
+        ]
+      }
+    }
+  ]
+}

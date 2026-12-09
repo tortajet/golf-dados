@@ -31,6 +31,10 @@ Las reglas para mover la bola en el recorrido están en [`golpe.md`](golpe.md).
 
 Las 24 cartas de habilidad (2 por jugador en cada hoyo), el draft y la composición del mazo (30 cartas) están en [`cartas.md`](cartas.md). Los mismos datos, en formato para código, están en [`cartas.json`](cartas.json).
 
+## Palos
+
+Las fichas de los palos (dados por tramo y rasgos propios de cada palo) están en [`palos.md`](palos.md) y [`palos.json`](palos.json). Para imprimirlas: https://tortajet.github.io/golf-dados/fichas.html
+
 ## El green
 
 El minijuego de putt (fieltro aparte, un dado de cualquier color, caídas y plantillas curvas) está en [`green.md`](green.md).
