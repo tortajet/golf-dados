@@ -8,7 +8,8 @@ Catálogo de palos del juego. Cada ficha dice qué dados tira el palo en cada tr
 
 - Al empezar cada hoyo, después de revelar el hoyo y su carta de viento, cada jugador elige **4 palos** del catálogo. El putter no cuenta: siempre se lleva.
 - Como se elige después de ver el viento, los rasgos de viento pesan en la decisión: con fuerza 3, el Drive (Expuesto al viento) es arriesgado y la Madera 3 o el Hierro 2 se vuelven atractivos.
-- Solo se puede golpear con los 4 palos elegidos. Desde el búnker valen los que permitan sus reglas (ver [`golpe.md`](golpe.md)).
+- Solo se puede golpear con los 4 palos elegidos. Desde el búnker valen los que permitan sus reglas (ver [`golpe.md`](golpe.md)). Si no llevas ninguno válido, juegas el más corto de la bolsa solo con golpe y rebote, el golpe baja dos grados y sin rasgos de ventaja.
+- El simulador (`index.html`) tiene el catálogo completo, la bolsa de 4 palos y aplica todos los rasgos salvo Trabajable, que solo cambia el orden de las decisiones en la mesa.
 
 ## Cómo se lee una ficha
 
@@ -390,6 +391,6 @@ Existen otros palos poco habituales que no se han incluido: maderas 11 y superio
 
 ## Pendiente
 
-- **Búnker sin palo válido:** si un jugador no lleva ningún palo permitido para salir del búnker, hace falta una regla. Propuesta: juega con el palo más corto que lleve y el dado de golpe baja dos grados.
-- Aplicar los rasgos en el simulador y medir el efecto de cada uno. Ahora el simulador solo tiene 7 palos y solo aplica Golpe raso.
+- **Bolsa sin palos cortos:** con 4 palos se puede llegar cerca del green sin ningún palo que haga menos de 100 m, y entonces la bola se pasa una y otra vez. Falta decidir si hace falta una regla (por ejemplo, golpe a media potencia con cualquier palo) o si es parte del riesgo al elegir la bolsa.
+- Medir con el simulador cuánto vale cada rasgo y equilibrar los palos.
 - El hueco entre el Hierro 9 (121 m de media) y el Pitching wedge (95 m) es el mayor de la escalera.

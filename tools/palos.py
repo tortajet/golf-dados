@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera palos.json y palos.md a partir de la definición del catálogo de palos.
+"""Genera palos.json, palos.md y el catálogo del simulador (index.html) a partir de la definición del catálogo de palos.
 
 Uso: python3 tools/palos.py   (desde la raíz del repo)
 
@@ -135,7 +135,8 @@ def markdown(cat):
     w('## Elegir los palos del hoyo\n')
     w('- Al empezar cada hoyo, después de revelar el hoyo y su carta de viento, cada jugador elige **4 palos** del catálogo. El putter no cuenta: siempre se lleva.')
     w('- Como se elige después de ver el viento, los rasgos de viento pesan en la decisión: con fuerza 3, el Drive (Expuesto al viento) es arriesgado y la Madera 3 o el Hierro 2 se vuelven atractivos.')
-    w('- Solo se puede golpear con los 4 palos elegidos. Desde el búnker valen los que permitan sus reglas (ver [`golpe.md`](golpe.md)).\n')
+    w('- Solo se puede golpear con los 4 palos elegidos. Desde el búnker valen los que permitan sus reglas (ver [`golpe.md`](golpe.md)). Si no llevas ninguno válido, juegas el más corto de la bolsa solo con golpe y rebote, el golpe baja dos grados y sin rasgos de ventaja.')
+    w('- El simulador (`index.html`) tiene el catálogo completo, la bolsa de 4 palos y aplica todos los rasgos salvo Trabajable, que solo cambia el orden de las decisiones en la mesa.\n')
     w('## Cómo se lee una ficha\n')
     w('- **Tramos:** un dado por tramo, en orden: golpe, vuelo (si lo hay) y rebote, con los colores permitidos en cada uno.')
     w('- **Rasgos:** reglas propias del palo. Cada rasgo dice a qué tramo afecta y si es una ventaja, un inconveniente o una restricción.')
@@ -187,8 +188,8 @@ def markdown(cat):
     w('## Fuera del catálogo\n')
     w('Existen otros palos poco habituales que no se han incluido: maderas 11 y superiores, mini driver, híbrido 6, chipper y wedges de más de 60°. El putter no tiene ficha: se usa siempre en el green (ver [`green.md`](green.md)).\n')
     w('## Pendiente\n')
-    w('- **Búnker sin palo válido:** si un jugador no lleva ningún palo permitido para salir del búnker, hace falta una regla. Propuesta: juega con el palo más corto que lleve y el dado de golpe baja dos grados.')
-    w('- Aplicar los rasgos en el simulador y medir el efecto de cada uno. Ahora el simulador solo tiene 7 palos y solo aplica Golpe raso.')
+    w('- **Bolsa sin palos cortos:** con 4 palos se puede llegar cerca del green sin ningún palo que haga menos de 100 m, y entonces la bola se pasa una y otra vez. Falta decidir si hace falta una regla (por ejemplo, golpe a media potencia con cualquier palo) o si es parte del riesgo al elegir la bolsa.')
+    w('- Medir con el simulador cuánto vale cada rasgo y equilibrar los palos.')
     w('- El hueco entre el Hierro 9 (121 m de media) y el Pitching wedge (95 m) es el mayor de la escalera.')
     return '\n'.join(o) + '\n'
 
@@ -197,4 +198,11 @@ if __name__ == '__main__':
     cat = construir()
     (ROOT / 'palos.json').write_text(json.dumps(cat, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (ROOT / 'palos.md').write_text(markdown(cat), encoding='utf-8')
+    # Catálogo incrustado en el simulador (index.html), entre los marcadores
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    ini, fin = '/*catalogo*/', '/*fin catalogo*/'
+    i, j = html.index(ini) + len(ini), html.index(fin)
+    mini = {k: cat[k] for k in ('familias', 'rasgos', 'palos')}
+    html = html[:i] + json.dumps(mini, ensure_ascii=False, separators=(',', ':')) + html[j:]
+    (ROOT / 'index.html').write_text(html, encoding='utf-8')
     print(f"{len(cat['palos'])} palos, {len(cat['rasgos'])} rasgos")

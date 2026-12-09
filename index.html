@@ -77,6 +77,18 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 #dice input{width:2.9em;font:16px Barlow,sans-serif;padding:5px 2px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
 #dice td{padding:5px 3px}#dice td.n{padding:5px 6px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 #dice th{white-space:nowrap}
+.bagd{margin-top:10px;font-size:15px}.bagd summary{cursor:pointer;color:var(--acc);font-weight:600}
+.bagf{margin-top:8px}.bagf small{display:block;color:var(--mut);font-size:13px;margin-bottom:3px}
+.bagc{min-height:36px;font-size:14px;padding:0 9px}.bagc:disabled{opacity:.35;cursor:not-allowed}
+.trt{font-size:14px;line-height:1.4;margin-bottom:6px}.trt i{color:var(--mut)}.trt.off{opacity:.5}
+.tg{display:inline-block;font:600 12px Barlow,sans-serif;padding:1px 6px;border-radius:5px;color:#fff;margin-right:2px}
+.tv{background:#1d6a3d}.ti{background:#b8432f}.tr{background:#7a5a12}
+.trn{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+#clubT .famr th{font:700 18px "Barlow Condensed",sans-serif;padding-top:14px}
+#clubT .rs{white-space:normal;font-size:14px;color:var(--mut);min-width:14em}
+#clubT tr.inbag td:first-child{color:var(--acc)}
+#seg-dis{}
+.seg:disabled{opacity:.35;cursor:not-allowed}
 #dice td:nth-child(2) input,#dice td:nth-child(3) input{border:1px dashed #b89a55;background:color-mix(in srgb,#ecdba6 35%,var(--bg))}
 .dot{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--c);vertical-align:-3px;margin-right:6px;box-shadow:inset 0 0 0 1px #0003}
 ol{padding-left:1.3em;margin:0}
@@ -120,14 +132,16 @@ li{margin-bottom:6px}
  <div class="panel">
   <div class="grp"><h3>Vista</h3><div class="segs" id="mode"></div></div>
   <div class="grp" id="mesaG"><h3>Escala y mesa</h3><div class="segs" id="sc"></div><div class="dims"><label for="tw">Mesa</label><input type="number" id="tw" min="40" max="400" inputmode="numeric" aria-label="Largo de la mesa en cm"> × <input type="number" id="th" min="40" max="300" inputmode="numeric" aria-label="Ancho de la mesa en cm"> cm</div></div>
-  <div class="grp"><h3>Palo</h3><div class="segs" id="clubs"></div><div class="sub" id="bnote" style="margin-top:6px"></div></div>
+  <div class="grp"><h3>Palo</h3><div class="segs" id="clubs"></div><div class="sub" id="bnote" style="margin-top:6px"></div>
+   <details class="bagd"><summary>Bolsa: <span id="bagN"></span></summary><div id="bag"></div><label class="chk" style="margin-top:8px"><input type="checkbox" id="todos"> Todos los palos, sin bolsa (para probar)</label></details></div>
+  <div class="grp"><h3>Rasgos del palo</h3><div id="traits"></div><div id="topts"></div><div id="dosG" hidden><h3 style="margin-top:8px">Dosificable: restar al último dado alto</h3><div class="segs" id="dos"></div></div></div>
   <div class="grp"><h3>Dados por tramo</h3><div id="slots"></div></div>
   <div class="grp"><h3>Efecto lateral</h3><div class="segs" id="lat"></div></div>
   <div class="grp"><h3>Efecto vertical</h3><div class="segs" id="spin"></div></div>
   <div class="grp"><h3>Viento: dirección y fuerza</h3><div class="segs" id="wdir"></div><div class="segs" id="wf" style="margin-top:6px"></div></div>
   <div class="grp"><h3 id="aimL">Apuntar</h3><input type="range" id="aim" min="-20" max="20" step="1" value="0" aria-label="Ángulo de apunte"></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="grado"> Carta Cambio de grado: un dado sube o baja un grado, aunque el palo no lo permita</label></div>
-  <div class="grp"><label class="chk"><input type="checkbox" id="rough"> Carta Juego desde el rough: desde el búnker, cualquier palo, sin bajar el dado ni golpe pesado</label></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="rough"> Carta Juego desde el rough: sin −2 desde el rough y sin restricciones del búnker</label></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="acum" checked> Viento acumulado: cada tramo sigue la dirección en que acabó el anterior</label></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="fallo" checked> Golpe fallado si el dado de golpe saca su cara más baja</label></div>
   <button class="go" id="go">Tirar dados</button>
@@ -171,11 +185,11 @@ li{margin-bottom:6px}
 </div></div>
 
 <div class="band"><div class="wrap"><h2>Palos y dados permitidos</h2>
-<p class="sub">Distancia media con la combinación más corta y la más larga que permite cada palo, cayendo en calle, sin viento ni efecto. Los rasgos de cada palo están en las <a href="https://tortajet.github.io/golf-dados/fichas.html" target="_blank" rel="noopener" style="color:var(--acc)">fichas de palos</a>; el simulador tiene 7 palos del catálogo y solo aplica, de momento, el golpe raso de Drive y Madera 3.</p>
-<div class="scroll"><table class="cl" id="clubT"><thead><tr><th>Palo</th><th>Golpe</th><th>Vuelo</th><th>Rebote</th><th>Distancia media</th><th>En la mesa</th></tr></thead><tbody></tbody></table></div></div></div>
+<p class="sub">Distancia media con la combinación más corta y la más larga que permite cada palo, cayendo en calle, sin viento ni efecto. Los 23 palos del catálogo con sus rasgos, que el simulador aplica. También están en las <a href="https://tortajet.github.io/golf-dados/fichas.html" target="_blank" rel="noopener" style="color:var(--acc)">fichas de palos</a> para imprimir.</p>
+<div class="scroll"><table class="cl" id="clubT"><thead><tr><th>Palo</th><th>Golpe</th><th>Vuelo</th><th>Rebote</th><th>Distancia media</th><th>En la mesa</th><th>Rasgos</th></tr></thead><tbody></tbody></table></div></div></div>
 <div class="band" style="padding-top:0"><div class="wrap"><h2>Reglas que aplica el simulador</h2>
 <ol>
- <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afecta la curva, pero sí el viento, igual que a un tramo de vuelo. Los palos con <b>golpe raso</b> (aquí, Drive y Madera 3) tampoco sufren el viento en el dado de golpe.</li>
+ <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afecta la curva, pero sí el viento, igual que a un tramo de vuelo. Los palos con <b>golpe raso</b> (Drive, Madera 3, Madera 4, Hierro 1 y Hierro 2) tampoco sufren el viento en el dado de golpe.</li>
  <li><b>Vuelo:</b> cada dado del medio es un tramo alto. Avanza su valor y el viento lo desplaza ½, 1 o 2 puntos según su fuerza (1, 2 o 3). La curva solo afecta a los tramos de vuelo.</li>
  <li><b>Viento acumulado:</b> cada tramo sale en la dirección en que acabó el anterior, así que el desvío crece tramo a tramo. En la mesa, la regla se apoya en los dos últimos puntos de la bola. Si se desactiva, el viento desplaza tantos puntos como su fuerza y la dirección no cambia.</li>
  <li><b>Curva:</b> el efecto lateral desplaza cada tramo en vuelo 1 punto con draw o fade y 2 con hook o slice. Como cada tramo hereda la dirección del anterior, la curva crece hacia el final, como en el golf real. Sin viento acumulado, el tramo n.º k se desplaza k puntos (2k con hook o slice).</li>
@@ -185,7 +199,10 @@ li{margin-bottom:6px}
  <li><b>Golpe fallado:</b> si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha.</li>
  <li><b>Modo mesa:</b> cada punto de dado son 2 cm. Los tramos se miden con una regla transparente, la curva con una escuadra perpendicular apoyada al final del tramo y el viento con una flecha marcada cada 2 cm. Para saber el terreno, cuenta el centro de la ficha de bola.</li>
  <li><b>Green:</b> se juega en un fieltro aparte a 3 cm por punto, con 1 dado de cualquier color. Se apunta a ojo con un marcador. Cuesta abajo el dado suma la fuerza de la caída, cuesta arriba la resta, y de lado la bola sigue la plantilla curva. Si pasa por el hoyo con 0–2 puntos de sobra entra; con 3–4 toca el borde; a 1 punto o menos es putt dado.</li>
- <li><b>Búnker:</b> desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un golpe pesado: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Esta regla sustituye al golpe fallado normal. La carta Juego desde el rough anula todas estas restricciones.</li>
+ <li><b>Búnker:</b> desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un golpe pesado: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Esta regla sustituye al golpe fallado normal. Si no llevas ningún palo permitido, juegas el más corto de la bolsa solo con su dado de golpe y su dado de rebote, el golpe baja dos grados y el palo pierde sus rasgos de ventaja. La carta Juego desde el rough anula todas estas restricciones.</li>
+ <li><b>Rough:</b> desde el rough, −2 al dado de golpe.</li>
+ <li><b>Bolsa:</b> cada jugador lleva 4 palos por hoyo, más el putter. Solo se puede golpear con ellos. La casilla «Todos los palos» quita el límite para probar.</li>
+ <li><b>Rasgos:</b> cada palo tiene rasgos propios (ventajas, inconvenientes y restricciones) que el simulador aplica al calcular el golpe y la distribución. Están en la tabla de palos y en las <a href="https://tortajet.github.io/golf-dados/fichas.html" target="_blank" rel="noopener" style="color:var(--acc)">fichas</a>.</li>
  <li><b>Agua o fuera de límites:</b> un golpe de penalización y se repite desde el mismo sitio.</li>
 </ol></div></div>
 
@@ -204,15 +221,15 @@ if(V.violeta.every(x=>x==null))V.violeta=[...DEF.violeta];
 for(const k of GRD)if(!Array.isArray(V[k]))V[k]=[...DEF[k]];
 const save=()=>{try{localStorage.setItem('golfdados.v1',JSON.stringify(V))}catch(e){}};
 const ok=d=>V[d].every(x=>typeof x==='number'&&isFinite(x)&&x>=0);
-const CLUBS={
- drive:{n:'Drive',raso:1,sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['rojo','amarillo'],['verde']],def:['rojo','rojo','amarillo','verde'],spin:0},
- madera:{n:'Madera 3',raso:1,sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','amarillo'],['amarillo','blanco'],['amarillo','blanco'],['verde','azul']],def:['amarillo','amarillo','blanco','verde'],spin:0},
- hibrido:{n:'Híbrido 3',sl:['golpe','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['verde','azul']],def:['rojo','amarillo','verde'],spin:0},
- h5:{n:'Hierro 5',sl:['golpe','vuelo','rebote'],al:[['rojo','amarillo','blanco'],['blanco','verde'],['azul','violeta']],def:['amarillo','blanco','azul'],spin:0},
- h8:{n:'Hierro 8',sl:['golpe','vuelo','rebote'],al:[['blanco','verde'],['verde','azul'],['violeta']],def:['blanco','verde','violeta'],spin:0},
- pw:{n:'Pitching wedge',sl:['golpe','rebote'],al:[['blanco','verde'],['azul','violeta']],def:['verde','azul'],spin:0},
- wedge:{n:'Sand wedge',sl:['golpe','rebote'],al:[['azul','violeta'],['violeta']],def:['azul','violeta'],spin:0}};
-const base=i=>CLUBS[st.club].al[i];
+const CAT=/*catalogo*/{"familias":[{"id":"madera","nombre":"Maderas","descripcion":"Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo salen rasas; las de número alto vuelan más alto y caen más suave."},{"id":"hibrido","nombre":"Híbridos","descripcion":"Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mucho más fáciles desde el rough."},{"id":"hierro","nombre":"Hierros","descripcion":"Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabajar la curva; los cortos (8–9) controlan la distancia y frenan la bola."},{"id":"wedge","nombre":"Wedges","descripcion":"Dos dados: no hay tramo de vuelo, así que el dado de golpe cuenta como alto. Para aproximarse al green y salir del búnker."}],"rasgos":{"golpe_raso":{"nombre":"Golpe raso","tramo":"golpe","tipo":"ventaja","efecto":"El viento no afecta al dado de golpe."},"potente":{"nombre":"Potente","tramo":"golpe","tipo":"ventaja","efecto":"Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo."},"perdon":{"nombre":"Perdón","tramo":"golpe","tipo":"ventaja","efecto":"El golpe fallado solo desvía el primer tramo alto."},"corta_hierba":{"nombre":"Corta la hierba","tramo":"golpe","tipo":"ventaja","efecto":"Desde el rough no hay −2 al dado de golpe."},"medio_golpe":{"nombre":"Medio golpe","tramo":"golpe","tipo":"ventaja","efecto":"Antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba."},"explosion":{"nombre":"Explosión","tramo":"golpe","tipo":"ventaja","efecto":"Desde el búnker no hay golpe pesado. El dado de golpe sí baja un grado."},"flop":{"nombre":"Flop","tramo":"golpe","tipo":"ventaja","efecto":"Antes de tirar, puedes declarar flop: el dado de golpe resta 1 y la bola no rueda (rebote 0)."},"exigente":{"nombre":"Exigente","tramo":"golpe","tipo":"inconveniente","efecto":"Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2."},"se_engancha":{"nombre":"Se engancha en el rough","tramo":"golpe","tipo":"inconveniente","efecto":"Desde el rough, además del −2, el dado de golpe baja un grado."},"penetrante":{"nombre":"Vuelo penetrante","tramo":"vuelo","tipo":"ventaja","efecto":"Con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos."},"trabajable":{"nombre":"Trabajable","tramo":"vuelo","tipo":"ventaja","efecto":"Tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto."},"dosificable":{"nombre":"Dosificable","tramo":"alto","tipo":"ventaja","efecto":"Después de tirar, puedes restar 1 o 2 al último dado alto."},"expuesto":{"nombre":"Expuesto al viento","tramo":"alto","tipo":"inconveniente","efecto":"En los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada."},"efecto":{"nombre":"Efecto","tramo":"rebote","tipo":"ventaja","efecto":"El backspin resta 4 en vez de 3."},"retroceso":{"nombre":"Retroceso","tramo":"rebote","tipo":"ventaja","efecto":"El backspin resta 5 en vez de 3. Si el rebote queda en negativo, la bola retrocede esos puntos."},"rodada":{"nombre":"Rodada","tramo":"rebote","tipo":"ventaja","efecto":"Si la bola cae en calle, +2 al rebote."},"cae_suave":{"nombre":"Cae suave","tramo":"rebote","tipo":"ventaja","efecto":"Si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo."},"sin_backspin":{"nombre":"Sin backspin","tramo":"rebote","tipo":"inconveniente","efecto":"No se puede declarar backspin."},"solo_tee":{"nombre":"Solo desde el tee","tramo":"palo","tipo":"restriccion","efecto":"Fuera del tee, el dado de golpe baja un grado."}},"palos":[{"id":"drive","nombre":"Drive","familia":"madera","papel":"El más largo, pero solo rinde desde el tee y sufre con el viento.","tramos":[{"tramo":"golpe","dados":["rojo","fuerte"]},{"tramo":"vuelo","dados":["rojo","amarillo"]},{"tramo":"vuelo","dados":["rojo","amarillo"]},{"tramo":"rebote","dados":["verde"]}],"rasgos":["golpe_raso","potente","expuesto","solo_tee"],"distancia":{"m":[266,281],"cm":[76,80]}},{"id":"madera3","nombre":"Madera 3","familia":"madera","papel":"Casi tan larga como el drive y más estable con viento, también desde la calle.","tramos":[{"tramo":"golpe","dados":["rojo","amarillo"]},{"tramo":"vuelo","dados":["amarillo","blanco"]},{"tramo":"vuelo","dados":["amarillo","blanco"]},{"tramo":"rebote","dados":["verde","azul"]}],"rasgos":["golpe_raso","penetrante","se_engancha"],"distancia":{"m":[246,266],"cm":[70,76]}},{"id":"madera4","nombre":"Madera 4","familia":"madera","papel":"Algo más corta que la 3 y más fácil de pegar desde la calle.","tramos":[{"tramo":"golpe","dados":["amarillo","blanco"]},{"tramo":"vuelo","dados":["amarillo","blanco"]},{"tramo":"vuelo","dados":["blanco"]},{"tramo":"rebote","dados":["verde","azul"]}],"rasgos":["golpe_raso","perdon","se_engancha"],"distancia":{"m":[242,258],"cm":[69,74]}},{"id":"madera5","nombre":"Madera 5","familia":"madera","papel":"La madera fácil: perdona el mal contacto y llega al green de un par 5.","tramos":[{"tramo":"golpe","dados":["amarillo","blanco"]},{"tramo":"vuelo","dados":["blanco"]},{"tramo":"vuelo","dados":["blanco","verde"]},{"tramo":"rebote","dados":["verde","azul"]}],"rasgos":["perdon","cae_suave"],"distancia":{"m":[229,253],"cm":[65,72]}},{"id":"madera7","nombre":"Madera 7","familia":"madera","papel":"Bola alta y suave que sale bien del rough.","tramos":[{"tramo":"golpe","dados":["blanco"]},{"tramo":"vuelo","dados":["blanco","verde"]},{"tramo":"vuelo","dados":["blanco","verde"]},{"tramo":"rebote","dados":["azul","verde"]}],"rasgos":["corta_hierba","cae_suave"],"distancia":{"m":[216,248],"cm":[62,71]}},{"id":"madera9","nombre":"Madera 9","familia":"madera","papel":"La más alta de las maderas: sale del rough y frena, pero el viento la mueve.","tramos":[{"tramo":"golpe","dados":["blanco","verde"]},{"tramo":"vuelo","dados":["blanco","verde"]},{"tramo":"vuelo","dados":["verde"]},{"tramo":"rebote","dados":["azul"]}],"rasgos":["corta_hierba","cae_suave","expuesto"],"distancia":{"m":[203,229],"cm":[58,65]}},{"id":"hibrido2","nombre":"Híbrido 2","familia":"hibrido","papel":"Sale raso del rough y corre mucho por la calle.","tramos":[{"tramo":"golpe","dados":["fuerte"]},{"tramo":"vuelo","dados":["rojo","fuerte"]},{"tramo":"rebote","dados":["verde","azul"]}],"rasgos":["corta_hierba","rodada","sin_backspin"],"distancia":{"m":[201,216],"cm":[57,62]}},{"id":"hibrido3","nombre":"Híbrido 3","familia":"hibrido","papel":"El comodín para salir lejos del rough.","tramos":[{"tramo":"golpe","dados":["rojo","fuerte"]},{"tramo":"vuelo","dados":["rojo","amarillo"]},{"tramo":"rebote","dados":["verde","azul"]}],"rasgos":["corta_hierba","sin_backspin"],"distancia":{"m":[189,208],"cm":[54,59]}},{"id":"hibrido4","nombre":"Híbrido 4","familia":"hibrido","papel":"Sustituye a los hierros largos: misma distancia, mucho más fácil.","tramos":[{"tramo":"golpe","dados":["rojo","amarillo"]},{"tramo":"vuelo","dados":["amarillo","blanco"]},{"tramo":"rebote","dados":["verde","azul"]}],"rasgos":["corta_hierba","perdon"],"distancia":{"m":[181,196],"cm":[52,56]}},{"id":"hibrido5","nombre":"Híbrido 5","familia":"hibrido","papel":"El híbrido más alto: perdona, sale del rough y para en el green.","tramos":[{"tramo":"golpe","dados":["amarillo","blanco"]},{"tramo":"vuelo","dados":["blanco","verde"]},{"tramo":"rebote","dados":["azul"]}],"rasgos":["corta_hierba","perdon","cae_suave"],"distancia":{"m":[163,181],"cm":[47,52]}},{"id":"hierro1","nombre":"Hierro 1","familia":"hierro","papel":"Hierro de salida: bola rasa que corre mucho. Solo para manos expertas.","tramos":[{"tramo":"golpe","dados":["rojo","fuerte"]},{"tramo":"vuelo","dados":["rojo","amarillo"]},{"tramo":"rebote","dados":["blanco","verde"]}],"rasgos":["golpe_raso","rodada","exigente"],"distancia":{"m":[196,220],"cm":[56,63]}},{"id":"hierro2","nombre":"Hierro 2","familia":"hierro","papel":"Bola baja que no sufre con el viento, pero castiga el mal contacto.","tramos":[{"tramo":"golpe","dados":["rojo","fuerte"]},{"tramo":"vuelo","dados":["amarillo"]},{"tramo":"rebote","dados":["azul","verde"]}],"rasgos":["golpe_raso","exigente"],"distancia":{"m":[189,204],"cm":[54,58]}},{"id":"hierro3","nombre":"Hierro 3","familia":"hierro","papel":"Trayectoria baja y estable con viento a favor o en contra.","tramos":[{"tramo":"golpe","dados":["rojo","amarillo"]},{"tramo":"vuelo","dados":["amarillo","blanco"]},{"tramo":"rebote","dados":["azul"]}],"rasgos":["penetrante","exigente"],"distancia":{"m":[181,189],"cm":[52,54]}},{"id":"hierro4","nombre":"Hierro 4","familia":"hierro","papel":"El hierro largo más manejable: permite trabajar la curva.","tramos":[{"tramo":"golpe","dados":["rojo","amarillo"]},{"tramo":"vuelo","dados":["blanco"]},{"tramo":"rebote","dados":["azul","violeta"]}],"rasgos":["trabajable","exigente"],"distancia":{"m":[162,184],"cm":[46,53]}},{"id":"hierro5","nombre":"Hierro 5","familia":"hierro","papel":"Mucho rango y control de la curva, pero castiga el mal contacto.","tramos":[{"tramo":"golpe","dados":["rojo","amarillo","blanco"]},{"tramo":"vuelo","dados":["blanco","verde"]},{"tramo":"rebote","dados":["azul","violeta"]}],"rasgos":["trabajable","exigente"],"distancia":{"m":[145,184],"cm":[41,53]}},{"id":"hierro6","nombre":"Hierro 6","familia":"hierro","papel":"Un hierro medio sin sorpresas que permite trabajar la curva.","tramos":[{"tramo":"golpe","dados":["amarillo","blanco"]},{"tramo":"vuelo","dados":["verde"]},{"tramo":"rebote","dados":["azul","violeta"]}],"rasgos":["trabajable"],"distancia":{"m":[145,168],"cm":[41,48]}},{"id":"hierro7","nombre":"Hierro 7","familia":"hierro","papel":"El más versátil: curva a voluntad y perdona el mal contacto.","tramos":[{"tramo":"golpe","dados":["blanco","verde"]},{"tramo":"vuelo","dados":["verde"]},{"tramo":"rebote","dados":["azul","violeta"]}],"rasgos":["trabajable","perdon"],"distancia":{"m":[132,163],"cm":[38,47]}},{"id":"hierro8","nombre":"Hierro 8","familia":"hierro","papel":"Para atacar el green: se ajusta la distancia y la bola frena.","tramos":[{"tramo":"golpe","dados":["blanco","verde"]},{"tramo":"vuelo","dados":["verde","azul"]},{"tramo":"rebote","dados":["violeta"]}],"rasgos":["dosificable","efecto"],"distancia":{"m":[125,145],"cm":[36,41]}},{"id":"hierro9","nombre":"Hierro 9","familia":"hierro","papel":"Aproximación corta con hierro: la bola frena y se queda en el green.","tramos":[{"tramo":"golpe","dados":["verde","azul"]},{"tramo":"vuelo","dados":["azul"]},{"tramo":"rebote","dados":["violeta"]}],"rasgos":["efecto","cae_suave"],"distancia":{"m":[118,125],"cm":[34,36]}},{"id":"pitching","nombre":"Pitching wedge","familia":"wedge","papel":"Aproximaciones de media distancia, con golpe completo o medio.","tramos":[{"tramo":"golpe","dados":["blanco","verde"]},{"tramo":"rebote","dados":["azul","violeta"]}],"rasgos":["medio_golpe","efecto"],"distancia":{"m":[79,111],"cm":[23,32]}},{"id":"gap","nombre":"Gap wedge","familia":"wedge","papel":"Cubre el hueco entre el pitching y el sand: distancia a medida.","tramos":[{"tramo":"golpe","dados":["verde","azul"]},{"tramo":"rebote","dados":["azul","violeta"]}],"rasgos":["dosificable","medio_golpe"],"distancia":{"m":[72,98],"cm":[21,28]}},{"id":"sand","nombre":"Sand wedge","familia":"wedge","papel":"Saca la bola del búnker y la frena, pero vuela alta.","tramos":[{"tramo":"golpe","dados":["azul","violeta"]},{"tramo":"rebote","dados":["violeta"]}],"rasgos":["explosion","efecto","expuesto"],"distancia":{"m":[54,72],"cm":[15,21]}},{"id":"lob","nombre":"Lob wedge","familia":"wedge","papel":"Golpes muy cortos y altos que caen muertos o incluso retroceden.","tramos":[{"tramo":"golpe","dados":["violeta"]},{"tramo":"rebote","dados":["violeta"]}],"rasgos":["flop","retroceso","expuesto"],"distancia":{"m":[54,54],"cm":[15,15]}}]}/*fin catalogo*/;
+const CLUBS={};for(const p of CAT.palos)CLUBS[p.id]={id:p.id,n:p.nombre,fam:p.familia,sl:p.tramos.map(t=>t.tramo),al:p.tramos.map(t=>t.dados),def:p.tramos.map(t=>t.dados[0]),tr:p.rasgos,mid:(p.distancia.m[0]+p.distancia.m[1])/2};
+const CID=Object.keys(CLUBS);
+const BAG0=['drive','hierro5','hierro8','pitching'];
+let BAG=null;try{BAG=JSON.parse(localStorage.getItem('golfdados.bolsa.v1'))}catch(e){}
+if(!Array.isArray(BAG)||!BAG.every(c=>CLUBS[c])||BAG.length>4)BAG=[...BAG0];
+const saveBag=()=>{try{localStorage.setItem('golfdados.bolsa.v1',JSON.stringify(BAG))}catch(e){}};
+const avail=()=>CID.filter(c=>st.todos||BAG.includes(c));
+const base=i=>CL().al[i];
 const near=i=>{const b=base(i),z=new Set();for(const d of b){const g=GRD.indexOf(d);if(g>0)z.add(GRD[g-1]);if(g<GRD.length-1)z.add(GRD[g+1])}return[...z].filter(d=>!b.includes(d))};
 function normalize(){
  let used=false;
@@ -238,15 +255,31 @@ function terr(x,y){
  if(Math.hypot(x-TEE.x,y-TEE.y)<=1.5)return'calle';
  return'rough';
 }
-const BOK={calle:['h5','h8','pw','wedge'],green:['pw','wedge']};
+const BOKF={calle:c=>CLUBS[c].fam==='wedge'||/^hierro[5-9]$/.test(c),green:c=>CLUBS[c].fam==='wedge'};
 const BKN={calle:'Búnker de calle',green:'Búnker de green'};
 const bunkAt=p=>{for(const b of BUNK)if(Math.hypot(p.x-b.x,p.y-b.y)<=b.r)return b.g?'green':'calle';return null};
 const bunk=()=>st.rough?null:bunkAt(st.start);
-const clubOk=c=>{const b=bunk();return!b||BOK[b].includes(c)};
-const down=d=>{const g=GRD.indexOf(d);return g>0&&ok(GRD[g-1])?GRD[g-1]:d};
-const eff=i=>i===0&&bunk()?down(st.slots[0]):st.slots[i];
+const shortest=()=>avail().reduce((a,c)=>!a||CLUBS[c].mid<CLUBS[a].mid?c:a,null);
+// Búnker sin palo válido: el palo más corto de la bolsa se juega como palo de 2 dados, golpe −2 grados, sin rasgos de ventaja
+const sinPalo=()=>{const b=bunk();return!!b&&!avail().some(BOKF[b])};
+const clubOk=c=>{const b=bunk();return!b||BOKF[b](c)||(sinPalo()&&c===shortest())};
+const isFb=(c=st.club)=>{const b=bunk();return!!b&&!BOKF[b](c)&&sinPalo()&&c===shortest()};
+const CL=()=>{const c=CLUBS[st.club];if(!isFb())return c;return{...c,sl:['golpe','rebote'],al:[c.al[0],c.al.at(-1)],def:[c.def[0],c.def.at(-1)],fb:true}};
+const has=t=>CLUBS[st.club].tr.includes(t)&&!(isFb()&&CAT.rasgos[t].tipo==='ventaja');
+const atTee=p=>Math.hypot(p.x-TEE.x,p.y-TEE.y)<=1.5;
+const down=(d,n=1)=>{let g=GRD.indexOf(d);while(n-->0&&g>0&&ok(GRD[g-1]))g--;return GRD[g]};
+function mods(start){
+ const bk=st.rough?null:bunkAt(start),fb=isFb(),inR=terr(start.x,start.y)==='rough',m=[];let nd=0;
+ if(bk){nd+=fb?2:1;m.push(fb?`${BKN[bk]} sin palo válido: ${CLUBS[st.club].n} se juega solo con golpe y rebote, el dado de golpe baja dos grados y sin rasgos de ventaja.`:`${BKN[bk]}: el dado de golpe baja un grado.`)}
+ if(has('solo_tee')&&!atTee(start)){nd++;m.push('Solo desde el tee: fuera del tee, el dado de golpe baja un grado.')}
+ const rp=inR&&!st.rough&&!has('corta_hierba');
+ if(inR&&!st.rough&&has('corta_hierba'))m.push('Corta la hierba: sin −2 desde el rough.');
+ if(rp){m.push('Desde el rough: −2 al dado de golpe.');if(has('se_engancha')){nd++;m.push('Se engancha en el rough: el dado de golpe baja además un grado.')}}
+ return{bk,fb,nd,rp,m};
+}
+const eff=i=>i===0?down(st.slots[0],mods(st.start).nd):st.slots[i];
 const WDA=[0,.5,1,2];
-const st={acum:true,club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],f0:3,grado:false,rough:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
+const st={acum:true,todos:false,medio:false,flop:false,dos:0,club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],f0:3,grado:false,rough:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
 let fresh=true;
 const $=s=>document.querySelector(s);
 const MS={mode:'mesa',sc:2,tw:190,th:100};
@@ -259,30 +292,60 @@ const du=u=>mesa()?cm(u):Math.round(u*M)+' m';
 const rng=(a,b)=>mesa()?`${nf(a*MS.sc)}–${nf(b*MS.sc)} cm`:`${Math.round(a*M)}–${Math.round(b*M)} m`;
 
 function sim(vals,start,useT,f0){
- const sl=CLUBS[st.club].sl,two=sl.length===2;
+ const C=CL(),sl=C.sl,two=sl.length===2,md=mods(start),tr=[...md.m];
  const base=Math.atan2(GY-start.y,GX-start.x)+st.aim*Math.PI/180;
- const ux=Math.cos(base),uy=Math.sin(base),rx=-uy,ry=ux;
- const bk=st.rough?null:bunkAt(start),d0=bk?down(st.slots[0]):st.slots[0];
- const pesado=!!bk&&f0<2;
- const fallo=bk?pesado:st.fallo&&vals[0]===Math.min(...V[d0]);
- const lat=st.lat+(fallo?1:0);
- const acum=st.acum,wm=acum?WDA[st.wf]:st.wf;
- const wa=st.wdir*Math.PI/3,wx=Math.cos(wa)*wm,wy=Math.sin(wa)*wm;
- let p={...start},k=0,last={x:ux,y:uy},hx=ux,hy=uy,bent=false;const segs=[];
+ const ux=Math.cos(base),uy=Math.sin(base);
+ const bk=md.bk,d0=down(st.slots[0],md.nd);
+ const expl=!!bk&&has('explosion');
+ const pesado=!!bk&&f0<2&&!expl;
+ if(bk&&f0<2&&expl)tr.push('Explosión: sin golpe pesado.');
+ const low=vals[0]===Math.min(...V[d0]);
+ const fallo=bk?pesado:st.fallo&&low;
+ const exig=!bk&&fallo&&has('exigente')&&!two;
+ const pot=has('potente')&&vals[0]===Math.max(...V[d0]);
+ const half=st.medio&&has('medio_golpe'),flop=st.flop&&has('flop'),dos=has('dosificable')?st.dos:0,perd=has('perdon');
+ if(pot)tr.push('Potente: el golpe sacó su cara más alta, +1 a cada dado de vuelo.');
+ if(exig)tr.push('Exigente: el golpe sacó su cara más baja, −2 al primer dado de vuelo.');
+ if(fallo&&perd)tr.push('Perdón: el golpe fallado solo desvía el primer tramo alto.');
+ if(half)tr.push('Medio golpe: el dado de golpe cuenta la mitad.');
+ if(flop)tr.push('Flop: −1 al dado de golpe y la bola no rueda.');
+ if(dos)tr.push(`Dosificable: −${dos} al último dado alto.`);
+ const acum=st.acum,wmOf=f=>acum?WDA[f]:f;
+ const wa=st.wdir*Math.PI/3,cw=Math.cos(wa),sw=Math.sin(wa);
+ const lastHigh=two?0:sl.length-2;
+ let p={...start},k=0,last={x:ux,y:uy},hx=ux,hy=uy,bent=false,fv=true,wexp=false,wpen=false;const segs=[];
  for(let i=0;i<sl.length-1;i++){
-  const ph=i===0&&pesado,d=ph?Math.floor(vals[0]/2):vals[i],w=sl[i]==='vuelo'||two;let dx=hx*d,dy=hy*d,l=0;const inh=acum&&bent;
-  const vw=w||(i===0&&!CLUBS[st.club].raso);
-  if(w){k++;l=acum?lat:lat*k;dx+=-hy*l;dy+=hx*l}
-  if(vw){dx+=wx;dy+=wy}
-  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:i===0?d0:st.slots[i],sel:st.slots[i],raw:vals[i],ph,v:d,a,b:{...p},l,w,wm:vw?wm:0,inh});last={x:dx,y:dy};
-  if(acum){const L=Math.hypot(dx,dy)||1;hx=dx/L;hy=dy/L;if(l||(vw&&wm))bent=true}
+  const role=sl[i],w=role==='vuelo'||two;let d=vals[i];const ph=i===0&&pesado;
+  if(i===0){if(md.rp)d-=2;if(ph)d=Math.floor(d/2);if(half)d=Math.ceil(d/2);if(flop)d-=1}
+  if(role==='vuelo'){if(pot)d+=1;if(exig&&fv)d-=2;fv=false}
+  if(w&&i===lastHigh&&dos)d-=dos;
+  d=Math.max(0,d);
+  let dx=hx*d,dy=hy*d,l=0;const inh=acum&&bent;
+  const vw=w||(i===0&&!has('golpe_raso'));
+  if(w){k++;const ex=fallo&&(!perd||k===1)?1:0;l=acum?st.lat+ex:st.lat*k+ex*(perd?1:k);dx+=-hy*l;dy+=hx*l}
+  let f=st.wf;
+  if(w&&f>0&&has('expuesto')){f=Math.min(3,f+1);wexp=true}
+  if(role==='vuelo'&&f>0&&has('penetrante')&&(st.wdir===0||st.wdir===3)){f--;wpen=true}
+  const wm=vw?wmOf(f):0;dx+=cw*wm;dy+=sw*wm;
+  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role,die:i===0?d0:st.slots[i],sel:st.slots[i],raw:vals[i],ph,v:d,a,b:{...p},l,w,wm,inh});last={x:dx,y:dy};
+  if(acum){const L=Math.hypot(dx,dy)||1;hx=dx/L;hy=dy/L;if(l||wm)bent=true}
  }
- const T=useT?terr(p.x,p.y):'calle',f=FACT[T],rv=vals[sl.length-1];
- const sp=st.spin<0?-3:st.spin>0?2:0;
- const roll=f>0?Math.max(0,Math.floor(rv*f)+sp):0;
+ if(wexp)tr.push('Expuesto al viento: +1 de fuerza en los tramos altos.');
+ if(wpen)tr.push('Vuelo penetrante: −1 de fuerza con viento a favor o en contra.');
+ const T=useT?terr(p.x,p.y):'calle',fct=FACT[T],rv=vals[sl.length-1];
+ let bs=0;
+ if(fct>0){bs=Math.floor(rv*fct);
+  if(T==='calle'&&has('rodada')){bs+=2;tr.push('Rodada: +2 al rebote en calle.')}
+  if(T==='green'&&has('cae_suave')){bs=Math.floor(bs/2);tr.push('Cae suave: en el green el rebote cuenta la mitad.')}}
+ const bsp=has('retroceso')?5:has('efecto')?4:3;
+ const sp=st.spin<0&&!has('sin_backspin')?-bsp:st.spin>0?2:0;
+ let roll=fct>0?bs+sp:0;
+ if(flop)roll=0;
+ if(roll<0&&!has('retroceso'))roll=0;
+ if(roll<0)tr.push(`Retroceso: la bola vuelve ${-roll} hacia atrás.`);
  const L=Math.hypot(last.x,last.y)||1,end={x:p.x+last.x/L*roll,y:p.y+last.y/L*roll};
- segs.push({role:'rebote',die:st.slots[sl.length-1],v:rv,a:{...p},b:end,roll,T,f,sp});
- return{segs,land:{...p},T,end,fin:useT?terr(end.x,end.y):'calle',fallo,pesado,bk,start:{...start},u:{x:ux,y:uy}};
+ segs.push({role:'rebote',die:st.slots[sl.length-1],v:rv,a:{...p},b:end,roll,T,f:fct,sp,bs});
+ return{segs,land:{...p},T,end,fin:useT?terr(end.x,end.y):'calle',fallo,pesado,bk,tr,start:{...start},u:{x:ux,y:uy}};
 }
 
 function distro(){
@@ -294,7 +357,7 @@ function distro(){
   V[ds[i]].forEach((v,j)=>rec(i+1,[...acc,v],i===0?j:f0));
  };
  rec(0,[],0);all.sort((a,b)=>a-b);
- const g=V[ds[0]],bk=bunk(),pf=bk?2/6:st.fallo?g.filter(x=>x===Math.min(...g)).length/6:0;
+ const g=V[ds[0]],bk=bunk(),pf=bk?(has('explosion')?0:2/6):st.fallo?g.filter(x=>x===Math.min(...g)).length/6:0;
  return{H,n,mean:sum/n,lo:all[0],hi:all[n-1],p10:all[Math.floor(n*.1)],p90:all[Math.min(n-1,Math.floor(n*.9))],lmin,lmax,pf,bk};
 }
 
@@ -303,15 +366,26 @@ function renderControls(){
  seg('#mode',[['hex','Hexágonos'],['mesa','Mesa (cm)']],MS.mode,'mode');
  $('#mesaG').hidden=!mesa();
  seg('#sc',[[1.5,'1,5 cm'],[2,'2 cm'],[2.5,'2,5 cm']].map(([v,t])=>[v,t+' por punto']),MS.sc,'sc');
- $('#clubs').innerHTML=Object.entries(CLUBS).map(([k,c])=>`<button class="seg ${st.club===k?'on':''}" data-club="${k}" ${clubOk(k)?'':'disabled'}${clubOk(k)?'':` title="No se puede usar desde el búnker"`}>${c.n}</button>`).join('');
- const bk=bunk(),bk0=bunkAt(st.start);$('#bnote').innerHTML=!bk&&bk0?`<b>${BKN[bk0]}:</b> la carta Juego desde el rough anula todas las restricciones.`:bk?`<b>${BKN[bk]}:</b> ${bk==='calle'?'solo hierros 5 a 9 y wedges':'solo wedges'}. El dado de golpe baja un grado y sus caras 1 y 2 son golpe pesado.`:'';
- const sl=CLUBS[st.club].sl;let vc=0;
+ $('#clubs').innerHTML=avail().map(k=>{const c=CLUBS[k],o=clubOk(k);return`<button class="seg ${st.club===k?'on':''}" data-club="${k}" ${o?'':'disabled'}${o?'':` title="No se puede usar desde el búnker"`}>${c.n}</button>`}).join('')||'<span class="sub">La bolsa está vacía: elige palos abajo.</span>';
+ $('#bagN').textContent=st.todos?'todos los palos':`${BAG.length} de 4`;
+ $('#bag').innerHTML=CAT.familias.map(f=>`<div class="bagf"><small>${f.nombre}</small><div class="segs">${CID.filter(c=>CLUBS[c].fam===f.id).map(c=>{const on=BAG.includes(c);return`<button class="seg bagc ${on?'on':''}" data-bag="${c}" ${!on&&BAG.length>=4?'disabled':''}>${CLUBS[c].n}</button>`}).join('')}</div></div>`).join('');
+ const TT={ventaja:'v',inconveniente:'i',restriccion:'r'};
+ $('#traits').innerHTML=CLUBS[st.club].tr.map(t=>{const r=CAT.rasgos[t],off=isFb()&&r.tipo==='ventaja';return`<div class="trt ${off?'off':''}"><span class="tg t${TT[r.tipo]}">${r.nombre}</span> ${r.efecto}${t==='trabajable'?' <i>(solo en la mesa: el simulador ya deja cambiar el efecto después de tirar)</i>':''}${off?' <i>(anulado: búnker sin palo válido)</i>':''}</div>`}).join('');
+ let op='';
+ if(has('medio_golpe'))op+=`<label class="chk"><input type="checkbox" id="optMedio" ${st.medio?'checked':''}> Medio golpe (se declara antes de tirar)</label>`;
+ if(has('flop'))op+=`<label class="chk"><input type="checkbox" id="optFlop" ${st.flop?'checked':''}> Flop (se declara antes de tirar)</label>`;
+ $('#topts').innerHTML=op;
+ if(has('dosificable')){$('#dosG').hidden=false;seg('#dos',[[0,'Sin restar'],[1,'−1'],[2,'−2']],st.dos,'dos')}else $('#dosG').hidden=true;
+ const bk=bunk(),bk0=bunkAt(st.start);$('#bnote').innerHTML=!bk&&bk0?`<b>${BKN[bk0]}:</b> la carta Juego desde el rough anula todas las restricciones.`:bk?`<b>${BKN[bk]}:</b> ${bk==='calle'?'solo hierros 5 a 9 y wedges':'solo wedges'}. ${sinPalo()?`No llevas ninguno: juegas el ${CLUBS[shortest()].n} solo con golpe y rebote, el dado de golpe baja dos grados y pierde sus rasgos de ventaja.`:'El dado de golpe baja un grado y sus caras 1 y 2 son golpe pesado.'}`:'';
+ const sl=CL().sl;let vc=0;
  $('#slots').innerHTML=sl.map((r,i)=>{
   const lab=r==='golpe'?'Golpe':r==='vuelo'?`Vuelo ${++vc}`:'Rebote';
-  const hint=r==='golpe'?(sl.length===2?'cuenta como alto: viento y curva':(CLUBS[st.club].raso?'golpe raso: sin viento ni curva':'sale bajo: viento, sin curva'))+(i===0&&bunk()?(down(st.slots[0])!==st.slots[0]?`. En búnker se tira ${NM[down(st.slots[0])].toLowerCase()}`:'. En búnker: no puede bajar más'):''):r==='vuelo'?'alto: viento y curva':'rueda según el terreno';
+  const e0=eff(0);
+  const hint=r==='golpe'?(sl.length===2?'cuenta como alto: viento y curva':(has('golpe_raso')?'golpe raso: sin viento ni curva':'sale bajo: viento, sin curva'))+(i===0&&e0!==st.slots[0]?`. Se tira ${NM[e0].toLowerCase()}`:''):r==='vuelo'?'alto: viento y curva':'rueda según el terreno';
   return`<div class="slot"><div><b>${lab}</b><small>${hint}</small></div><div class="chips">${GRD.map(d=>{const inB=base(i).includes(d),ext=!inB&&st.grado&&near(i).includes(d),en=(inB||ext)&&ok(d);return`<button class="chip ${st.slots[i]===d?'on':''} ${ext?'ext':''}" data-slot="${i}" data-die="${d}" ${en?'':'disabled'} style="--c:${COL[d]}" aria-label="${NM[d]}" title="${NM[d]}${ext?' (con la carta Cambio de grado)':en?'':' (no permitido con este palo)'}"></button>`}).join('')}</div></div>`}).join('');
  seg('#lat',[[-2,'Hook'],[-1,'Draw'],[0,'Recto'],[1,'Fade'],[2,'Slice']],st.lat,'lat');
- seg('#spin',[[-1,'Backspin −3'],[0,'Neutro'],[1,'Topspin +2']],st.spin,'spin');
+ seg('#spin',[[-1,`Backspin −${has('retroceso')?5:has('efecto')?4:3}`],[0,'Neutro'],[1,'Topspin +2']],st.spin,'spin');
+ if(has('sin_backspin')){const b0=$('#spin button');if(b0&&b0.disabled!==undefined){b0.disabled=true;b0.title='Este palo no permite backspin'}}
  seg('#wdir',WA.map((a,i)=>[i,a,'Viento '+WN[i]]),st.wdir,'wdir');
  seg('#wf',[0,1,2,3].map(f=>[f,f?'Fuerza '+f:'Sin viento']),st.wf,'wf');
  $('#aimL').textContent=`Apuntar: ${st.aim===0?'a la bandera':Math.abs(st.aim)+'° a la '+(st.aim<0?'izquierda':'derecha')}`;
@@ -325,21 +399,22 @@ function renderResult(){
   if(s.role!=='rebote'&&mesa()){det=ph+`regla ${cm(s.v)}${s.inh?' apoyada en el tramo anterior':''}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.wm)det+=`, flecha de viento ${cm(s.wm)} ${WN[st.wdir]}`}
   else if(s.role!=='rebote'){det=ph+`avanza ${s.v}${s.inh?' siguiendo el tramo anterior':''}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.wm)det+=`, viento ${nf(s.wm)} ${WN[st.wdir]}`}
   else if(s.f===0)det=s.T==='bunker'?'cae en búnker: se clava':s.T==='agua'?'cae al agua':'sale fuera de límites';
-  else det=`${s.v} × ${LB[s.T]} ${s.f===1?'×1':'×½'}${s.sp<0?' − 3 backspin':s.sp>0?' + 2 topspin':''} → rueda ${s.roll}${mesa()&&s.roll?`: regla ${cm(s.roll)}`:''}`;
-  return`<tr><td>${lab}</td><td><span class="die" style="--c:${COL[s.die]}" data-w="${LIGHT(s.die)?1:''}">${s.raw??s.v}</span></td><td>${det}${s.sel&&s.sel!==s.die?` (${NM[s.sel].toLowerCase()} bajado un grado por el búnker)`:''}${base(r.segs.indexOf(s)).includes(s.sel??s.die)?'':' <b>(carta Cambio de grado)</b>'}</td></tr>`}).join('');
+  else det=`${s.v} × ${LB[s.T]} ${s.f===1?'×1':'×½'}${s.bs!==Math.floor(s.v*s.f)?` → ${s.bs}`:''}${s.sp<0?` − ${-s.sp} backspin`:s.sp>0?' + 2 topspin':''} → rueda ${s.roll}${mesa()&&s.roll?`: regla ${cm(s.roll)}`:''}`;
+  return`<tr><td>${lab}</td><td><span class="die" style="--c:${COL[s.die]}" data-w="${LIGHT(s.die)?1:''}">${s.raw??s.v}</span></td><td>${det}${s.sel&&s.sel!==s.die?` (${NM[s.sel].toLowerCase()} → ${NM[s.die].toLowerCase()})`:''}${base(r.segs.indexOf(s)).includes(s.sel??s.die)?'':' <b>(carta Cambio de grado)</b>'}</td></tr>`}).join('');
  let notes='';
  if(r.pesado)notes+=`<div class="note">Golpe pesado: el dado de golpe sacó su cara 1 o 2. Cuenta la mitad y la bola tuerce a la derecha.</div>`;
  else if(r.fallo)notes+=`<div class="note">Golpe fallado: el dado de golpe sacó su cara más baja y la bola tuerce a la derecha.</div>`;
+ if(r.tr.length)notes+=`<div class="note trn">${r.tr.join('<br>')}</div>`;
  if(r.fin==='agua'||r.fin==='fuera')notes+=`<div class="note">${LB[r.fin]}: +1 golpe de penalización. Se repite desde el mismo sitio.</div>`;
  if(r.fin==='green')notes+=`<div class="note" style="background:color-mix(in srgb,var(--acc) 16%,transparent)">En el green. <button class="seg" id="toGreen">Jugar el putt en el fieltro</button></div>`;
- $('#res').innerHTML=`<div><div class="sub">Golpe ${st.shot} · ${CLUBS[st.club].n}</div><div class="big">${Math.round(dm)} m</div><div class="sub">Queda en <b>${LB[r.fin]}</b>, a ${Math.round(rem)} m de la bandera</div>${mesa()?`<div class="sub">En la mesa: ${cm(dm/M)} recorridos, faltan ${cm(rem/M)}</div>`:''}${notes}</div><div class="scroll"><table class="tr"><tbody>${rows}</tbody></table></div>`;
+ $('#res').innerHTML=`<div><div class="sub">Golpe ${st.shot} · ${CLUBS[st.club].n}${CL().fb?' (solo golpe y rebote)':''}</div><div class="big">${Math.round(dm)} m</div><div class="sub">Queda en <b>${LB[r.fin]}</b>, a ${Math.round(rem)} m de la bandera</div>${mesa()?`<div class="sub">En la mesa: ${cm(dm/M)} recorridos, faltan ${cm(rem/M)}</div>`:''}${notes}</div><div class="scroll"><table class="tr"><tbody>${rows}</tbody></table></div>`;
 }
 
 function renderDist(){
  const d=distro();
  if(!d){$('#stats').innerHTML='';$('#hist').innerHTML='';$('#hx').innerHTML='';$('#distS').textContent='Algún dado elegido no tiene valores.';return}
  $('#distT').textContent=`Distribución: ${CLUBS[st.club].n} con ${st.slots.map(s=>NM[s].toLowerCase()).join(', ')}`;
- $('#distS').textContent=`Las ${d.n} combinaciones posibles de caras, suponiendo que cae en calle, con el efecto y el viento actuales${d.bk?`. Sale del ${BKN[d.bk].toLowerCase()}: el dado de golpe es ${NM[eff(0)].toLowerCase()}`:''}.`;
+ $('#distS').textContent=`Las ${d.n} combinaciones posibles de caras, suponiendo que cae en calle, con el efecto y el viento actuales${d.bk?`. Sale del ${BKN[d.bk].toLowerCase()}: el dado de golpe es ${NM[eff(0)].toLowerCase()}`:''}. Incluye los rasgos del palo.`;
  const lat=Math.abs(d.lmin-d.lmax)<.01?du(d.lmin):rng(d.lmin,d.lmax).replace('–',' a ');
  $('#stats').innerHTML=[[du(d.mean),'distancia media'],[rng(d.p10,d.p90),'el 80 % central'],[rng(d.lo,d.hi),'mínimo y máximo'],[lat,'desvío lateral (+ derecha)'],[Math.round(d.pf*100)+' %',d.bk?'golpe pesado':'golpe fallado']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  const xs=[];for(let x=d.lo;x<=d.hi;x++)xs.push(x);
@@ -435,11 +510,16 @@ function update(){
  renderControls();st.res=sim(st.vals,st.start,true,st.f0);renderResult();renderDist();drawMap();drawProf();fresh=false;
 }
 function roll(){const ix=st.slots.map(()=>Math.floor(Math.random()*6));st.vals=ix.map((j,i)=>V[eff(i)][j]);st.f0=ix[0];fresh=true;update()}
-function setClub(c){st.club=c;st.slots=CLUBS[c].def.slice();st.spin=CLUBS[c].spin;normalize()}
+function setClub(c){st.club=c;st.slots=CL().def.slice();if(st.spin<0&&has('sin_backspin'))st.spin=0;st.medio=false;st.flop=false;st.dos=0;normalize()}
+function pickClub(rem){const cs=avail().filter(clubOk);if(!cs.length)return st.club;const fit=cs.filter(c=>CLUBS[c].mid<=rem+10);return(fit.length?fit:cs).reduce((a,c)=>fit.length?(CLUBS[c].mid>CLUBS[a].mid?c:a):(CLUBS[c].mid<CLUBS[a].mid?c:a))}
+const remM=()=>Math.hypot(GX-st.start.x,GY-st.start.y)*M;
+function fixClub(){if(!avail().includes(st.club)||!clubOk(st.club))setClub(pickClub(remM()));else setClub(st.club);roll()}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
  if(ds.club){if(!clubOk(ds.club))return;setClub(ds.club);roll()}
+ else if(ds.bag){const c=ds.bag;BAG=BAG.includes(c)?BAG.filter(x=>x!==c):BAG.length<4?[...BAG,c]:BAG;saveBag();renderClubs();if(avail().length)fixClub();else update()}
+ else if(ds.k==='dos'){st.dos=+ds.v;update()}
  else if(ds.slot!=null){const i=+ds.slot;if(!base(i).includes(ds.die))st.slots=st.slots.map((d,j)=>j!==i&&!base(j).includes(d)?(base(j).find(ok)||base(j)[0]):d);st.slots[i]=ds.die;normalize();roll()}
  else if(ds.gdie){G.die=ds.gdie;renderGreen()}
  else if(ds.k&&ds.k.startsWith('g.')){const key=ds.k.slice(2);G[key]=ds.v;if(key!=='mode'){G.last=null;G.done=false}renderGreen()}
@@ -455,14 +535,16 @@ document.addEventListener('click',e=>{
   if(r.fin==='agua'||r.fin==='fuera')st.shot++;
   else{st.trail.push([r.start,...r.segs.map(g=>g.b)]);st.start={...r.end}}
   const rem=Math.hypot(GX-st.start.x,GY-st.start.y)*M;
-  let nc=rem>240?'madera':rem>185?'hibrido':rem>150?'h5':rem>115?'h8':rem>80?'pw':'wedge';if(!clubOk(nc))nc=BOK[bunk()][0];setClub(nc);st.aim=0;$('#aim').value=0;roll();
+  setClub(pickClub(rem));st.aim=0;$('#aim').value=0;roll();
  }
- else if(b.id==='tee'){st.start={...TEE};st.trail=[];st.shot=1;st.aim=0;$('#aim').value=0;setClub('drive');roll()}
+ else if(b.id==='tee'){st.start={...TEE};st.trail=[];st.shot=1;st.aim=0;$('#aim').value=0;setClub(pickClub(remM()));roll()}
  else if(b.id==='reset'){V=JSON.parse(JSON.stringify(DEF));save();renderDice();roll()}
 });
 $('#aim').addEventListener('input',e=>{st.aim=+e.target.value;update()});
 $('#fallo').addEventListener('change',e=>{st.fallo=e.target.checked;update()});
-$('#rough').addEventListener('change',e=>{st.rough=e.target.checked;if(!clubOk(st.club))setClub(BOK[bunk()][0]);roll()});
+$('#rough').addEventListener('change',e=>{st.rough=e.target.checked;fixClub()});
+$('#todos').addEventListener('change',e=>{st.todos=e.target.checked;renderClubs();fixClub()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='optMedio'){st.medio=t.checked;update()}else if(t.id==='optFlop'){st.flop=t.checked;update()}});
 $('#acum').addEventListener('change',e=>{st.acum=e.target.checked;update()});
 $('#grado').addEventListener('change',e=>{st.grado=e.target.checked;const old=st.slots.join();normalize();if(st.slots.join()!==old)roll();else update()});
 $('#dice').addEventListener('input',e=>{
@@ -567,12 +649,13 @@ const gro=new ResizeObserver(drawGreen);gro.observe(gS);
 
 function renderClubs(){
  const mean=d=>V[d].reduce((a,b)=>a+b,0)/6,dots=a=>a.map(d=>`<span class="dot" style="--c:${COL[d]}" title="${NM[d]}"></span>`).join('');
- $('#clubT tbody').innerHTML=Object.values(CLUBS).map(c=>{
+ $('#clubT tbody').innerHTML=CAT.familias.map(f=>`<tr class="famr"><th colspan="8">${f.nombre}</th></tr>`+CID.filter(k=>CLUBS[k].fam===f.id).map(k=>{const c=CLUBS[k];
   const al=c.al.map(a=>a.filter(ok));if(al.some(a=>!a.length))return'';
   const lo=al.reduce((t,a)=>t+Math.min(...a.map(mean)),0),hi=al.reduce((t,a)=>t+Math.max(...a.map(mean)),0);
-  const vi=c.sl.indexOf('vuelo');
-  return`<tr><td><b>${c.n}</b></td><td>${dots(c.al[0])}</td><td>${vi>0?dots(c.al[vi])+(c.sl.filter(x=>x==='vuelo').length>1?' ×2':''):'—'}</td><td>${dots(c.al.at(-1))}</td><td>${Math.round(lo*M)}–${Math.round(hi*M)} m</td><td>${nf(lo*MS.sc)}–${nf(hi*MS.sc)} cm</td></tr>`}).join('');
+  const vs=c.al.slice(1,-1);
+  return`<tr${BAG.includes(k)?' class="inbag"':''}><td><b>${c.n}</b>${BAG.includes(k)?' <small>· en la bolsa</small>':''}</td><td>${dots(c.al[0])}</td><td>${vs.length?vs.map(dots).join(' <span class="sub">·</span> '):'—'}</td><td>${dots(c.al.at(-1))}</td><td>${Math.round(lo*M)}–${Math.round(hi*M)} m</td><td>${nf(lo*MS.sc)}–${nf(hi*MS.sc)} cm</td><td class="rs">${c.tr.map(t=>CAT.rasgos[t].nombre).join(', ')}</td></tr>`}).join('')).join('');
 }
+if(!avail().includes(st.club)){setClub(pickClub(remM()));st.vals=st.slots.map(d=>V[eff(st.slots.indexOf(d))][3]);st.f0=3}
 renderClubs();renderDice();update();renderGreen();fresh=true;drawMap();fresh=false;
 }
 </script>

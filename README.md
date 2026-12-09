@@ -6,6 +6,7 @@ Juega en: https://tortajet.github.io/golf-dados/
 
 `index.html` es un simulador de golpe que se abre directamente en el navegador, sin instalar nada:
 
+- Catálogo completo de 23 palos con sus rasgos y bolsa de 4 palos por hoyo.
 - Eliges palo y asignas un dado a cada tramo del golpe (golpe, vuelo, rebote), con las restricciones de color de cada palo.
 - Efecto lateral y vertical, viento acumulado (cada tramo sigue la dirección del anterior), apunte y regla de golpe fallado.
 - Carta "Cambio de grado": un dado sube o baja un grado en la escalera.
