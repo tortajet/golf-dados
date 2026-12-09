@@ -67,12 +67,14 @@ El dado de rebote se multiplica por el terreno donde cae la bola:
 
 ## Golpe fallado
 
-Si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha.
+Si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Desde el búnker se aplica el golpe pesado en su lugar (ver Penalizaciones).
+
+Las caras 1 y 2 de cada dado son las que aparecen primero en la tabla de dados; si un dado repite valores, hay que marcar en el dado físico cuáles son esas dos caras, para que el golpe pesado salga siempre 1 de cada 3 veces.
 
 ## Penalizaciones
 
 - **Desde el rough:** −2 al dado de golpe.
-- **Desde el búnker:** no se puede usar el dado rojo y −2 al dado de golpe.
+- **Desde el búnker:** desde un búnker de calle se juega con Hierro 5 o un palo más corto; desde uno de green, solo con Pitching o Wedge. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal.
 - **Agua o fuera de límites:** un golpe de penalización y se repite desde el mismo sitio.
 
 ## Modelo anterior

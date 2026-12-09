@@ -77,6 +77,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 #dice input{width:2.9em;font:16px Barlow,sans-serif;padding:5px 2px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
 #dice td{padding:5px 3px}#dice td.n{padding:5px 6px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 #dice th{white-space:nowrap}
+#dice td:nth-child(2) input,#dice td:nth-child(3) input{border:1px dashed #b89a55;background:color-mix(in srgb,#ecdba6 35%,var(--bg))}
 .dot{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--c);vertical-align:-3px;margin-right:6px;box-shadow:inset 0 0 0 1px #0003}
 ol{padding-left:1.3em;margin:0}
 li{margin-bottom:6px}
@@ -119,7 +120,7 @@ li{margin-bottom:6px}
  <div class="panel">
   <div class="grp"><h3>Vista</h3><div class="segs" id="mode"></div></div>
   <div class="grp" id="mesaG"><h3>Escala y mesa</h3><div class="segs" id="sc"></div><div class="dims"><label for="tw">Mesa</label><input type="number" id="tw" min="40" max="400" inputmode="numeric" aria-label="Largo de la mesa en cm"> × <input type="number" id="th" min="40" max="300" inputmode="numeric" aria-label="Ancho de la mesa en cm"> cm</div></div>
-  <div class="grp"><h3>Palo</h3><div class="segs" id="clubs"></div></div>
+  <div class="grp"><h3>Palo</h3><div class="segs" id="clubs"></div><div class="sub" id="bnote" style="margin-top:6px"></div></div>
   <div class="grp"><h3>Dados por tramo</h3><div id="slots"></div></div>
   <div class="grp"><h3>Efecto lateral</h3><div class="segs" id="lat"></div></div>
   <div class="grp"><h3>Efecto vertical</h3><div class="segs" id="spin"></div></div>
@@ -162,7 +163,7 @@ li{margin-bottom:6px}
 <div class="band" style="background:var(--pan);border-block:1px solid var(--line)"><div class="wrap two">
  <div><h2 id="distT">Distribución de este golpe</h2><p class="sub" id="distS"></p><div class="stats" id="stats"></div><div class="hist" id="hist"></div><div class="hx" id="hx"></div></div>
  <div><h2>Los dados</h2>
-  <p class="sub">Ordenados por grado, de menos a más: violeta, azul, verde, blanco, amarillo, rojo y violeta fuerte. El amarillo es un rojo más seguro (9–11). El violeta fuerte es el más potente y el más irregular (10–14). El blanco y el violeta son los más estables.</p>
+  <p class="sub">Ordenados por grado, de menos a más: violeta, azul, verde, blanco, amarillo, rojo y violeta fuerte. El amarillo es un rojo más seguro (9–11). El violeta fuerte es el más potente y el más irregular (10–14). El blanco y el violeta son los más estables. Las caras 1 y 2, con borde de arena, son las de golpe pesado desde el búnker.</p>
   <div class="scroll"><table id="dice"><thead><tr><th>Dado</th><th colspan="6">Caras</th><th>Media</th><th>Rango</th><th>Desv.</th><th>Media</th></tr></thead><tbody></tbody></table></div>
   <button class="btn2" id="reset">Restaurar valores originales</button>
  </div>
@@ -183,6 +184,7 @@ li{margin-bottom:6px}
  <li><b>Golpe fallado:</b> si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha.</li>
  <li><b>Modo mesa:</b> cada punto de dado son 2 cm. Los tramos se miden con una regla transparente, la curva con una escuadra perpendicular apoyada al final del tramo y el viento con una flecha marcada cada 2 cm. Para saber el terreno, cuenta el centro de la ficha de bola.</li>
  <li><b>Green:</b> se juega en un fieltro aparte a 3 cm por punto, con 1 dado de cualquier color. Se apunta a ojo con un marcador. Cuesta abajo el dado suma la fuerza de la caída, cuesta arriba la resta, y de lado la bola sigue la plantilla curva. Si pasa por el hoyo con 0–2 puntos de sobra entra; con 3–4 toca el borde; a 1 punto o menos es putt dado.</li>
+ <li><b>Búnker:</b> desde un búnker de calle se juega con Hierro 5 o un palo más corto; desde uno de green, solo con Pitching o Wedge. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un golpe pesado: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Esta regla sustituye al golpe fallado normal.</li>
  <li><b>Agua o fuera de límites:</b> un golpe de penalización y se repite desde el mismo sitio.</li>
 </ol></div></div>
 
@@ -224,7 +226,7 @@ const LB={calle:'Calle',green:'Green',rough:'Rough',bunker:'Búnker',agua:'Agua'
 const FACT={calle:1,green:1,rough:.5,bunker:0,agua:0,fuera:0};
 const GX=74,GY=-0.6,GR=4.2,TEE={x:2,y:0};
 const cy=x=>2.2*Math.sin((x-10)/11);
-const BUNK=[{x:40,y:5.4,r:2},{x:34,y:-3.6,r:1.6},{x:69.5,y:-4.8,r:1.6},{x:70,y:3.6,r:1.4}];
+const BUNK=[{x:40,y:5.4,r:2},{x:34,y:-3.6,r:1.6},{x:69.5,y:-4.8,r:1.6,g:1},{x:70,y:3.6,r:1.4,g:1}];
 const LAKE={x:55,y:8,rx:6.5,ry:3.6};
 function terr(x,y){
  if(x<0||x>81||Math.abs(y)>13)return'fuera';
@@ -235,8 +237,15 @@ function terr(x,y){
  if(Math.hypot(x-TEE.x,y-TEE.y)<=1.5)return'calle';
  return'rough';
 }
+const BOK={calle:['h5','h8','pw','wedge'],green:['pw','wedge']};
+const BKN={calle:'Búnker de calle',green:'Búnker de green'};
+const bunkAt=p=>{for(const b of BUNK)if(Math.hypot(p.x-b.x,p.y-b.y)<=b.r)return b.g?'green':'calle';return null};
+const bunk=()=>bunkAt(st.start);
+const clubOk=c=>{const b=bunk();return!b||BOK[b].includes(c)};
+const down=d=>{const g=GRD.indexOf(d);return g>0&&ok(GRD[g-1])?GRD[g-1]:d};
+const eff=i=>i===0&&bunk()?down(st.slots[0]):st.slots[i];
 const WDA=[0,.5,1,2];
-const st={acum:true,club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],grado:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
+const st={acum:true,club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],f0:3,grado:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
 let fresh=true;
 const $=s=>document.querySelector(s);
 const MS={mode:'mesa',sc:2,tw:190,th:100};
@@ -248,19 +257,21 @@ const cm=u=>nf(u*MS.sc)+' cm';
 const du=u=>mesa()?cm(u):Math.round(u*M)+' m';
 const rng=(a,b)=>mesa()?`${nf(a*MS.sc)}–${nf(b*MS.sc)} cm`:`${Math.round(a*M)}–${Math.round(b*M)} m`;
 
-function sim(vals,start,useT){
+function sim(vals,start,useT,f0){
  const sl=CLUBS[st.club].sl,two=sl.length===2;
  const base=Math.atan2(GY-start.y,GX-start.x)+st.aim*Math.PI/180;
  const ux=Math.cos(base),uy=Math.sin(base),rx=-uy,ry=ux;
- const fallo=st.fallo&&vals[0]===Math.min(...V[st.slots[0]]);
+ const bk=bunkAt(start),d0=bk?down(st.slots[0]):st.slots[0];
+ const pesado=!!bk&&f0<2;
+ const fallo=bk?pesado:st.fallo&&vals[0]===Math.min(...V[d0]);
  const lat=st.lat+(fallo?1:0);
  const acum=st.acum,wm=acum?WDA[st.wf]:st.wf;
  const wa=st.wdir*Math.PI/3,wx=Math.cos(wa)*wm,wy=Math.sin(wa)*wm;
  let p={...start},k=0,last={x:ux,y:uy},hx=ux,hy=uy,bent=false;const segs=[];
  for(let i=0;i<sl.length-1;i++){
-  const d=vals[i],w=sl[i]==='vuelo'||two;let dx=hx*d,dy=hy*d,l=0;const inh=acum&&bent;
+  const ph=i===0&&pesado,d=ph?Math.floor(vals[0]/2):vals[i],w=sl[i]==='vuelo'||two;let dx=hx*d,dy=hy*d,l=0;const inh=acum&&bent;
   if(w){k++;l=acum?lat:lat*k;dx+=-hy*l+wx;dy+=hx*l+wy}
-  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:st.slots[i],v:d,a,b:{...p},l,w,wm:w?wm:0,inh});last={x:dx,y:dy};
+  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:i===0?d0:st.slots[i],sel:st.slots[i],raw:vals[i],ph,v:d,a,b:{...p},l,w,wm:w?wm:0,inh});last={x:dx,y:dy};
   if(acum){const L=Math.hypot(dx,dy)||1;hx=dx/L;hy=dy/L;if(w&&(l||wm))bent=true}
  }
  const T=useT?terr(p.x,p.y):'calle',f=FACT[T],rv=vals[sl.length-1];
@@ -268,20 +279,20 @@ function sim(vals,start,useT){
  const roll=f>0?Math.max(0,Math.floor(rv*f)+sp):0;
  const L=Math.hypot(last.x,last.y)||1,end={x:p.x+last.x/L*roll,y:p.y+last.y/L*roll};
  segs.push({role:'rebote',die:st.slots[sl.length-1],v:rv,a:{...p},b:end,roll,T,f,sp});
- return{segs,land:{...p},T,end,fin:useT?terr(end.x,end.y):'calle',fallo,start:{...start},u:{x:ux,y:uy}};
+ return{segs,land:{...p},T,end,fin:useT?terr(end.x,end.y):'calle',fallo,pesado,bk,start:{...start},u:{x:ux,y:uy}};
 }
 
 function distro(){
- const ds=st.slots;if(!ds.every(ok))return null;
+ const ds=st.slots.map((_,i)=>eff(i));if(!ds.every(ok))return null;
  const H=new Map();let n=0,sum=0,lmin=1e9,lmax=-1e9;const all=[];
- const rec=(i,acc)=>{
-  if(i===ds.length){const r=sim(acc,st.start,false);const ex=r.end.x-r.start.x,ey=r.end.y-r.start.y;const d=Math.round(Math.hypot(ex,ey));
+ const rec=(i,acc,f0)=>{
+  if(i===ds.length){const r=sim(acc,st.start,false,f0);const ex=r.end.x-r.start.x,ey=r.end.y-r.start.y;const d=Math.round(Math.hypot(ex,ey));
    H.set(d,(H.get(d)||0)+1);n++;sum+=d;all.push(d);const off=ex*-r.u.y+ey*r.u.x;lmin=Math.min(lmin,off);lmax=Math.max(lmax,off);return}
-  for(const v of V[ds[i]])rec(i+1,[...acc,v]);
+  V[ds[i]].forEach((v,j)=>rec(i+1,[...acc,v],i===0?j:f0));
  };
- rec(0,[]);all.sort((a,b)=>a-b);
- const g=V[ds[0]],pf=st.fallo?g.filter(x=>x===Math.min(...g)).length/6:0;
- return{H,n,mean:sum/n,lo:all[0],hi:all[n-1],p10:all[Math.floor(n*.1)],p90:all[Math.min(n-1,Math.floor(n*.9))],lmin,lmax,pf};
+ rec(0,[],0);all.sort((a,b)=>a-b);
+ const g=V[ds[0]],bk=bunk(),pf=bk?2/6:st.fallo?g.filter(x=>x===Math.min(...g)).length/6:0;
+ return{H,n,mean:sum/n,lo:all[0],hi:all[n-1],p10:all[Math.floor(n*.1)],p90:all[Math.min(n-1,Math.floor(n*.9))],lmin,lmax,pf,bk};
 }
 
 function seg(sel,opts,cur,key){$(sel).innerHTML=opts.map(([v,t,a])=>`<button class="seg ${cur===v?'on':''}" data-k="${key}" data-v="${v}"${a?` aria-label="${a}"`:''}>${t}</button>`).join('')}
@@ -289,11 +300,12 @@ function renderControls(){
  seg('#mode',[['hex','Hexágonos'],['mesa','Mesa (cm)']],MS.mode,'mode');
  $('#mesaG').hidden=!mesa();
  seg('#sc',[[1.5,'1,5 cm'],[2,'2 cm'],[2.5,'2,5 cm']].map(([v,t])=>[v,t+' por punto']),MS.sc,'sc');
- $('#clubs').innerHTML=Object.entries(CLUBS).map(([k,c])=>`<button class="seg ${st.club===k?'on':''}" data-club="${k}">${c.n}</button>`).join('');
+ $('#clubs').innerHTML=Object.entries(CLUBS).map(([k,c])=>`<button class="seg ${st.club===k?'on':''}" data-club="${k}" ${clubOk(k)?'':'disabled'}${clubOk(k)?'':` title="No se puede usar desde el búnker"`}>${c.n}</button>`).join('');
+ const bk=bunk();$('#bnote').innerHTML=bk?`<b>${BKN[bk]}:</b> ${bk==='calle'?'Hierro 5 o más corto':'solo Pitching o Wedge'}. El dado de golpe baja un grado y sus caras 1 y 2 son golpe pesado.`:'';
  const sl=CLUBS[st.club].sl;let vc=0;
  $('#slots').innerHTML=sl.map((r,i)=>{
   const lab=r==='golpe'?'Golpe':r==='vuelo'?`Vuelo ${++vc}`:'Rebote';
-  const hint=r==='golpe'?(sl.length===2?'cuenta como alto: viento y curva':'sale bajo, sin viento'):r==='vuelo'?'alto: viento y curva':'rueda según el terreno';
+  const hint=r==='golpe'?(sl.length===2?'cuenta como alto: viento y curva':'sale bajo, sin viento')+(i===0&&bunk()?(down(st.slots[0])!==st.slots[0]?`. En búnker se tira ${NM[down(st.slots[0])].toLowerCase()}`:'. En búnker: no puede bajar más'):''):r==='vuelo'?'alto: viento y curva':'rueda según el terreno';
   return`<div class="slot"><div><b>${lab}</b><small>${hint}</small></div><div class="chips">${GRD.map(d=>{const inB=base(i).includes(d),ext=!inB&&st.grado&&near(i).includes(d),en=(inB||ext)&&ok(d);return`<button class="chip ${st.slots[i]===d?'on':''} ${ext?'ext':''}" data-slot="${i}" data-die="${d}" ${en?'':'disabled'} style="--c:${COL[d]}" aria-label="${NM[d]}" title="${NM[d]}${ext?' (con la carta Cambio de grado)':en?'':' (no permitido con este palo)'}"></button>`}).join('')}</div></div>`}).join('');
  seg('#lat',[[-2,'Hook'],[-1,'Draw'],[0,'Recto'],[1,'Fade'],[2,'Slice']],st.lat,'lat');
  seg('#spin',[[-1,'Backspin −3'],[0,'Neutro'],[1,'Topspin +2']],st.spin,'spin');
@@ -306,13 +318,15 @@ function renderResult(){
  const r=st.res,dm=Math.hypot(r.end.x-r.start.x,r.end.y-r.start.y)*M,rem=Math.hypot(GX-r.end.x,GY-r.end.y)*M;let vc=0;
  const rows=r.segs.map(s=>{
   const lab=s.role==='golpe'?'Golpe':s.role==='vuelo'?`Vuelo ${++vc}`:'Rebote';let det;
-  if(s.role!=='rebote'&&mesa()){det=`regla ${cm(s.v)}${s.inh?' apoyada en el tramo anterior':''}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, flecha de viento ${cm(s.wm)} ${WN[st.wdir]}`}
-  else if(s.role!=='rebote'){det=`avanza ${s.v}${s.inh?' siguiendo el tramo anterior':''}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, viento ${nf(s.wm)} ${WN[st.wdir]}`}
+  const ph=s.ph?`golpe pesado, el ${s.raw} cuenta la mitad: `:'';
+  if(s.role!=='rebote'&&mesa()){det=ph+`regla ${cm(s.v)}${s.inh?' apoyada en el tramo anterior':''}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, flecha de viento ${cm(s.wm)} ${WN[st.wdir]}`}
+  else if(s.role!=='rebote'){det=ph+`avanza ${s.v}${s.inh?' siguiendo el tramo anterior':''}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, viento ${nf(s.wm)} ${WN[st.wdir]}`}
   else if(s.f===0)det=s.T==='bunker'?'cae en búnker: se clava':s.T==='agua'?'cae al agua':'sale fuera de límites';
   else det=`${s.v} × ${LB[s.T]} ${s.f===1?'×1':'×½'}${s.sp<0?' − 3 backspin':s.sp>0?' + 2 topspin':''} → rueda ${s.roll}${mesa()&&s.roll?`: regla ${cm(s.roll)}`:''}`;
-  return`<tr><td>${lab}</td><td><span class="die" style="--c:${COL[s.die]}" data-w="${LIGHT(s.die)?1:''}">${s.v}</span></td><td>${det}${base(r.segs.indexOf(s)).includes(s.die)?'':' <b>(carta Cambio de grado)</b>'}</td></tr>`}).join('');
+  return`<tr><td>${lab}</td><td><span class="die" style="--c:${COL[s.die]}" data-w="${LIGHT(s.die)?1:''}">${s.raw??s.v}</span></td><td>${det}${s.sel&&s.sel!==s.die?` (${NM[s.sel].toLowerCase()} bajado un grado por el búnker)`:''}${base(r.segs.indexOf(s)).includes(s.sel??s.die)?'':' <b>(carta Cambio de grado)</b>'}</td></tr>`}).join('');
  let notes='';
- if(r.fallo)notes+=`<div class="note">Golpe fallado: el dado de golpe sacó su cara más baja y la bola tuerce a la derecha.</div>`;
+ if(r.pesado)notes+=`<div class="note">Golpe pesado: el dado de golpe sacó su cara 1 o 2. Cuenta la mitad y la bola tuerce a la derecha.</div>`;
+ else if(r.fallo)notes+=`<div class="note">Golpe fallado: el dado de golpe sacó su cara más baja y la bola tuerce a la derecha.</div>`;
  if(r.fin==='agua'||r.fin==='fuera')notes+=`<div class="note">${LB[r.fin]}: +1 golpe de penalización. Se repite desde el mismo sitio.</div>`;
  if(r.fin==='green')notes+=`<div class="note" style="background:color-mix(in srgb,var(--acc) 16%,transparent)">En el green. <button class="seg" id="toGreen">Jugar el putt en el fieltro</button></div>`;
  $('#res').innerHTML=`<div><div class="sub">Golpe ${st.shot} · ${CLUBS[st.club].n}</div><div class="big">${Math.round(dm)} m</div><div class="sub">Queda en <b>${LB[r.fin]}</b>, a ${Math.round(rem)} m de la bandera</div>${mesa()?`<div class="sub">En la mesa: ${cm(dm/M)} recorridos, faltan ${cm(rem/M)}</div>`:''}${notes}</div><div class="scroll"><table class="tr"><tbody>${rows}</tbody></table></div>`;
@@ -322,9 +336,9 @@ function renderDist(){
  const d=distro();
  if(!d){$('#stats').innerHTML='';$('#hist').innerHTML='';$('#hx').innerHTML='';$('#distS').textContent='Algún dado elegido no tiene valores.';return}
  $('#distT').textContent=`Distribución: ${CLUBS[st.club].n} con ${st.slots.map(s=>NM[s].toLowerCase()).join(', ')}`;
- $('#distS').textContent=`Las ${d.n} combinaciones posibles de caras, suponiendo que cae en calle, con el efecto y el viento actuales.`;
+ $('#distS').textContent=`Las ${d.n} combinaciones posibles de caras, suponiendo que cae en calle, con el efecto y el viento actuales${d.bk?`. Sale del ${BKN[d.bk].toLowerCase()}: el dado de golpe es ${NM[eff(0)].toLowerCase()}`:''}.`;
  const lat=Math.abs(d.lmin-d.lmax)<.01?du(d.lmin):rng(d.lmin,d.lmax).replace('–',' a ');
- $('#stats').innerHTML=[[du(d.mean),'distancia media'],[rng(d.p10,d.p90),'el 80 % central'],[rng(d.lo,d.hi),'mínimo y máximo'],[lat,'desvío lateral (+ derecha)'],[Math.round(d.pf*100)+' %','golpe fallado']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ $('#stats').innerHTML=[[du(d.mean),'distancia media'],[rng(d.p10,d.p90),'el 80 % central'],[rng(d.lo,d.hi),'mínimo y máximo'],[lat,'desvío lateral (+ derecha)'],[Math.round(d.pf*100)+' %',d.bk?'golpe pesado':'golpe fallado']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  const xs=[];for(let x=d.lo;x<=d.hi;x++)xs.push(x);
  const mx=Math.max(...d.H.values()),ev=Math.ceil(xs.length/9);
  $('#hist').innerHTML=xs.map(x=>{const c=d.H.get(x)||0;return`<div style="height:${c/mx*100}%" title="${du(x)}: ${(c/d.n*100).toFixed(1)} %"></div>`}).join('');
@@ -415,14 +429,14 @@ function update(){
  mp.style.aspectRatio=ms?`${Math.max(MS.tw/MS.sc,82)+4}/${Math.max(MS.th/MS.sc,27)+4}`:'';
  const hw=82*MS.sc,hh=27*MS.sc,fit=hw<=MS.tw&&hh<=MS.th;
  $('#tbar').innerHTML=ms?`Mesa ${MS.tw} × ${MS.th} cm a ${nf(MS.sc)} cm por punto (1 cm = ${nf(M/MS.sc)} m). El tapete del hoyo mide ${nf(hw)} × ${nf(hh)} cm${fit?'.':' <span class="warn">y no cabe en la mesa.</span>'}`:'Rejilla de hexágonos: 1 casilla = 1 punto de dado = 7 m.';
- renderControls();st.res=sim(st.vals,st.start,true);renderResult();renderDist();drawMap();drawProf();fresh=false;
+ renderControls();st.res=sim(st.vals,st.start,true,st.f0);renderResult();renderDist();drawMap();drawProf();fresh=false;
 }
-function roll(){st.vals=st.slots.map(d=>V[d][Math.floor(Math.random()*6)]);fresh=true;update()}
+function roll(){const ix=st.slots.map(()=>Math.floor(Math.random()*6));st.vals=ix.map((j,i)=>V[eff(i)][j]);st.f0=ix[0];fresh=true;update()}
 function setClub(c){st.club=c;st.slots=CLUBS[c].def.slice();st.spin=CLUBS[c].spin;normalize()}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
- if(ds.club){setClub(ds.club);roll()}
+ if(ds.club){if(!clubOk(ds.club))return;setClub(ds.club);roll()}
  else if(ds.slot!=null){const i=+ds.slot;if(!base(i).includes(ds.die))st.slots=st.slots.map((d,j)=>j!==i&&!base(j).includes(d)?(base(j).find(ok)||base(j)[0]):d);st.slots[i]=ds.die;normalize();roll()}
  else if(ds.gdie){G.die=ds.gdie;renderGreen()}
  else if(ds.k&&ds.k.startsWith('g.')){const key=ds.k.slice(2);G[key]=ds.v;if(key!=='mode'){G.last=null;G.done=false}renderGreen()}
@@ -438,7 +452,7 @@ document.addEventListener('click',e=>{
   if(r.fin==='agua'||r.fin==='fuera')st.shot++;
   else{st.trail.push([r.start,...r.segs.map(g=>g.b)]);st.start={...r.end}}
   const rem=Math.hypot(GX-st.start.x,GY-st.start.y)*M;
-  setClub(rem>240?'madera':rem>185?'hibrido':rem>150?'h5':rem>115?'h8':rem>80?'pw':'wedge');st.aim=0;$('#aim').value=0;roll();
+  let nc=rem>240?'madera':rem>185?'hibrido':rem>150?'h5':rem>115?'h8':rem>80?'pw':'wedge';if(!clubOk(nc))nc=BOK[bunk()][0];setClub(nc);st.aim=0;$('#aim').value=0;roll();
  }
  else if(b.id==='tee'){st.start={...TEE};st.trail=[];st.shot=1;st.aim=0;$('#aim').value=0;setClub('drive');roll()}
  else if(b.id==='reset'){V=JSON.parse(JSON.stringify(DEF));save();renderDice();roll()}

@@ -38,7 +38,7 @@ Como el mazo tiene 30 cartas, incluso con 6 jugadores quedan 16 sin salir en cad
 Varias cartas dependen de estas reglas:
 
 - **Desde el rough:** −2 al dado de golpe.
-- **Desde el búnker:** no se puede usar el dado rojo y −2 al dado de golpe.
+- **Desde el búnker:** desde un búnker de calle se juega con Hierro 5 o un palo más corto; desde uno de green, solo con Pitching o Wedge. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal.
 - **Agua o fuera de límites:** un golpe de penalización y se repite desde el mismo sitio.
 
 ## Las cartas
