@@ -1,221 +1,174 @@
 {
-  "total_cartas": 98,
+  "cartas_por_jugador_y_hoyo": 2,
+  "total_cartas": 30,
   "cartas": [
     {
       "id": "golpe-perfecto",
       "nombre": "Golpe perfecto",
       "momento": "preparacion",
       "efecto": "Eliges la cara de 1 dado en lugar de tirarlo.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "leer-el-viento",
       "nombre": "Leer el viento",
       "momento": "preparacion",
       "efecto": "Este tiro ignora el viento.",
-      "coste": 1,
-      "copias": 6,
-      "frecuencia": "comun"
+      "copias": 2
     },
     {
       "id": "stinger",
       "nombre": "Stinger",
       "momento": "preparacion",
       "efecto": "Bola rasa: los tramos de vuelo cuentan como bajos, sin viento ni curva. −1 a cada dado de vuelo y +2 al rebote.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "brazo-fuerte",
       "nombre": "Brazo fuerte",
       "momento": "preparacion",
       "efecto": "Añades un dado de vuelo más, de uno de los colores permitidos para el vuelo de ese palo. Solo con drive o madera.",
-      "coste": 2,
-      "copias": 2,
-      "frecuencia": "rara"
+      "copias": 1
     },
     {
       "id": "swing-seguro",
       "nombre": "Swing seguro",
       "momento": "preparacion",
       "efecto": "No hay golpe fallado y el desplazamiento del viento se reduce a la mitad.",
-      "coste": 1,
-      "copias": 5,
-      "frecuencia": "normal"
+      "copias": 1
     },
     {
       "id": "moldear-el-golpe",
       "nombre": "Moldear el golpe",
       "momento": "preparacion",
       "efecto": "Eliges la curva de cada tramo de vuelo por separado (0, 1 o 2 hacia cualquier lado).",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "bola-alta",
       "nombre": "Bola alta",
       "momento": "preparacion",
       "efecto": "La bola sobrevuela árboles y obstáculos altos, pero el rebote cuenta ×½.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "mordida",
       "nombre": "Mordida",
       "momento": "preparacion",
       "efecto": "El backspin resta 6 en vez de 3.",
-      "coste": 1,
-      "copias": 5,
-      "frecuencia": "normal"
+      "copias": 1
     },
     {
       "id": "bump-and-run",
       "nombre": "Bump & run",
       "momento": "preparacion",
       "efecto": "Si la bola cae en calle o green, el rebote cuenta ×2.",
-      "coste": 1,
-      "copias": 5,
-      "frecuencia": "normal"
+      "copias": 1
     },
     {
       "id": "caddie",
       "nombre": "Caddie",
       "momento": "preparacion",
       "efecto": "Giras la dirección del viento 1 lado (60°) o cambias su fuerza en ±1.",
-      "coste": 1,
-      "copias": 5,
-      "frecuencia": "normal"
+      "copias": 1
     },
     {
       "id": "cambio-de-grado",
       "nombre": "Cambio de grado",
       "momento": "preparacion",
       "efecto": "Un dado del tiro sube o baja un grado en la escalera de dados, aunque el palo no permita ese color.",
-      "coste": 1,
-      "copias": 5,
-      "frecuencia": "normal"
+      "copias": 2
     },
     {
       "id": "juego-desde-el-rough",
       "nombre": "Juego desde el rough",
       "momento": "preparacion",
       "efecto": "Ignoras la penalización por jugar desde rough o búnker.",
-      "coste": 1,
-      "copias": 6,
-      "frecuencia": "comun"
+      "copias": 2
     },
     {
       "id": "segunda-oportunidad",
       "nombre": "Segunda oportunidad",
       "momento": "reaccion",
       "efecto": "Vuelves a tirar 1 dado y te quedas el nuevo resultado.",
-      "coste": 1,
-      "copias": 6,
-      "frecuencia": "comun"
+      "copias": 2
     },
     {
       "id": "ajuste-fino",
       "nombre": "Ajuste fino",
       "momento": "reaccion",
       "efecto": "+1 o −1 al resultado de un dado.",
-      "coste": 1,
-      "copias": 6,
-      "frecuencia": "comun"
+      "copias": 2
     },
     {
       "id": "cambio-de-tramo",
       "nombre": "Cambio de tramo",
       "momento": "reaccion",
       "efecto": "Intercambias los resultados de dos dados.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "medio-swing",
       "nombre": "Medio swing",
       "momento": "reaccion",
       "efecto": "Un dado cuenta la mitad, redondeando hacia arriba.",
-      "coste": 1,
-      "copias": 5,
-      "frecuencia": "normal"
+      "copias": 1
     },
     {
       "id": "mulligan",
       "nombre": "Mulligan",
       "momento": "reaccion",
       "efecto": "Repites el tiro entero y te quedas el segundo.",
-      "coste": 2,
-      "copias": 2,
-      "frecuencia": "rara"
+      "copias": 1
     },
     {
       "id": "bote-afortunado",
       "nombre": "Bote afortunado",
       "momento": "aterrizaje",
       "efecto": "El rebote cuenta ×1 en cualquier terreno salvo agua.",
-      "coste": 1,
-      "copias": 6,
-      "frecuencia": "comun"
+      "copias": 2
     },
     {
       "id": "freno-en-seco",
       "nombre": "Freno en seco",
       "momento": "aterrizaje",
       "efecto": "La bola se para donde cae (rebote 0).",
-      "coste": 1,
-      "copias": 5,
-      "frecuencia": "normal"
+      "copias": 1
     },
     {
       "id": "pendiente-a-favor",
       "nombre": "Pendiente a favor",
       "momento": "aterrizaje",
       "efecto": "Desplazas la posición final 1 punto (2 cm) en cualquier dirección.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "salvada-en-la-orilla",
       "nombre": "Salvada en la orilla",
       "momento": "aterrizaje",
       "efecto": "Si la bola acaba en el agua, la dejas en la orilla más cercana sin penalización.",
-      "coste": 2,
-      "copias": 2,
-      "frecuencia": "rara"
+      "copias": 1
     },
     {
       "id": "leer-la-caida",
       "nombre": "Leer la caída",
       "momento": "green",
       "efecto": "Puedes colocar la plantilla antes de apuntar: es la única forma de medir en el green.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "ojo-de-caddie",
       "nombre": "Ojo de caddie",
       "momento": "green",
       "efecto": "Mides la distancia al hoyo antes de elegir el dado.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     },
     {
       "id": "putt-firme",
       "nombre": "Putt firme",
       "momento": "green",
       "efecto": "La bola entra aunque le queden 3–4 puntos al pasar por el hoyo.",
-      "coste": 1,
-      "copias": 3,
-      "frecuencia": "especial"
+      "copias": 1
     }
   ]
 }

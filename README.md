@@ -27,7 +27,7 @@ Las reglas para mover la bola en el recorrido están en [`golpe.md`](golpe.md).
 
 ## Cartas de habilidad
 
-Las 24 cartas de habilidad, el draft "elige 2 y pasa" y la composición del mazo (98 cartas) están en [`cartas.md`](cartas.md). Los mismos datos, en formato para código, están en [`cartas.json`](cartas.json).
+Las 24 cartas de habilidad (2 por jugador en cada hoyo), el draft y la composición del mazo (30 cartas) están en [`cartas.md`](cartas.md). Los mismos datos, en formato para código, están en [`cartas.json`](cartas.json).
 
 ## El green
 

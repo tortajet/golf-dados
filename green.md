@@ -77,11 +77,13 @@ Si el recorrido pasa por encima del hoyo, se cuentan los puntos que le quedaban 
 
 Se añaden al mazo de cartas de habilidad (ver [`cartas.md`](cartas.md)):
 
-| Carta | Efecto | Coste | Copias |
-|---|---|---|---|
-| **Leer la caída** | Puedes colocar la plantilla antes de apuntar: es la única forma de medir en el green. | 1 | 3 |
-| **Ojo de caddie** | Mides la distancia al hoyo antes de elegir el dado. | 1 | 3 |
-| **Putt firme** | La bola entra aunque le queden 3–4 puntos al pasar por el hoyo. | 1 | 3 |
+| Carta | Efecto | Copias |
+|---|---|---|
+| **Leer la caída** | Puedes colocar la plantilla antes de apuntar: es la única forma de medir en el green. | 1 |
+| **Ojo de caddie** | Mides la distancia al hoyo antes de elegir el dado. | 1 |
+| **Putt firme** | La bola entra aunque le queden 3–4 puntos al pasar por el hoyo. | 1 |
+
+Como cada jugador solo tiene 2 cartas por hoyo, elegir una carta de green significa renunciar a una carta para el golpe largo.
 
 Las cartas generales también sirven en el green. Golpe perfecto es la más fuerte allí: eliges el valor exacto del dado.
 
