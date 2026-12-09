@@ -1,42 +1,86 @@
 # Palos
 
-Cada palo tiene una ficha: qué dados tira en cada tramo y sus **rasgos**, las peculiaridades que lo distinguen de los demás. Los datos de este documento también están en [`palos.json`](palos.json), y las fichas para imprimir en [`fichas.html`](https://tortajet.github.io/golf-dados/fichas.html).
+Catálogo de palos del juego. Cada ficha dice qué dados tira el palo en cada tramo y sus **rasgos**, las peculiaridades que lo distinguen de los demás. Los datos también están en [`palos.json`](palos.json), y las fichas para imprimir en [`fichas.html`](https://tortajet.github.io/golf-dados/fichas.html).
+
+> Este documento se genera con `python3 tools/palos.py`. Para cambiar un palo o un rasgo, edita el script y vuelve a ejecutarlo.
+
+## Elegir los palos del hoyo
+
+- Al empezar cada hoyo, después de revelar el hoyo y su carta de viento, cada jugador elige **4 palos** del catálogo. El putter no cuenta: siempre se lleva.
+- Como se elige después de ver el viento, los rasgos de viento pesan en la decisión: con fuerza 3, el Drive (Expuesto al viento) es arriesgado y la Madera 3 o el Hierro 2 se vuelven atractivos.
+- Solo se puede golpear con los 4 palos elegidos. Desde el búnker valen los que permitan sus reglas (ver [`golpe.md`](golpe.md)).
 
 ## Cómo se lee una ficha
 
-- **Tramos:** un dado por tramo, en orden: golpe, vuelo (si lo hay) y rebote. Los puntos de color son los dados permitidos en cada tramo (ver [`golpe.md`](golpe.md)).
+- **Tramos:** un dado por tramo, en orden: golpe, vuelo (si lo hay) y rebote, con los colores permitidos en cada uno.
 - **Rasgos:** reglas propias del palo. Cada rasgo dice a qué tramo afecta y si es una ventaja, un inconveniente o una restricción.
 - **Distancia:** media con la combinación de dados más corta y la más larga que permite el palo, cayendo en calle, sin viento, sin efecto y sin contar los rasgos.
 
+## Escalera de distancias
+
+| Palo | Distancia | En la mesa |
+|---|---|---|
+| Drive | 266–281 m | 76–80 cm |
+| Madera 3 | 246–266 m | 70–76 cm |
+| Madera 4 | 242–258 m | 69–74 cm |
+| Madera 5 | 229–253 m | 65–72 cm |
+| Madera 7 | 216–248 m | 62–71 cm |
+| Madera 9 | 203–229 m | 58–65 cm |
+| Híbrido 2 | 201–216 m | 57–62 cm |
+| Hierro 1 | 196–220 m | 56–63 cm |
+| Híbrido 3 | 189–208 m | 54–59 cm |
+| Hierro 2 | 189–204 m | 54–58 cm |
+| Híbrido 4 | 181–196 m | 52–56 cm |
+| Hierro 3 | 181–189 m | 52–54 cm |
+| Hierro 4 | 162–184 m | 46–53 cm |
+| Híbrido 5 | 163–181 m | 47–52 cm |
+| Hierro 5 | 145–184 m | 41–53 cm |
+| Hierro 6 | 145–168 m | 41–48 cm |
+| Hierro 7 | 132–163 m | 38–47 cm |
+| Hierro 8 | 125–145 m | 36–41 cm |
+| Hierro 9 | 118–125 m | 34–36 cm |
+| Pitching wedge | 79–111 m | 23–32 cm |
+| Gap wedge | 72–98 m | 21–28 cm |
+| Sand wedge | 54–72 m | 15–21 cm |
+| Lob wedge | 54 m | 15 cm |
+
 ## Rasgos
 
-Los rasgos tienen nombre y regla fijos, para que el mismo rasgo signifique siempre lo mismo en todos los palos del catálogo.
+Los rasgos tienen nombre y regla fijos: el mismo rasgo significa siempre lo mismo en todos los palos.
 
-| Rasgo | Tramo | Tipo | Regla |
-|---|---|---|---|
-| **Golpe raso** | Golpe | Ventaja | El viento no afecta al dado de golpe. |
-| **Potente** | Golpe | Ventaja | Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo. |
-| **Corta la hierba** | Golpe | Ventaja | Desde el rough no hay −2 al dado de golpe. |
-| **Medio golpe** | Golpe | Ventaja | Antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba. |
-| **Explosión** | Golpe | Ventaja | Desde el búnker no hay golpe pesado. El dado de golpe sí baja un grado. |
-| **Exigente** | Golpe | Inconveniente | Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2. |
-| **Se engancha en el rough** | Golpe | Inconveniente | Desde el rough, además del −2, el dado de golpe baja un grado. |
-| **Vuelo penetrante** | Vuelo | Ventaja | Con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos. |
-| **Trabajable** | Vuelo | Ventaja | Tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto. |
-| **Dosificable** | Vuelo | Ventaja | Después de tirar, puedes restar 1 o 2 al dado de vuelo. |
-| **Expuesto al viento** | Tramos altos | Inconveniente | En los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada. |
-| **Efecto** | Rebote | Ventaja | El backspin resta 4 en vez de 3. |
-| **Retroceso** | Rebote | Ventaja | El backspin resta 5 en vez de 3. Si el rebote queda en negativo, la bola retrocede esos puntos. |
-| **Sin backspin** | Rebote | Inconveniente | No se puede declarar backspin. |
-| **Solo desde el tee** | Palo | Restricción | Fuera del tee, el dado de golpe baja un grado. |
+| Rasgo | Tramo | Tipo | Regla | Palos |
+|---|---|---|---|---|
+| **Golpe raso** | Golpe | Ventaja | El viento no afecta al dado de golpe. | Drive, Madera 3, Madera 4, Hierro 1, Hierro 2 |
+| **Potente** | Golpe | Ventaja | Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo. | Drive |
+| **Perdón** | Golpe | Ventaja | El golpe fallado solo desvía el primer tramo alto. | Madera 4, Madera 5, Híbrido 4, Híbrido 5, Hierro 7 |
+| **Corta la hierba** | Golpe | Ventaja | Desde el rough no hay −2 al dado de golpe. | Madera 7, Madera 9, Híbrido 2, Híbrido 3, Híbrido 4, Híbrido 5 |
+| **Medio golpe** | Golpe | Ventaja | Antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba. | Pitching wedge, Gap wedge |
+| **Explosión** | Golpe | Ventaja | Desde el búnker no hay golpe pesado. El dado de golpe sí baja un grado. | Sand wedge |
+| **Flop** | Golpe | Ventaja | Antes de tirar, puedes declarar flop: el dado de golpe resta 1 y la bola no rueda (rebote 0). | Lob wedge |
+| **Exigente** | Golpe | Inconveniente | Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2. | Hierro 1, Hierro 2, Hierro 3, Hierro 4, Hierro 5 |
+| **Se engancha en el rough** | Golpe | Inconveniente | Desde el rough, además del −2, el dado de golpe baja un grado. | Madera 3, Madera 4 |
+| **Vuelo penetrante** | Vuelo | Ventaja | Con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos. | Madera 3, Hierro 3 |
+| **Trabajable** | Vuelo | Ventaja | Tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto. | Hierro 4, Hierro 5, Hierro 6, Hierro 7 |
+| **Dosificable** | Tramos altos | Ventaja | Después de tirar, puedes restar 1 o 2 al último dado alto. | Hierro 8, Gap wedge |
+| **Expuesto al viento** | Tramos altos | Inconveniente | En los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada. | Drive, Madera 9, Sand wedge, Lob wedge |
+| **Efecto** | Rebote | Ventaja | El backspin resta 4 en vez de 3. | Hierro 8, Hierro 9, Pitching wedge, Sand wedge |
+| **Retroceso** | Rebote | Ventaja | El backspin resta 5 en vez de 3. Si el rebote queda en negativo, la bola retrocede esos puntos. | Lob wedge |
+| **Rodada** | Rebote | Ventaja | Si la bola cae en calle, +2 al rebote. | Híbrido 2, Hierro 1 |
+| **Cae suave** | Rebote | Ventaja | Si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo. | Madera 5, Madera 7, Madera 9, Híbrido 5, Hierro 9 |
+| **Sin backspin** | Rebote | Inconveniente | No se puede declarar backspin. | Híbrido 2, Híbrido 3 |
+| **Solo desde el tee** | Palo | Restricción | Fuera del tee, el dado de golpe baja un grado. | Drive |
 
-**Tramos altos** son los de vuelo y, en los palos de 2 dados, también el de golpe.
+**Tramos altos** son los de vuelo y, en los palos de 2 dados (wedges), también el de golpe.
 
 **Cartas y rasgos.** Si una carta y un rasgo cambian lo mismo, manda la carta. Por ejemplo, con la carta Mordida el backspin resta 6, aunque el palo tenga Efecto o Retroceso. Con Stinger los tramos de vuelo son bajos, así que Expuesto al viento no se aplica.
 
 ## Las fichas
 
-### Drive
+### Maderas
+
+Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo salen rasas; las de número alto vuelan más alto y caen más suave.
+
+#### Drive
 
 *El más largo, pero solo rinde desde el tee y sufre con el viento.*
 
@@ -46,10 +90,10 @@ Los rasgos tienen nombre y regla fijos, para que el mismo rasgo signifique siemp
 
 - **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
 - **Potente** (ventaja): si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo.
-- **Expuesto al viento** (inconveniente): en los tramos altos, el viento cuenta 1 punto de fuerza más.
+- **Expuesto al viento** (inconveniente): en los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada.
 - **Solo desde el tee** (restricción): fuera del tee, el dado de golpe baja un grado.
 
-### Madera 3
+#### Madera 3
 
 *Casi tan larga como el drive y más estable con viento, también desde la calle.*
 
@@ -61,7 +105,69 @@ Los rasgos tienen nombre y regla fijos, para que el mismo rasgo signifique siemp
 - **Vuelo penetrante** (ventaja): con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos.
 - **Se engancha en el rough** (inconveniente): desde el rough, además del −2, el dado de golpe baja un grado.
 
-### Híbrido
+#### Madera 4
+
+*Algo más corta que la 3 y más fácil de pegar desde la calle.*
+
+| Golpe | Vuelo | Vuelo | Rebote | Distancia |
+|---|---|---|---|---|
+| Amarillo, blanco | Amarillo, blanco | Blanco | Verde, azul | 242–258 m (69–74 cm) |
+
+- **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
+- **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
+- **Se engancha en el rough** (inconveniente): desde el rough, además del −2, el dado de golpe baja un grado.
+
+#### Madera 5
+
+*La madera fácil: perdona el mal contacto y llega al green de un par 5.*
+
+| Golpe | Vuelo | Vuelo | Rebote | Distancia |
+|---|---|---|---|---|
+| Amarillo, blanco | Blanco | Blanco, verde | Verde, azul | 229–253 m (65–72 cm) |
+
+- **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
+- **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+
+#### Madera 7
+
+*Bola alta y suave que sale bien del rough.*
+
+| Golpe | Vuelo | Vuelo | Rebote | Distancia |
+|---|---|---|---|---|
+| Blanco | Blanco, verde | Blanco, verde | Azul, verde | 216–248 m (62–71 cm) |
+
+- **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
+- **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+
+#### Madera 9
+
+*La más alta de las maderas: sale del rough y frena, pero el viento la mueve.*
+
+| Golpe | Vuelo | Vuelo | Rebote | Distancia |
+|---|---|---|---|---|
+| Blanco, verde | Blanco, verde | Verde | Azul | 203–229 m (58–65 cm) |
+
+- **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
+- **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+- **Expuesto al viento** (inconveniente): en los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada.
+
+### Híbridos
+
+Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mucho más fáciles desde el rough.
+
+#### Híbrido 2
+
+*Sale raso del rough y corre mucho por la calle.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Violeta fuerte | Rojo, violeta fuerte | Verde, azul | 201–216 m (57–62 cm) |
+
+- **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
+- **Rodada** (ventaja): si la bola cae en calle, +2 al rebote.
+- **Sin backspin** (inconveniente): no se puede declarar backspin.
+
+#### Híbrido 3
 
 *El comodín para salir lejos del rough.*
 
@@ -72,7 +178,79 @@ Los rasgos tienen nombre y regla fijos, para que el mismo rasgo signifique siemp
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
 - **Sin backspin** (inconveniente): no se puede declarar backspin.
 
-### Hierro 5
+#### Híbrido 4
+
+*Sustituye a los hierros largos: misma distancia, mucho más fácil.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Rojo, amarillo | Amarillo, blanco | Verde, azul | 181–196 m (52–56 cm) |
+
+- **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
+- **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
+
+#### Híbrido 5
+
+*El híbrido más alto: perdona, sale del rough y para en el green.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Amarillo, blanco | Blanco, verde | Azul | 163–181 m (47–52 cm) |
+
+- **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
+- **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
+- **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+
+### Hierros
+
+Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabajar la curva; los cortos (8–9) controlan la distancia y frenan la bola.
+
+#### Hierro 1
+
+*Hierro de salida: bola rasa que corre mucho. Solo para manos expertas.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Rojo, violeta fuerte | Rojo, amarillo | Blanco, verde | 196–220 m (56–63 cm) |
+
+- **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
+- **Rodada** (ventaja): si la bola cae en calle, +2 al rebote.
+- **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+
+#### Hierro 2
+
+*Bola baja que no sufre con el viento, pero castiga el mal contacto.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Rojo, violeta fuerte | Amarillo | Azul, verde | 189–204 m (54–58 cm) |
+
+- **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
+- **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+
+#### Hierro 3
+
+*Trayectoria baja y estable con viento a favor o en contra.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Rojo, amarillo | Amarillo, blanco | Azul | 181–189 m (52–54 cm) |
+
+- **Vuelo penetrante** (ventaja): con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos.
+- **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+
+#### Hierro 4
+
+*El hierro largo más manejable: permite trabajar la curva.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Rojo, amarillo | Blanco | Azul, violeta | 162–184 m (46–53 cm) |
+
+- **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
+- **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+
+#### Hierro 5
 
 *Mucho rango y control de la curva, pero castiga el mal contacto.*
 
@@ -81,9 +259,30 @@ Los rasgos tienen nombre y regla fijos, para que el mismo rasgo signifique siemp
 | Rojo, amarillo, blanco | Blanco, verde | Azul, violeta | 145–184 m (41–53 cm) |
 
 - **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
-- **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el dado de vuelo resta 2.
+- **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
 
-### Hierro 8
+#### Hierro 6
+
+*Un hierro medio sin sorpresas que permite trabajar la curva.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Amarillo, blanco | Verde | Azul, violeta | 145–168 m (41–48 cm) |
+
+- **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
+
+#### Hierro 7
+
+*El más versátil: curva a voluntad y perdona el mal contacto.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Blanco, verde | Verde | Azul, violeta | 132–163 m (38–47 cm) |
+
+- **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
+- **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
+
+#### Hierro 8
 
 *Para atacar el green: se ajusta la distancia y la bola frena.*
 
@@ -91,10 +290,25 @@ Los rasgos tienen nombre y regla fijos, para que el mismo rasgo signifique siemp
 |---|---|---|---|
 | Blanco, verde | Verde, azul | Violeta | 125–145 m (36–41 cm) |
 
-- **Dosificable** (ventaja): después de tirar, puedes restar 1 o 2 al dado de vuelo.
+- **Dosificable** (ventaja): después de tirar, puedes restar 1 o 2 al último dado alto.
 - **Efecto** (ventaja): el backspin resta 4 en vez de 3.
 
-### Pitching
+#### Hierro 9
+
+*Aproximación corta con hierro: la bola frena y se queda en el green.*
+
+| Golpe | Vuelo | Rebote | Distancia |
+|---|---|---|---|
+| Verde, azul | Azul | Violeta | 118–125 m (34–36 cm) |
+
+- **Efecto** (ventaja): el backspin resta 4 en vez de 3.
+- **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+
+### Wedges
+
+Dos dados: no hay tramo de vuelo, así que el dado de golpe cuenta como alto. Para aproximarse al green y salir del búnker.
+
+#### Pitching wedge
 
 *Aproximaciones de media distancia, con golpe completo o medio.*
 
@@ -105,17 +319,40 @@ Los rasgos tienen nombre y regla fijos, para que el mismo rasgo signifique siemp
 - **Medio golpe** (ventaja): antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba.
 - **Efecto** (ventaja): el backspin resta 4 en vez de 3.
 
-### Wedge
+#### Gap wedge
 
-*Saca la bola del búnker y la para en seco, pero vuela alta.*
+*Cubre el hueco entre el pitching y el sand: distancia a medida.*
+
+| Golpe | Rebote | Distancia |
+|---|---|---|
+| Verde, azul | Azul, violeta | 72–98 m (21–28 cm) |
+
+- **Dosificable** (ventaja): después de tirar, puedes restar 1 o 2 al último dado alto.
+- **Medio golpe** (ventaja): antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba.
+
+#### Sand wedge
+
+*Saca la bola del búnker y la frena, pero vuela alta.*
 
 | Golpe | Rebote | Distancia |
 |---|---|---|
 | Azul, violeta | Violeta | 54–72 m (15–21 cm) |
 
 - **Explosión** (ventaja): desde el búnker no hay golpe pesado. El dado de golpe sí baja un grado.
+- **Efecto** (ventaja): el backspin resta 4 en vez de 3.
+- **Expuesto al viento** (inconveniente): en los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada.
+
+#### Lob wedge
+
+*Golpes muy cortos y altos que caen muertos o incluso retroceden.*
+
+| Golpe | Rebote | Distancia |
+|---|---|---|
+| Violeta | Violeta | 54 m (15 cm) |
+
+- **Flop** (ventaja): antes de tirar, puedes declarar flop: el dado de golpe resta 1 y la bola no rueda (rebote 0).
 - **Retroceso** (ventaja): el backspin resta 5 en vez de 3. Si el rebote queda en negativo, la bola retrocede esos puntos.
-- **Expuesto al viento** (inconveniente): el dado de golpe cuenta como alto, así que el viento cuenta 1 punto de fuerza más.
+- **Expuesto al viento** (inconveniente): en los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada.
 
 ## Equilibrio
 
@@ -125,20 +362,34 @@ Los palos largos tienen más inconvenientes, porque ya ganan en distancia. Los c
 |---|---|---|
 | Drive | 2 | 2 |
 | Madera 3 | 2 | 1 |
-| Híbrido | 1 | 1 |
+| Madera 4 | 2 | 1 |
+| Madera 5 | 2 | 0 |
+| Madera 7 | 2 | 0 |
+| Madera 9 | 2 | 1 |
+| Híbrido 2 | 2 | 1 |
+| Híbrido 3 | 1 | 1 |
+| Híbrido 4 | 2 | 0 |
+| Híbrido 5 | 3 | 0 |
+| Hierro 1 | 2 | 1 |
+| Hierro 2 | 1 | 1 |
+| Hierro 3 | 1 | 1 |
+| Hierro 4 | 1 | 1 |
 | Hierro 5 | 1 | 1 |
+| Hierro 6 | 1 | 0 |
+| Hierro 7 | 2 | 0 |
 | Hierro 8 | 2 | 0 |
-| Pitching | 2 | 0 |
-| Wedge | 2 | 1 |
+| Hierro 9 | 2 | 0 |
+| Pitching wedge | 2 | 0 |
+| Gap wedge | 2 | 0 |
+| Sand wedge | 2 | 1 |
+| Lob wedge | 2 | 1 |
 
-## Elegir los palos del hoyo (propuesta)
+## Fuera del catálogo
 
-- Al empezar cada hoyo, después de revelar el hoyo y su carta de viento, cada jugador elige **3 o 4 palos**. El putter no cuenta: siempre se lleva.
-- Elegir después de ver el viento hace que los rasgos de viento pesen en la decisión: con fuerza 3, el Drive (Expuesto al viento) es arriesgado y la Madera 3 se vuelve atractiva.
+Existen otros palos poco habituales que no se han incluido: maderas 11 y superiores, mini driver, híbrido 6, chipper y wedges de más de 60°. El putter no tiene ficha: se usa siempre en el green (ver [`green.md`](green.md)).
 
 ## Pendiente
 
-- Decidir si son 3 o 4 palos por hoyo.
-- **Búnker sin palo válido:** desde un búnker de green solo valen Pitching y Wedge. Si el jugador no lleva ninguno, hace falta una regla. Propuesta: juega con el palo más corto que lleve y el dado de golpe baja dos grados.
-- Aplicar los rasgos en el simulador y medir el efecto de cada uno. Ahora el simulador solo aplica Golpe raso.
-- Crear el catálogo: variantes de cada familia (maderas, híbridos, hierros, wedges) que combinan los mismos rasgos de otra forma.
+- **Búnker sin palo válido:** si un jugador no lleva ningún palo permitido para salir del búnker, hace falta una regla. Propuesta: juega con el palo más corto que lleve y el dado de golpe baja dos grados.
+- Aplicar los rasgos en el simulador y medir el efecto de cada uno. Ahora el simulador solo tiene 7 palos y solo aplica Golpe raso.
+- El hueco entre el Hierro 9 (121 m de media) y el Pitching wedge (95 m) es el mayor de la escalera.

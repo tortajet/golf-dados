@@ -19,7 +19,7 @@ Cada palo tira un número fijo de dados, uno por tramo, en este orden:
 
 En los palos de 2 dados no hay tramo de vuelo, así que el dado de golpe cuenta como alto: le afectan el viento y la curva.
 
-Drive y Madera 3 tienen el rasgo **golpe raso**: el viento no afecta a su dado de golpe. Los rasgos de cada palo están en [`palos.md`](palos.md).
+Los palos con el rasgo **golpe raso** (Drive, Madera 3, Madera 4, Hierro 1 y Hierro 2) no sufren el viento en el dado de golpe. Los rasgos de cada palo están en [`palos.md`](palos.md).
 
 Cada palo limita los colores que se pueden usar en cada tramo (ver la tabla de palos en el simulador).
 
@@ -76,7 +76,7 @@ Las caras 1 y 2 de cada dado son las que aparecen primero en la tabla de dados; 
 ## Penalizaciones
 
 - **Desde el rough:** −2 al dado de golpe.
-- **Desde el búnker:** desde un búnker de calle se juega con Hierro 5 o un palo más corto; desde uno de green, solo con Pitching o Wedge. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal.
+- **Desde el búnker:** desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal.
 - **Agua o fuera de límites:** un golpe de penalización y se repite desde el mismo sitio.
 
 ## Modelo anterior

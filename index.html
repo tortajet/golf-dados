@@ -171,11 +171,11 @@ li{margin-bottom:6px}
 </div></div>
 
 <div class="band"><div class="wrap"><h2>Palos y dados permitidos</h2>
-<p class="sub">Distancia media con la combinación más corta y la más larga que permite cada palo, cayendo en calle, sin viento ni efecto. Los rasgos de cada palo están en las <a href="https://tortajet.github.io/golf-dados/fichas.html" target="_blank" rel="noopener" style="color:var(--acc)">fichas de palos</a>; el simulador solo aplica, de momento, el golpe raso de Drive y Madera 3.</p>
+<p class="sub">Distancia media con la combinación más corta y la más larga que permite cada palo, cayendo en calle, sin viento ni efecto. Los rasgos de cada palo están en las <a href="https://tortajet.github.io/golf-dados/fichas.html" target="_blank" rel="noopener" style="color:var(--acc)">fichas de palos</a>; el simulador tiene 7 palos del catálogo y solo aplica, de momento, el golpe raso de Drive y Madera 3.</p>
 <div class="scroll"><table class="cl" id="clubT"><thead><tr><th>Palo</th><th>Golpe</th><th>Vuelo</th><th>Rebote</th><th>Distancia media</th><th>En la mesa</th></tr></thead><tbody></tbody></table></div></div></div>
 <div class="band" style="padding-top:0"><div class="wrap"><h2>Reglas que aplica el simulador</h2>
 <ol>
- <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afecta la curva, pero sí el viento, igual que a un tramo de vuelo. Drive y Madera 3 tienen <b>golpe raso</b>: el viento tampoco afecta a su dado de golpe.</li>
+ <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afecta la curva, pero sí el viento, igual que a un tramo de vuelo. Los palos con <b>golpe raso</b> (aquí, Drive y Madera 3) tampoco sufren el viento en el dado de golpe.</li>
  <li><b>Vuelo:</b> cada dado del medio es un tramo alto. Avanza su valor y el viento lo desplaza ½, 1 o 2 puntos según su fuerza (1, 2 o 3). La curva solo afecta a los tramos de vuelo.</li>
  <li><b>Viento acumulado:</b> cada tramo sale en la dirección en que acabó el anterior, así que el desvío crece tramo a tramo. En la mesa, la regla se apoya en los dos últimos puntos de la bola. Si se desactiva, el viento desplaza tantos puntos como su fuerza y la dirección no cambia.</li>
  <li><b>Curva:</b> el efecto lateral desplaza cada tramo en vuelo 1 punto con draw o fade y 2 con hook o slice. Como cada tramo hereda la dirección del anterior, la curva crece hacia el final, como en el golf real. Sin viento acumulado, el tramo n.º k se desplaza k puntos (2k con hook o slice).</li>
@@ -185,7 +185,7 @@ li{margin-bottom:6px}
  <li><b>Golpe fallado:</b> si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha.</li>
  <li><b>Modo mesa:</b> cada punto de dado son 2 cm. Los tramos se miden con una regla transparente, la curva con una escuadra perpendicular apoyada al final del tramo y el viento con una flecha marcada cada 2 cm. Para saber el terreno, cuenta el centro de la ficha de bola.</li>
  <li><b>Green:</b> se juega en un fieltro aparte a 3 cm por punto, con 1 dado de cualquier color. Se apunta a ojo con un marcador. Cuesta abajo el dado suma la fuerza de la caída, cuesta arriba la resta, y de lado la bola sigue la plantilla curva. Si pasa por el hoyo con 0–2 puntos de sobra entra; con 3–4 toca el borde; a 1 punto o menos es putt dado.</li>
- <li><b>Búnker:</b> desde un búnker de calle se juega con Hierro 5 o un palo más corto; desde uno de green, solo con Pitching o Wedge. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un golpe pesado: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Esta regla sustituye al golpe fallado normal. La carta Juego desde el rough anula todas estas restricciones.</li>
+ <li><b>Búnker:</b> desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un golpe pesado: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Esta regla sustituye al golpe fallado normal. La carta Juego desde el rough anula todas estas restricciones.</li>
  <li><b>Agua o fuera de límites:</b> un golpe de penalización y se repite desde el mismo sitio.</li>
 </ol></div></div>
 
@@ -207,11 +207,11 @@ const ok=d=>V[d].every(x=>typeof x==='number'&&isFinite(x)&&x>=0);
 const CLUBS={
  drive:{n:'Drive',raso:1,sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['rojo','amarillo'],['verde']],def:['rojo','rojo','amarillo','verde'],spin:0},
  madera:{n:'Madera 3',raso:1,sl:['golpe','vuelo','vuelo','rebote'],al:[['rojo','amarillo'],['amarillo','blanco'],['amarillo','blanco'],['verde','azul']],def:['amarillo','amarillo','blanco','verde'],spin:0},
- hibrido:{n:'Híbrido',sl:['golpe','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['verde','azul']],def:['rojo','amarillo','verde'],spin:0},
+ hibrido:{n:'Híbrido 3',sl:['golpe','vuelo','rebote'],al:[['rojo','fuerte'],['rojo','amarillo'],['verde','azul']],def:['rojo','amarillo','verde'],spin:0},
  h5:{n:'Hierro 5',sl:['golpe','vuelo','rebote'],al:[['rojo','amarillo','blanco'],['blanco','verde'],['azul','violeta']],def:['amarillo','blanco','azul'],spin:0},
  h8:{n:'Hierro 8',sl:['golpe','vuelo','rebote'],al:[['blanco','verde'],['verde','azul'],['violeta']],def:['blanco','verde','violeta'],spin:0},
- pw:{n:'Pitching',sl:['golpe','rebote'],al:[['blanco','verde'],['azul','violeta']],def:['verde','azul'],spin:0},
- wedge:{n:'Wedge',sl:['golpe','rebote'],al:[['azul','violeta'],['violeta']],def:['azul','violeta'],spin:0}};
+ pw:{n:'Pitching wedge',sl:['golpe','rebote'],al:[['blanco','verde'],['azul','violeta']],def:['verde','azul'],spin:0},
+ wedge:{n:'Sand wedge',sl:['golpe','rebote'],al:[['azul','violeta'],['violeta']],def:['azul','violeta'],spin:0}};
 const base=i=>CLUBS[st.club].al[i];
 const near=i=>{const b=base(i),z=new Set();for(const d of b){const g=GRD.indexOf(d);if(g>0)z.add(GRD[g-1]);if(g<GRD.length-1)z.add(GRD[g+1])}return[...z].filter(d=>!b.includes(d))};
 function normalize(){
@@ -304,7 +304,7 @@ function renderControls(){
  $('#mesaG').hidden=!mesa();
  seg('#sc',[[1.5,'1,5 cm'],[2,'2 cm'],[2.5,'2,5 cm']].map(([v,t])=>[v,t+' por punto']),MS.sc,'sc');
  $('#clubs').innerHTML=Object.entries(CLUBS).map(([k,c])=>`<button class="seg ${st.club===k?'on':''}" data-club="${k}" ${clubOk(k)?'':'disabled'}${clubOk(k)?'':` title="No se puede usar desde el búnker"`}>${c.n}</button>`).join('');
- const bk=bunk(),bk0=bunkAt(st.start);$('#bnote').innerHTML=!bk&&bk0?`<b>${BKN[bk0]}:</b> la carta Juego desde el rough anula todas las restricciones.`:bk?`<b>${BKN[bk]}:</b> ${bk==='calle'?'Hierro 5 o más corto':'solo Pitching o Wedge'}. El dado de golpe baja un grado y sus caras 1 y 2 son golpe pesado.`:'';
+ const bk=bunk(),bk0=bunkAt(st.start);$('#bnote').innerHTML=!bk&&bk0?`<b>${BKN[bk0]}:</b> la carta Juego desde el rough anula todas las restricciones.`:bk?`<b>${BKN[bk]}:</b> ${bk==='calle'?'solo hierros 5 a 9 y wedges':'solo wedges'}. El dado de golpe baja un grado y sus caras 1 y 2 son golpe pesado.`:'';
  const sl=CLUBS[st.club].sl;let vc=0;
  $('#slots').innerHTML=sl.map((r,i)=>{
   const lab=r==='golpe'?'Golpe':r==='vuelo'?`Vuelo ${++vc}`:'Rebote';

@@ -33,7 +33,7 @@ Las 24 cartas de habilidad (2 por jugador en cada hoyo), el draft y la composici
 
 ## Palos
 
-Las fichas de los palos (dados por tramo y rasgos propios de cada palo) están en [`palos.md`](palos.md) y [`palos.json`](palos.json). Para imprimirlas: https://tortajet.github.io/golf-dados/fichas.html
+El catálogo tiene 23 palos (maderas, híbridos, hierros y wedges) con sus dados por tramo y sus rasgos. Cada jugador elige 4 por hoyo, más el putter. Está en [`palos.md`](palos.md) y [`palos.json`](palos.json), generados con `tools/palos.py`. Fichas para imprimir: https://tortajet.github.io/golf-dados/fichas.html
 
 ## El green
 
