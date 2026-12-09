@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulador golf a dados</title>
-<meta name="claude:search" content="Simulador de golpes para un juego de mesa de golf con dados de colores. Eliges palo, asignas cada dado al golpe, al vuelo o al rebote, fijas efecto y viento, y ves la trayectoria sobre un hoyo con rejilla de hexágonos, el perfil de la parábola y la distribución exacta de distancias. Cada palo limita los colores de dado por tramo. Tiene un modo mesa que dibuja el hoyo a escala sobre una mesa en centímetros. Parecido a un libro de yardas o a una calculadora de probabilidades de dados.">
+<meta name="claude:search" content="Simulador de golpes para un juego de mesa de golf con dados de colores. Eliges palo, asignas cada dado al golpe, al vuelo o al rebote, fijas efecto y viento, y ves la trayectoria sobre un hoyo con rejilla de hexágonos, el perfil de la parábola y la distribución exacta de distancias. Cada palo limita los colores de dado por tramo. Incluye un minijuego de putt en un fieltro con caídas. Tiene un modo mesa que dibuja el hoyo a escala sobre una mesa en centímetros. Parecido a un libro de yardas o a una calculadora de probabilidades de dados.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +87,19 @@ li{margin-bottom:6px}
 .dims input{width:4.6em;font:16px Barlow,sans-serif;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .map.mesa{background:transparent;border-radius:0}
 .tlab{font:600 13px Barlow,sans-serif;fill:#fff;paint-order:stroke;stroke:#6e4a2c;stroke-width:3px}
+.gtop{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.gtop{grid-template-columns:minmax(0,1fr) 370px}}
+.felt{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#2e7a47;box-shadow:inset 0 0 0 6px #1f5232;cursor:crosshair}
+.felt svg{position:absolute;inset:0;width:100%;height:100%}
+.glab{font:600 13px Barlow,sans-serif;fill:#fff;fill-opacity:.6}
+.gnum{font:700 13px Barlow,sans-serif;fill:#1b3d28}
+.pb{height:12px;background:var(--line);border-radius:6px;overflow:hidden;min-width:60px}
+.pb i{display:block;height:100%;background:var(--acc)}
+#gstats td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gstats td,#gstats th{padding:6px 6px}
+#gstats td:first-child{white-space:nowrap}
+.gres{margin:12px 0 0;font-size:15px}
+.gres b{font-weight:600}
 .fly{stroke-dasharray:1;stroke-dashoffset:1;animation:fly .9s ease-out forwards}
 .late{opacity:0;animation:fade .3s .85s forwards}
 @keyframes fly{to{stroke-dashoffset:0}}
@@ -113,11 +126,37 @@ li{margin-bottom:6px}
   <div class="grp"><h3>Viento: dirección y fuerza</h3><div class="segs" id="wdir"></div><div class="segs" id="wf" style="margin-top:6px"></div></div>
   <div class="grp"><h3 id="aimL">Apuntar</h3><input type="range" id="aim" min="-20" max="20" step="1" value="0" aria-label="Ángulo de apunte"></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="grado"> Carta Cambio de grado: un dado sube o baja un grado, aunque el palo no lo permita</label></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="acum" checked> Viento acumulado: cada tramo sigue la dirección en que acabó el anterior</label></div>
   <div class="grp"><label class="chk"><input type="checkbox" id="fallo" checked> Golpe fallado si el dado de golpe saca su cara más baja</label></div>
   <button class="go" id="go">Tirar dados</button>
   <div class="row2"><button class="seg" id="next">Jugar desde la bola</button><button class="seg" id="tee">Volver al tee</button></div>
  </div>
 </div>
+</div></div>
+
+<div class="band" id="green" style="padding-top:0"><div class="wrap">
+<h2>El green: minijuego de putt</h2>
+<p class="lead">Fieltro de 60 × 45 cm, 1 punto de dado = 3 cm. Haz clic en el fieltro para colocar el marcador de apunte, elige un dado y tira. Las líneas finas muestran dónde acabaría la bola con cada cara del dado.</p>
+<div class="gtop">
+ <div>
+  <div class="felt" id="felt"><svg tabindex="0" aria-label="Fieltro del green con la bola, el hoyo, las fichas de caída y el marcador de apunte"></svg></div>
+  <div class="tbar" id="gcap"></div>
+  <div class="gres" id="gres"></div>
+ </div>
+ <div class="panel">
+  <div class="grp"><h3>Green</h3><div class="segs" id="gpre"></div></div>
+  <div class="grp"><h3>Posición del hoyo</h3><div class="segs" id="ghole"></div></div>
+  <div class="grp"><h3>Al hacer clic en el fieltro</h3><div class="segs" id="gmode"></div></div>
+  <div class="grp"><h3>Dado de fuerza</h3><div class="chips" id="gdice" style="flex-wrap:wrap"></div></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="gsuave"> Putt suave: el dado cuenta la mitad</label></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="gfirme"> Carta Putt firme: entra con 3–4 puntos de sobra</label></div>
+  <div class="grp"><label class="chk"><input type="checkbox" id="gghost" checked> Mostrar el recorrido de cada cara</label></div>
+  <button class="go" id="gputt">Tirar putt</button>
+  <div class="row2"><button class="seg" id="greset">Recolocar la bola</button></div>
+ </div>
+</div>
+<h3 style="margin-top:22px">Con este apunte, qué pasa con cada dado</h3>
+<div class="scroll"><table id="gstats"><thead><tr><th>Dado</th><th>Entra</th><th></th><th>Putt dado</th><th>Distancia media al hoyo</th></tr></thead><tbody></tbody></table></div>
 </div></div>
 
 <div class="band" style="background:var(--pan);border-block:1px solid var(--line)"><div class="wrap two">
@@ -135,13 +174,15 @@ li{margin-bottom:6px}
 <div class="band" style="padding-top:0"><div class="wrap"><h2>Reglas que aplica el simulador</h2>
 <ol>
  <li><b>Golpe:</b> el primer dado avanza en línea recta hacia donde apuntas. Sale bajo, así que no le afectan el viento ni la curva.</li>
- <li><b>Vuelo:</b> cada dado del medio es un tramo alto. Avanza su valor y el viento lo desplaza tantas casillas como su fuerza.</li>
- <li><b>Curva:</b> el efecto lateral desplaza el tramo en vuelo n.º k: k casillas con draw o fade y 2k con hook o slice. La curva crece hacia el final, como en el golf real.</li>
+ <li><b>Vuelo:</b> cada dado del medio es un tramo alto. Avanza su valor y el viento lo desplaza ½, 1 o 2 puntos según su fuerza (1, 2 o 3).</li>
+ <li><b>Viento acumulado:</b> cada tramo sale en la dirección en que acabó el anterior, así que el desvío crece tramo a tramo. En la mesa, la regla se apoya en los dos últimos puntos de la bola. Si se desactiva, el viento desplaza tantos puntos como su fuerza y la dirección no cambia.</li>
+ <li><b>Curva:</b> el efecto lateral desplaza cada tramo en vuelo 1 punto con draw o fade y 2 con hook o slice. Como cada tramo hereda la dirección del anterior, la curva crece hacia el final, como en el golf real. Sin viento acumulado, el tramo n.º k se desplaza k puntos (2k con hook o slice).</li>
  <li><b>Palos de 2 dados:</b> no tienen tramo de vuelo, así que el dado de golpe cuenta como alto.</li>
  <li><b>Rebote:</b> el último dado se multiplica por el terreno donde cae la bola: calle y green ×1, rough ×½ redondeando hacia abajo, búnker y agua ×0. El backspin resta 3 y el topspin suma 2. La bola rueda en la dirección en que venía, así que si hace hook rueda aún más a la izquierda.</li>
  <li><b>Dados por palo:</b> cada tramo admite solo los colores que marca el palo. La carta Cambio de grado deja que un dado del tiro suba o baje un grado en la escalera, aunque ese color no esté permitido.</li>
- <li><b>Golpe fallado:</b> si el dado de golpe saca su cara más baja, la bola tuerce 1 casilla más a la derecha en cada tramo de vuelo.</li>
+ <li><b>Golpe fallado:</b> si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha.</li>
  <li><b>Modo mesa:</b> cada punto de dado son 2 cm. Los tramos se miden con una regla transparente, la curva con una escuadra perpendicular apoyada al final del tramo y el viento con una flecha marcada cada 2 cm. Para saber el terreno, cuenta el centro de la ficha de bola.</li>
+ <li><b>Green:</b> se juega en un fieltro aparte a 3 cm por punto, con 1 dado de cualquier color. Se apunta a ojo con un marcador. Cuesta abajo el dado suma la fuerza de la caída, cuesta arriba la resta, y de lado la bola sigue la plantilla curva. Si pasa por el hoyo con 0–2 puntos de sobra entra; con 3–4 toca el borde; a 1 punto o menos es putt dado.</li>
  <li><b>Agua o fuera de límites:</b> un golpe de penalización y se repite desde el mismo sitio.</li>
 </ol></div></div>
 
@@ -194,7 +235,8 @@ function terr(x,y){
  if(Math.hypot(x-TEE.x,y-TEE.y)<=1.5)return'calle';
  return'rough';
 }
-const st={club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],grado:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
+const WDA=[0,.5,1,2];
+const st={acum:true,club:'drive',slots:['rojo','rojo','amarillo','verde'],vals:[11,10,10,7],grado:false,lat:0,spin:0,wdir:1,wf:1,aim:0,fallo:true,start:{...TEE},trail:[],shot:1,res:null};
 let fresh=true;
 const $=s=>document.querySelector(s);
 const MS={mode:'mesa',sc:2,tw:190,th:100};
@@ -212,12 +254,14 @@ function sim(vals,start,useT){
  const ux=Math.cos(base),uy=Math.sin(base),rx=-uy,ry=ux;
  const fallo=st.fallo&&vals[0]===Math.min(...V[st.slots[0]]);
  const lat=st.lat+(fallo?1:0);
- const wa=st.wdir*Math.PI/3,wx=Math.cos(wa)*st.wf,wy=Math.sin(wa)*st.wf;
- let p={...start},k=0,last={x:ux,y:uy};const segs=[];
+ const acum=st.acum,wm=acum?WDA[st.wf]:st.wf;
+ const wa=st.wdir*Math.PI/3,wx=Math.cos(wa)*wm,wy=Math.sin(wa)*wm;
+ let p={...start},k=0,last={x:ux,y:uy},hx=ux,hy=uy,bent=false;const segs=[];
  for(let i=0;i<sl.length-1;i++){
-  const d=vals[i],w=sl[i]==='vuelo'||two;let dx=ux*d,dy=uy*d,l=0;
-  if(w){k++;l=lat*k;dx+=rx*l+wx;dy+=ry*l+wy}
-  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:st.slots[i],v:d,a,b:{...p},l,w});last={x:dx,y:dy};
+  const d=vals[i],w=sl[i]==='vuelo'||two;let dx=hx*d,dy=hy*d,l=0;const inh=acum&&bent;
+  if(w){k++;l=acum?lat:lat*k;dx+=-hy*l+wx;dy+=hx*l+wy}
+  const a={...p};p={x:p.x+dx,y:p.y+dy};segs.push({role:sl[i],die:st.slots[i],v:d,a,b:{...p},l,w,wm:w?wm:0,inh});last={x:dx,y:dy};
+  if(acum){const L=Math.hypot(dx,dy)||1;hx=dx/L;hy=dy/L;if(w&&(l||wm))bent=true}
  }
  const T=useT?terr(p.x,p.y):'calle',f=FACT[T],rv=vals[sl.length-1];
  const sp=st.spin<0?-3:st.spin>0?2:0;
@@ -262,15 +306,15 @@ function renderResult(){
  const r=st.res,dm=Math.hypot(r.end.x-r.start.x,r.end.y-r.start.y)*M,rem=Math.hypot(GX-r.end.x,GY-r.end.y)*M;let vc=0;
  const rows=r.segs.map(s=>{
   const lab=s.role==='golpe'?'Golpe':s.role==='vuelo'?`Vuelo ${++vc}`:'Rebote';let det;
-  if(s.role!=='rebote'&&mesa()){det=`regla ${cm(s.v)}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&st.wf)det+=`, flecha de viento ${cm(st.wf)} ${WN[st.wdir]}`}
-  else if(s.role!=='rebote'){det=`avanza ${s.v}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&st.wf)det+=`, viento ${st.wf} ${WN[st.wdir]}`}
+  if(s.role!=='rebote'&&mesa()){det=`regla ${cm(s.v)}${s.inh?' apoyada en el tramo anterior':''}`;if(s.l)det+=`, escuadra ${cm(Math.abs(s.l))} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, flecha de viento ${cm(s.wm)} ${WN[st.wdir]}`}
+  else if(s.role!=='rebote'){det=`avanza ${s.v}${s.inh?' siguiendo el tramo anterior':''}`;if(s.l)det+=`, curva ${Math.abs(s.l)} a la ${s.l<0?'izquierda':'derecha'}`;if(s.w&&s.wm)det+=`, viento ${nf(s.wm)} ${WN[st.wdir]}`}
   else if(s.f===0)det=s.T==='bunker'?'cae en búnker: se clava':s.T==='agua'?'cae al agua':'sale fuera de límites';
   else det=`${s.v} × ${LB[s.T]} ${s.f===1?'×1':'×½'}${s.sp<0?' − 3 backspin':s.sp>0?' + 2 topspin':''} → rueda ${s.roll}${mesa()&&s.roll?`: regla ${cm(s.roll)}`:''}`;
   return`<tr><td>${lab}</td><td><span class="die" style="--c:${COL[s.die]}" data-w="${LIGHT(s.die)?1:''}">${s.v}</span></td><td>${det}${base(r.segs.indexOf(s)).includes(s.die)?'':' <b>(carta Cambio de grado)</b>'}</td></tr>`}).join('');
  let notes='';
  if(r.fallo)notes+=`<div class="note">Golpe fallado: el dado de golpe sacó su cara más baja y la bola tuerce a la derecha.</div>`;
  if(r.fin==='agua'||r.fin==='fuera')notes+=`<div class="note">${LB[r.fin]}: +1 golpe de penalización. Se repite desde el mismo sitio.</div>`;
- if(r.fin==='green')notes+=`<div class="note" style="background:color-mix(in srgb,var(--acc) 16%,transparent)">En el green. El putt queda fuera de este simulador.</div>`;
+ if(r.fin==='green')notes+=`<div class="note" style="background:color-mix(in srgb,var(--acc) 16%,transparent)">En el green. <button class="seg" id="toGreen">Jugar el putt en el fieltro</button></div>`;
  $('#res').innerHTML=`<div><div class="sub">Golpe ${st.shot} · ${CLUBS[st.club].n}</div><div class="big">${Math.round(dm)} m</div><div class="sub">Queda en <b>${LB[r.fin]}</b>, a ${Math.round(rem)} m de la bandera</div>${mesa()?`<div class="sub">En la mesa: ${cm(dm/M)} recorridos, faltan ${cm(rem/M)}</div>`:''}${notes}</div><div class="scroll"><table class="tr"><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -380,6 +424,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
  if(ds.club){setClub(ds.club);roll()}
  else if(ds.slot!=null){const i=+ds.slot;if(!base(i).includes(ds.die))st.slots=st.slots.map((d,j)=>j!==i&&!base(j).includes(d)?(base(j).find(ok)||base(j)[0]):d);st.slots[i]=ds.die;normalize();roll()}
+ else if(ds.gdie){G.die=ds.gdie;renderGreen()}
+ else if(ds.k&&ds.k.startsWith('g.')){const key=ds.k.slice(2);G[key]=ds.v;if(key!=='mode'){G.last=null;G.done=false}renderGreen()}
+ else if(b.id==='gputt')gPutt();
+ else if(b.id==='greset'){G.ball={...BALL0};G.putts=0;G.last=null;G.done=false;renderGreen()}
+ else if(b.id==='toGreen'){const r=st.res,c=(v,a,b2)=>Math.min(b2,Math.max(a,v));G.ball={x:c(10+(r.end.x-GX)*1.6,.5,19.5),y:c(7.5+(r.end.y-GY)*1.6,.5,14.5)};G.putts=0;G.last=null;G.done=false;renderGreen();$('#green').scrollIntoView({behavior:'smooth'})}
  else if(ds.k==='mode'){MS.mode=ds.v;saveMS();update()}
  else if(ds.k==='sc'){MS.sc=+ds.v;saveMS();renderClubs();update()}
  else if(ds.k){st[ds.k]=+ds.v;update()}
@@ -396,6 +445,7 @@ document.addEventListener('click',e=>{
 });
 $('#aim').addEventListener('input',e=>{st.aim=+e.target.value;update()});
 $('#fallo').addEventListener('change',e=>{st.fallo=e.target.checked;update()});
+$('#acum').addEventListener('change',e=>{st.acum=e.target.checked;update()});
 $('#grado').addEventListener('change',e=>{st.grado=e.target.checked;const old=st.slots.join();normalize();if(st.slots.join()!==old)roll();else update()});
 $('#dice').addEventListener('input',e=>{
  const t=e.target;if(!t.dataset.d)return;const v=parseFloat(t.value);
@@ -405,6 +455,98 @@ $('#dice').addEventListener('input',e=>{
 const ro=new ResizeObserver(()=>{drawMap();drawProf()});ro.observe(mapS);ro.observe(profS);
 $('#tw').value=MS.tw;$('#th').value=MS.th;
 for(const id of['tw','th'])$('#'+id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>=40&&v<=400){MS[id]=v;saveMS();update()}});
+// ---------- Green ----------
+const GP=3,FW=20,FH=15,PI=Math.PI;
+const HOLES={A:{x:14.5,y:5.5},B:{x:15.5,y:11},C:{x:8.5,y:3.5}};
+const PRE={
+ llano:{n:'Llano',z:()=>null,tok:[]},
+ lateral:{n:'Caída lateral',z:()=>({id:1,a:PI/2,f:2}),tok:[{x:3.5,y:3,a:PI/2,f:2}]},
+ loma:{n:'Loma',z:x=>x<10?{id:1,a:PI,f:2}:{id:2,a:0,f:2},tok:[{x:3,y:12.5,a:PI,f:2},{x:17,y:2.5,a:0,f:2}],ridge:10},
+ rapido:{n:'Rápido',z:()=>({id:1,a:PI,f:3}),tok:[{x:3.5,y:12.5,a:PI,f:3}]}};
+const KC={1:.06,2:.12,3:.21},TPL={1:'suave',2:'media',3:'fuerte'};
+const BALL0={x:4.5,y:9.5};
+const G={preset:'lateral',hole:'A',ball:{...BALL0},aim:{x:14.5,y:2.75},die:'rojo',suave:false,firme:false,ghost:true,mode:'aim',last:null,putts:0,done:false,fresh:false};
+const angd=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+function putt(v){
+ const P=PRE[G.preset],H=HOLES[G.hole],start={...G.ball};
+ let x=start.x,y=start.y,h=Math.atan2(G.aim.y-y,G.aim.x-x);
+ const raw=G.suave?Math.ceil(v/2):v;
+ let rem=raw,z=null,kind='llano',side=0,s=0;const pts=[[x,y]],pieces=[];
+ const setup=()=>{z=P.z(x,y);s=0;kind='llano';
+  if(z&&z.f){const d=Math.abs(angd(h,z.a));
+   if(d<=PI/6){kind='abajo';rem+=z.f}else if(d>=5*PI/6){kind='arriba';rem=Math.max(0,rem-z.f)}else{kind='lado';side=Math.sign(Math.sin(z.a-h))}}
+  pieces.push({kind,f:z?z.f:0})};
+ setup();
+ let result=null,left=null,passed=false,guard=0;
+ while(rem>1e-6&&guard++<6000){
+  const st=Math.min(.05,rem);
+  if(kind==='lado'){const b=Math.sin(z.a-h);h+=side*KC[z.f]*s/10*st;if(Math.sign(Math.sin(z.a-h))!==Math.sign(b))h=z.a}
+  x+=Math.cos(h)*st;y+=Math.sin(h)*st;s+=st;rem-=st;pts.push([x,y]);
+  if(!passed&&Math.hypot(x-H.x,y-H.y)<=.5){passed=true;left=rem;
+   if(left<=2||(G.firme&&left<=4)){result='entra';x=H.x;y=H.y;pts.push([x,y]);break}
+   if(left<=4){result='borde';x=H.x+Math.cos(h);y=H.y+Math.sin(h);pts.push([x,y]);break}}
+  if(x<0||x>FW||y<0||y>FH){x=Math.min(FW,Math.max(0,x));y=Math.min(FH,Math.max(0,y));pts.push([x,y]);result='fuera';break}
+  const nz=P.z(x,y);if(pieces.length<5&&(nz?nz.id:0)!==(z?z.id:0))setup();
+ }
+ const dist=Math.hypot(x-H.x,y-H.y);
+ if(!result)result=dist<=1?'dado':'falla';
+ return{pts,result,end:{x,y},v,raw,left,pieces,dist:result==='entra'?0:dist,start,die:G.die};
+}
+const gS=$('#felt svg');
+function drawGreen(){
+ const W=gS.clientWidth,H=gS.clientHeight;if(!W)return;
+ const k=W/FW,X=x=>x*k,Y=y=>y*k,f1=n=>n.toFixed(1),P=PRE[G.preset];
+ let s=`<defs><radialGradient id="fg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#3a8f57"/><stop offset="1" stop-color="#2a6e41"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#fg)"/>`;
+ if(P.ridge!=null)s+=`<rect width="${X(P.ridge)}" height="${H}" fill="#fff" opacity=".05"/><line x1="${X(P.ridge)}" x2="${X(P.ridge)}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="6 6" stroke-width="2"/>`;
+ for(let i=1;i<5;i++)s+=`<line x1="${X(i*4)}" x2="${X(i*4)}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".12"/>`;
+ for(let j=1;j<5;j++)s+=`<line x1="0" x2="${W}" y1="${Y(j*3)}" y2="${Y(j*3)}" stroke="#fff" stroke-opacity=".12"/>`;
+ if(W>=360){'ABCDE'.split('').forEach((c,i)=>s+=`<text class="glab" x="${X(i*4+2)}" y="20" text-anchor="middle">${c}</text>`);for(let j=0;j<5;j++)s+=`<text class="glab" x="12" y="${Y(j*3+1.5)+5}">${j+1}</text>`}
+ for(const t of P.tok){
+  const r=Math.max(16,1.3*k),cx=X(t.x),cy=Y(t.y),r2=2.2*r;
+  const wedge=a=>{const p1=[cx+r2*Math.cos(a-PI/6),cy+r2*Math.sin(a-PI/6)],p2=[cx+r2*Math.cos(a+PI/6),cy+r2*Math.sin(a+PI/6)];return`<path d="M${f1(cx)},${f1(cy)}L${f1(p1[0])},${f1(p1[1])}A${f1(r2)},${f1(r2)} 0 0 1 ${f1(p2[0])},${f1(p2[1])}Z" fill="#fff" opacity=".1"/>`};
+  s+=wedge(t.a)+wedge(t.a+PI)+`<g transform="translate(${f1(cx)} ${f1(cy)})"><circle r="${r}" fill="#f3efe2" stroke="#1b3d28" stroke-width="2"/><g transform="rotate(${t.a*180/PI})"><path d="M${-r*.6},0H${r*.5}M${r*.15},${-r*.38}L${r*.6},0L${r*.15},${r*.38}" fill="none" stroke="#1b3d28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="${r*.85}" cy="${-r*.85}" r="10" fill="#f3efe2" stroke="#1b3d28" stroke-width="1.5"/><text class="gnum" x="${r*.85}" y="${-r*.85+4.5}" text-anchor="middle">${t.f}</text></g>`;
+ }
+ for(const [key,h] of Object.entries(HOLES)){
+  if(key===G.hole)s+=`<circle cx="${X(h.x)}" cy="${Y(h.y)}" r="${.5*k}" fill="#0d1a12" stroke="#fff" stroke-width="1.5"/><line x1="${X(h.x)}" x2="${X(h.x)}" y1="${Y(h.y)}" y2="${Y(h.y)-34}" stroke="#fff" stroke-width="2"/><path d="M${X(h.x)},${Y(h.y)-34}l16,5l-16,5z" fill="#e2402e"/>`;
+  else s+=`<circle cx="${X(h.x)}" cy="${Y(h.y)}" r="${.5*k}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 3"/><text class="glab" x="${X(h.x)+.5*k+4}" y="${Y(h.y)+5}">${key}</text>`;
+ }
+ if(G.ghost&&!G.done&&ok(G.die))for(const v of [...new Set(V[G.die])]){const r=putt(v);
+  s+=`<polyline points="${r.pts.filter((p,i)=>i%4===0||i===r.pts.length-1).map(p=>`${f1(X(p[0]))},${f1(Y(p[1]))}`).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/><circle cx="${X(r.end.x)}" cy="${Y(r.end.y)}" r="3.5" fill="${r.result==='entra'?'#ffe27a':'#fff'}" fill-opacity=".7"/>`}
+ if(!G.done)s+=`<line x1="${X(G.ball.x)}" y1="${Y(G.ball.y)}" x2="${X(G.aim.x)}" y2="${Y(G.aim.y)}" stroke="#fff" stroke-opacity=".55" stroke-dasharray="4 5" stroke-width="1.5"/><path d="M${X(G.aim.x)},${Y(G.aim.y)-14}L${X(G.aim.x)+7},${Y(G.aim.y)+4}H${X(G.aim.x)-7}Z" fill="#ff8a1f" stroke="#7a3d00" stroke-width="1.5"/>`;
+ if(G.last){const l=G.last;s+=`<polyline points="${l.pts.filter((p,i)=>i%3===0||i===l.pts.length-1).map(p=>`${f1(X(p[0]))},${f1(Y(p[1]))}`).join(' ')}" pathLength="1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"${G.fresh?' class="fly"':''}/><circle cx="${X(l.start.x)}" cy="${Y(l.start.y)}" r="3" fill="#fff" fill-opacity=".6"/>`}
+ if(!G.done)s+=`<circle cx="${X(G.ball.x)}" cy="${Y(G.ball.y)}" r="${Math.max(5,.33*k)}" fill="#fff" stroke="#0006" stroke-width="1.5"${G.fresh?' class="late"':''}/>`;
+ gS.innerHTML=s;G.fresh=false;
+}
+function renderGreen(){
+ seg('#gpre',Object.entries(PRE).map(([k,p])=>[k,p.n]),G.preset,'g.preset');
+ seg('#ghole',['A','B','C'].map(h=>[h,'Hoyo '+h]),G.hole,'g.hole');
+ seg('#gmode',[['aim','Apuntar'],['ball','Mover la bola']],G.mode,'g.mode');
+ $('#gdice').innerHTML=GRD.map(d=>`<button class="chip ${G.die===d?'on':''}" data-gdie="${d}" ${ok(d)?'':'disabled'} style="--c:${COL[d]}" aria-label="${NM[d]}" title="${NM[d]}"></button>`).join('');
+ const H=HOLES[G.hole],dh=Math.hypot(H.x-G.ball.x,H.y-G.ball.y);
+ $('#gcap').textContent=`${PRE[G.preset].n} · bola a ${nf(dh)} puntos (${nf(dh*GP)} cm) del hoyo. En la mesa no se mide: aquí se muestra para probar.`;
+ const pc=k=>k.kind==='abajo'?`cuesta abajo, +${k.f}`:k.kind==='arriba'?`cuesta arriba, −${k.f}`:k.kind==='lado'?`de lado, plantilla ${TPL[k.f]}`:'llano';
+ let t;
+ if(!G.last)t='Coloca el marcador de apunte con un clic en el fieltro, elige un dado y tira.';
+ else{const r=G.last,lf=r.left==null?'':nf(Math.round(r.left*10)/10);
+  t=`<b>Putt ${G.putts}${G.done&&r.result==='dado'?' (+1 putt dado)':''}.</b> <span class="die" style="--c:${COL[r.die]}" data-w="${LIGHT(r.die)?1:''}">${r.v}</span> ${NM[r.die]}${G.suave?`, putt suave: ${r.raw}`:''} → ${r.raw} puntos (${r.raw*GP} cm). Recorrido: ${r.pieces.map(pc).join(' → ')}. `;
+  t+=r.result==='entra'?`Pasa por el hoyo con ${lf} puntos de sobra: <b>entra</b>.`:r.result==='borde'?`Llega con ${lf} puntos de sobra: <b>toca el borde</b> y se queda 1 punto detrás.`:r.result==='dado'?`Queda a menos de 1 punto: <b>putt dado</b>, se emboca con un golpe más.`:r.result==='fuera'?'<b>Sale del fieltro</b>: se juega desde el borde.':`Se queda a ${nf(r.dist)} puntos (${nf(r.dist*GP)} cm) del hoyo.`;
+  if(G.done)t+=` Hoyo terminado en ${G.putts} putt${G.putts>1?"s":""}.`}
+ $('#gres').innerHTML=t;
+ $('#gputt').textContent=G.done?'Hoyo terminado':'Tirar putt';$('#gputt').disabled=G.done;
+ const saveB=G.ball,saveD=G.done;
+ $('#gstats tbody').innerHTML=G.done?'<tr><td colspan="5">Recoloca la bola para volver a probar.</td></tr>':GRD.filter(ok).map(d=>{const old=G.die;G.die=d;let e=0,g=0,sd=0;for(const v of V[d]){const r=putt(v);if(r.result==='entra')e++;else if(r.result==='dado')g++;sd+=r.dist}G.die=old;
+  return`<tr><td><span class="dot" style="--c:${COL[d]}"></span>${NM[d]}</td><td class="n">${Math.round(e/6*100)} %</td><td style="width:30%"><div class="pb"><i style="width:${e/6*100}%"></i></div></td><td class="n">${Math.round(g/6*100)} %</td><td class="n">${nf(sd/6*GP)} cm</td></tr>`}).join('');
+ drawGreen();
+}
+function gPutt(){if(G.done||!ok(G.die))return;const r=putt(V[G.die][Math.floor(Math.random()*6)]);G.last=r;G.putts++;
+ if(r.result==='entra'){G.done=true;G.ball={...HOLES[G.hole]}}else if(r.result==='dado'){G.putts++;G.done=true;G.ball={...HOLES[G.hole]}}else G.ball={...r.end};
+ G.fresh=true;renderGreen()}
+gS.addEventListener('click',e=>{const r=gS.getBoundingClientRect(),k=r.width/FW,p={x:Math.min(FW,Math.max(0,(e.clientX-r.left)/k)),y:Math.min(FH,Math.max(0,(e.clientY-r.top)/k))};
+ if(G.mode==='aim'){if(G.done)return;G.aim=p}else{G.ball=p;G.putts=0;G.last=null;G.done=false}renderGreen()});
+gS.addEventListener('keydown',e=>{const d={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.25],ArrowDown:[0,.25]}[e.key];if(!d||G.done)return;e.preventDefault();G.aim={x:G.aim.x+d[0],y:G.aim.y+d[1]};renderGreen()});
+for(const [id,key] of [['gsuave','suave'],['gfirme','firme'],['gghost','ghost']])$('#'+id).addEventListener('change',e=>{G[key]=e.target.checked;renderGreen()});
+const gro=new ResizeObserver(drawGreen);gro.observe(gS);
+
 function renderClubs(){
  const mean=d=>V[d].reduce((a,b)=>a+b,0)/6,dots=a=>a.map(d=>`<span class="dot" style="--c:${COL[d]}" title="${NM[d]}"></span>`).join('');
  $('#clubT tbody').innerHTML=Object.values(CLUBS).map(c=>{
@@ -413,7 +555,7 @@ function renderClubs(){
   const vi=c.sl.indexOf('vuelo');
   return`<tr><td><b>${c.n}</b></td><td>${dots(c.al[0])}</td><td>${vi>0?dots(c.al[vi])+(c.sl.filter(x=>x==='vuelo').length>1?' ×2':''):'—'}</td><td>${dots(c.al.at(-1))}</td><td>${Math.round(lo*M)}–${Math.round(hi*M)} m</td><td>${nf(lo*MS.sc)}–${nf(hi*MS.sc)} cm</td></tr>`}).join('');
 }
-renderClubs();renderDice();update();fresh=true;drawMap();fresh=false;
+renderClubs();renderDice();update();renderGreen();fresh=true;drawMap();fresh=false;
 }
 </script>
 </body></html>

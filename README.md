@@ -2,6 +2,8 @@
 
 Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 
+Juega en: https://tortajet.github.io/golf-dados/
+
 `index.html` es un simulador de golpe que se abre directamente en el navegador, sin instalar nada:
 
 - Eliges palo y asignas un dado a cada tramo del golpe (golpe, vuelo, rebote), con las restricciones de color de cada palo.
@@ -9,6 +11,7 @@ Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 - Carta "Cambio de grado": un dado sube o baja un grado en la escalera.
 - Vista en hexágonos o en una mesa a escala en centímetros (2 cm por punto de dado).
 - Distribución exacta de distancias para cada combinación de dados.
+- Minijuego de putt en un fieltro de 60 × 45 cm con caídas, plantillas de curva y probabilidad de embocar con cada dado.
 
 ## Dados (por grado)
 
