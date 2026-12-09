@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera manual.pdf: cómo se juega a Golf a dados.
+"""Genera manual.pdf: cómo se juega a Hole in one.
 
 Uso: python3 tools/manual.py   (desde la raíz del repo)
 
@@ -275,7 +275,7 @@ def pie(canvas, doc):
     canvas.saveState()
     canvas.setFont('Sans', 7.5)
     canvas.setFillColor(MUTE)
-    canvas.drawString(20 * mm, 12 * mm, 'Golf a dados · Manual de juego (prototipo)')
+    canvas.drawString(20 * mm, 12 * mm, 'Hole in one · Manual de juego (prototipo)')
     canvas.drawRightString(190 * mm, 12 * mm, str(doc.page))
     canvas.setStrokeColor(LINEA)
     canvas.line(20 * mm, 15 * mm, 190 * mm, 15 * mm)
@@ -313,7 +313,7 @@ def portada(canvas, doc):
         canvas.drawCentredString(x + i * 17 * mm + 6.5 * mm, 74.5 * mm, str(max(DADOS[d][2])))
     canvas.setFillColor(colors.white)
     canvas.setFont('Cond-Bold', 46)
-    canvas.drawString(x, H - 70 * mm, 'Golf a dados')
+    canvas.drawString(x, H - 70 * mm, 'Hole in one')
     canvas.setFont('Cond', 20)
     canvas.drawString(x, H - 84 * mm, 'Manual de juego')
     canvas.setFont('Sans', 10)
@@ -327,8 +327,8 @@ def portada(canvas, doc):
 
 def construir(salida):
     doc = BaseDocTemplate(str(salida), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm,
-                          bottomMargin=20 * mm, title='Golf a dados · Manual de juego', author='Golf a dados',
-                          subject='Reglas del juego de mesa Golf a dados')
+                          bottomMargin=20 * mm, title='Hole in one · Manual de juego', author='Hole in one',
+                          subject='Reglas del juego de mesa Hole in one')
     fr = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id='f')
     doc.addPageTemplates([PageTemplate(id='portada', frames=[fr], onPage=portada),
                           PageTemplate(id='normal', frames=[fr], onPage=pie)])

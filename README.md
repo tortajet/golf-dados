@@ -1,4 +1,4 @@
-# Golf a dados
+# Hole in one
 
 Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 
