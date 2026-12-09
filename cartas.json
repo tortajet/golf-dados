@@ -20,8 +20,9 @@
       "id": "stinger",
       "nombre": "Stinger",
       "momento": "preparacion",
-      "efecto": "Bola rasa: los tramos de vuelo cuentan como bajos, sin viento ni curva. −1 a cada dado de vuelo y +2 al rebote.",
-      "copias": 1
+      "efecto": "Bola rasa: todos los tramos cuentan como bajos, sin viento ni curva, pero −2 a cada dado de vuelo. Si la bola cae al agua, rebota en ella: el dado de rebote cuenta ×½ y la bola sigue rodando. Si acaba en el agua, penalización normal.",
+      "copias": 1,
+      "golpe_especial": true
     },
     {
       "id": "brazo-fuerte",
@@ -42,28 +43,32 @@
       "nombre": "Moldear el golpe",
       "momento": "preparacion",
       "efecto": "Eliges la curva de cada tramo de vuelo por separado (0, 1 o 2 hacia cualquier lado).",
-      "copias": 1
+      "copias": 1,
+      "golpe_especial": true
     },
     {
       "id": "bola-alta",
       "nombre": "Bola alta",
       "momento": "preparacion",
       "efecto": "La bola sobrevuela árboles y obstáculos altos, pero el rebote cuenta ×½.",
-      "copias": 1
+      "copias": 1,
+      "golpe_especial": true
     },
     {
       "id": "mordida",
       "nombre": "Mordida",
       "momento": "preparacion",
       "efecto": "El backspin resta 6 en vez de 3.",
-      "copias": 1
+      "copias": 1,
+      "golpe_especial": true
     },
     {
       "id": "bump-and-run",
       "nombre": "Bump & run",
       "momento": "preparacion",
       "efecto": "Si la bola cae en calle o green, el rebote cuenta ×2.",
-      "copias": 1
+      "copias": 1,
+      "golpe_especial": true
     },
     {
       "id": "caddie",

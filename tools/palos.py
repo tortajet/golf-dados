@@ -47,6 +47,22 @@ RASGOS = {
     'solo_tee': ('Solo desde el tee', 'palo', 'restriccion', 'Fuera del tee, el dado de golpe baja un grado.'),
 }
 
+# Golpes especiales: el palo los desbloquea sin carta; la carta del mismo nombre permite hacerlos con cualquier palo.
+GOLPES = {
+    'stinger': ('Stinger', 'stinger', 'Bola rasa: todos los tramos cuentan como bajos, sin viento ni curva, pero −2 a cada dado de vuelo. Si la bola cae al agua, rebota en ella: el dado de rebote cuenta ×½ y la bola sigue rodando. Si acaba en el agua, penalización normal.'),
+    'bola_alta': ('Bola alta', 'bola-alta', 'La bola sobrevuela árboles y obstáculos altos y cae casi vertical: el rebote cuenta ×½, redondeando hacia abajo.'),
+    'bump': ('Bump & run', 'bump-and-run', 'Si la bola cae en calle o green, el rebote cuenta ×2.'),
+    'moldear': ('Moldear el golpe', 'moldear-el-golpe', 'Eliges la curva de cada tramo de vuelo por separado (0, 1 o 2 hacia cualquier lado).'),
+    'mordida': ('Mordida', 'mordida', 'El backspin resta 6 en vez de 3.'),
+}
+GOLPE_DE = {
+    'madera3': 'stinger', 'madera4': 'stinger', 'hierro1': 'stinger', 'hierro2': 'stinger',
+    'madera5': 'bola_alta', 'madera7': 'bola_alta', 'madera9': 'bola_alta', 'hibrido5': 'bola_alta',
+    'hibrido2': 'bump', 'hibrido3': 'bump', 'hibrido4': 'bump', 'hierro3': 'bump',
+    'hierro4': 'moldear', 'hierro5': 'moldear', 'hierro6': 'moldear', 'hierro7': 'moldear',
+    'hierro8': 'mordida', 'hierro9': 'mordida',
+}
+
 FIJOS = ['drive', 'pitching']          # siempre en la bolsa de todos los jugadores
 DRAFT_FAMILIAS = ['madera', 'hibrido', 'hierro']
 POR_DRAFT = 2
@@ -108,6 +124,7 @@ def construir():
             'rasgos': rasgos,
             'distancia': {'m': [round(lo * 7), round(hi * 7)], 'cm': [round(lo * 2), round(hi * 2)]},
             'bolsa': 'fijo' if pid in FIJOS else 'draft' if fam in DRAFT_FAMILIAS else 'fuera',
+            'golpe': GOLPE_DE.get(pid),
         })
     usados = {r for p in palos for r in p['rasgos']}
     assert usados == set(RASGOS), set(RASGOS) ^ usados
@@ -117,6 +134,7 @@ def construir():
         'bolsa': {'fijos': FIJOS, 'draft': POR_DRAFT, 'familias_draft': DRAFT_FAMILIAS},
         'familias': [{'id': f, 'nombre': n, 'descripcion': d} for f, n, d in FAMILIAS],
         'rasgos': {k: {'nombre': n, 'tramo': t, 'tipo': ti, 'efecto': e} for k, (n, t, ti, e) in RASGOS.items()},
+        'golpes': {k: {'nombre': n, 'carta': c, 'efecto': e} for k, (n, c, e) in GOLPES.items()},
         'palos': palos,
     }
 
@@ -176,6 +194,15 @@ def markdown(cat):
     w('')
     w('**Tramos altos** son los de vuelo y, en los palos de 2 dados (wedges), también el de golpe.\n')
     w('**Cartas y rasgos.** Si una carta y un rasgo cambian lo mismo, manda la carta. Por ejemplo, con la carta Mordida el backspin resta 6, aunque el palo tenga Efecto o Retroceso. Con Stinger los tramos de vuelo son bajos, así que Expuesto al viento no se aplica.\n')
+    w('## Golpes especiales\n')
+    w('Cada palo del draft **desbloquea un golpe especial**: se puede declarar antes de tirar sin gastar carta. Las cartas del mismo nombre permiten hacer ese golpe con cualquier palo. Como mucho se hace un golpe especial por tiro. Drive y Pitching wedge no desbloquean ninguno.\n')
+    w('| Golpe | Efecto | Lo desbloquean |')
+    w('|---|---|---|')
+    for k, g in cat['golpes'].items():
+        quien = ', '.join(p['nombre'] for p in cat['palos'] if p['golpe'] == k)
+        w(f"| **{g['nombre']}** | {g['efecto']} | {quien} |")
+    w('')
+    w('El **Stinger** es la versión extendida del golpe raso: con un palo de golpe raso, además del dado de golpe, todos los tramos quedan libres del viento, a costa de distancia. Es el único golpe que puede rebotar en el agua.\n')
     w('## Las fichas\n')
     for fid, fnom, fdesc in FAMILIAS:
         w(f'### {fnom}\n')
@@ -192,6 +219,8 @@ def markdown(cat):
             for k in p['rasgos']:
                 r = R[k]
                 w(f"- **{r['nombre']}** ({TIPO_N[r['tipo']].lower()}): {r['efecto'][0].lower() + r['efecto'][1:]}")
+            if p['golpe']:
+                w(f"- **Golpe especial: {cat['golpes'][p['golpe']]['nombre']}.**")
             w('')
     w('## Equilibrio\n')
     w('Los palos largos tienen más inconvenientes, porque ya ganan en distancia. Los cortos tienen sobre todo ventajas de control.\n')
@@ -218,7 +247,7 @@ if __name__ == '__main__':
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
     ini, fin = '/*catalogo*/', '/*fin catalogo*/'
     i, j = html.index(ini) + len(ini), html.index(fin)
-    mini = {k: cat[k] for k in ('familias', 'rasgos', 'palos')}
+    mini = {k: cat[k] for k in ('familias', 'rasgos', 'golpes', 'palos')}
     html = html[:i] + json.dumps(mini, ensure_ascii=False, separators=(',', ':')) + html[j:]
     (ROOT / 'index.html').write_text(html, encoding='utf-8')
     print(f"{len(cat['palos'])} palos, {len(cat['rasgos'])} rasgos")

@@ -151,6 +151,33 @@
       "efecto": "Fuera del tee, el dado de golpe baja un grado."
     }
   },
+  "golpes": {
+    "stinger": {
+      "nombre": "Stinger",
+      "carta": "stinger",
+      "efecto": "Bola rasa: todos los tramos cuentan como bajos, sin viento ni curva, pero −2 a cada dado de vuelo. Si la bola cae al agua, rebota en ella: el dado de rebote cuenta ×½ y la bola sigue rodando. Si acaba en el agua, penalización normal."
+    },
+    "bola_alta": {
+      "nombre": "Bola alta",
+      "carta": "bola-alta",
+      "efecto": "La bola sobrevuela árboles y obstáculos altos y cae casi vertical: el rebote cuenta ×½, redondeando hacia abajo."
+    },
+    "bump": {
+      "nombre": "Bump & run",
+      "carta": "bump-and-run",
+      "efecto": "Si la bola cae en calle o green, el rebote cuenta ×2."
+    },
+    "moldear": {
+      "nombre": "Moldear el golpe",
+      "carta": "moldear-el-golpe",
+      "efecto": "Eliges la curva de cada tramo de vuelo por separado (0, 1 o 2 hacia cualquier lado)."
+    },
+    "mordida": {
+      "nombre": "Mordida",
+      "carta": "mordida",
+      "efecto": "El backspin resta 6 en vez de 3."
+    }
+  },
   "palos": [
     {
       "id": "drive",
@@ -197,7 +224,8 @@
           80
         ]
       },
-      "bolsa": "fijo"
+      "bolsa": "fijo",
+      "golpe": null
     },
     {
       "id": "madera3",
@@ -249,7 +277,8 @@
           76
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "stinger"
     },
     {
       "id": "madera4",
@@ -300,7 +329,8 @@
           74
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "stinger"
     },
     {
       "id": "madera5",
@@ -350,7 +380,8 @@
           72
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bola_alta"
     },
     {
       "id": "madera7",
@@ -400,7 +431,8 @@
           71
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bola_alta"
     },
     {
       "id": "madera9",
@@ -450,7 +482,8 @@
           65
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bola_alta"
     },
     {
       "id": "hibrido2",
@@ -494,7 +527,8 @@
           62
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bump"
     },
     {
       "id": "hibrido3",
@@ -538,7 +572,8 @@
           59
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bump"
     },
     {
       "id": "hibrido4",
@@ -582,7 +617,8 @@
           56
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bump"
     },
     {
       "id": "hibrido5",
@@ -626,7 +662,8 @@
           52
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bola_alta"
     },
     {
       "id": "hierro1",
@@ -671,7 +708,8 @@
           63
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "stinger"
     },
     {
       "id": "hierro2",
@@ -714,7 +752,8 @@
           58
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "stinger"
     },
     {
       "id": "hierro3",
@@ -757,7 +796,8 @@
           54
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "bump"
     },
     {
       "id": "hierro4",
@@ -800,7 +840,8 @@
           53
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "moldear"
     },
     {
       "id": "hierro5",
@@ -845,7 +886,8 @@
           53
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "moldear"
     },
     {
       "id": "hierro6",
@@ -887,7 +929,8 @@
           48
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "moldear"
     },
     {
       "id": "hierro7",
@@ -930,7 +973,8 @@
           47
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "moldear"
     },
     {
       "id": "hierro8",
@@ -973,7 +1017,8 @@
           41
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "mordida"
     },
     {
       "id": "hierro9",
@@ -1015,7 +1060,8 @@
           36
         ]
       },
-      "bolsa": "draft"
+      "bolsa": "draft",
+      "golpe": "mordida"
     },
     {
       "id": "pitching",
@@ -1049,7 +1095,8 @@
           32
         ]
       },
-      "bolsa": "fijo"
+      "bolsa": "fijo",
+      "golpe": null
     },
     {
       "id": "gap",
@@ -1086,7 +1133,8 @@
           28
         ]
       },
-      "bolsa": "fuera"
+      "bolsa": "fuera",
+      "golpe": null
     },
     {
       "id": "sand",
@@ -1123,7 +1171,8 @@
           21
         ]
       },
-      "bolsa": "fuera"
+      "bolsa": "fuera",
+      "golpe": null
     },
     {
       "id": "lob",
@@ -1159,7 +1208,8 @@
           15
         ]
       },
-      "bolsa": "fuera"
+      "bolsa": "fuera",
+      "golpe": null
     }
   ]
 }

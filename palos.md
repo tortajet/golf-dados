@@ -90,6 +90,20 @@ Los rasgos tienen nombre y regla fijos: el mismo rasgo significa siempre lo mism
 
 **Cartas y rasgos.** Si una carta y un rasgo cambian lo mismo, manda la carta. Por ejemplo, con la carta Mordida el backspin resta 6, aunque el palo tenga Efecto o Retroceso. Con Stinger los tramos de vuelo son bajos, así que Expuesto al viento no se aplica.
 
+## Golpes especiales
+
+Cada palo del draft **desbloquea un golpe especial**: se puede declarar antes de tirar sin gastar carta. Las cartas del mismo nombre permiten hacer ese golpe con cualquier palo. Como mucho se hace un golpe especial por tiro. Drive y Pitching wedge no desbloquean ninguno.
+
+| Golpe | Efecto | Lo desbloquean |
+|---|---|---|
+| **Stinger** | Bola rasa: todos los tramos cuentan como bajos, sin viento ni curva, pero −2 a cada dado de vuelo. Si la bola cae al agua, rebota en ella: el dado de rebote cuenta ×½ y la bola sigue rodando. Si acaba en el agua, penalización normal. | Madera 3, Madera 4, Hierro 1, Hierro 2 |
+| **Bola alta** | La bola sobrevuela árboles y obstáculos altos y cae casi vertical: el rebote cuenta ×½, redondeando hacia abajo. | Madera 5, Madera 7, Madera 9, Híbrido 5 |
+| **Bump & run** | Si la bola cae en calle o green, el rebote cuenta ×2. | Híbrido 2, Híbrido 3, Híbrido 4, Hierro 3 |
+| **Moldear el golpe** | Eliges la curva de cada tramo de vuelo por separado (0, 1 o 2 hacia cualquier lado). | Hierro 4, Hierro 5, Hierro 6, Hierro 7 |
+| **Mordida** | El backspin resta 6 en vez de 3. | Hierro 8, Hierro 9 |
+
+El **Stinger** es la versión extendida del golpe raso: con un palo de golpe raso, además del dado de golpe, todos los tramos quedan libres del viento, a costa de distancia. Es el único golpe que puede rebotar en el agua.
+
 ## Las fichas
 
 ### Maderas
@@ -116,6 +130,7 @@ Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo
 - **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
 - **Vuelo penetrante** (ventaja): con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos.
 - **Se engancha en el rough** (inconveniente): desde el rough, además del −2, el dado de golpe baja un grado.
+- **Golpe especial: Stinger.**
 
 #### Madera 4
 
@@ -128,6 +143,7 @@ Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo
 - **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
 - **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
 - **Se engancha en el rough** (inconveniente): desde el rough, además del −2, el dado de golpe baja un grado.
+- **Golpe especial: Stinger.**
 
 #### Madera 5
 
@@ -139,6 +155,7 @@ Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo
 
 - **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
 - **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+- **Golpe especial: Bola alta.**
 
 #### Madera 7
 
@@ -150,6 +167,7 @@ Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo
 
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
 - **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+- **Golpe especial: Bola alta.**
 
 #### Madera 9
 
@@ -162,6 +180,7 @@ Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
 - **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
 - **Expuesto al viento** (inconveniente): en los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada.
+- **Golpe especial: Bola alta.**
 
 ### Híbridos
 
@@ -178,6 +197,7 @@ Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mu
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
 - **Potente** (ventaja): si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo.
 - **Sin backspin** (inconveniente): no se puede declarar backspin.
+- **Golpe especial: Bump & run.**
 
 #### Híbrido 3
 
@@ -189,6 +209,7 @@ Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mu
 
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
 - **Sin backspin** (inconveniente): no se puede declarar backspin.
+- **Golpe especial: Bump & run.**
 
 #### Híbrido 4
 
@@ -200,6 +221,7 @@ Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mu
 
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
 - **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
+- **Golpe especial: Bump & run.**
 
 #### Híbrido 5
 
@@ -212,6 +234,7 @@ Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mu
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
 - **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
 - **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+- **Golpe especial: Bola alta.**
 
 ### Hierros
 
@@ -228,6 +251,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 - **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
 - **Rodada** (ventaja): si la bola cae en calle, +2 al rebote.
 - **Solo desde el tee** (restricción): fuera del tee, el dado de golpe baja un grado.
+- **Golpe especial: Stinger.**
 
 #### Hierro 2
 
@@ -239,6 +263,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
 - **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+- **Golpe especial: Stinger.**
 
 #### Hierro 3
 
@@ -250,6 +275,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Vuelo penetrante** (ventaja): con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos.
 - **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+- **Golpe especial: Bump & run.**
 
 #### Hierro 4
 
@@ -261,6 +287,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
 - **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+- **Golpe especial: Moldear el golpe.**
 
 #### Hierro 5
 
@@ -272,6 +299,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
 - **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+- **Golpe especial: Moldear el golpe.**
 
 #### Hierro 6
 
@@ -282,6 +310,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 | Amarillo, blanco | Verde | Azul, violeta | 145–168 m (41–48 cm) |
 
 - **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
+- **Golpe especial: Moldear el golpe.**
 
 #### Hierro 7
 
@@ -293,6 +322,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Trabajable** (ventaja): tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.
 - **Perdón** (ventaja): el golpe fallado solo desvía el primer tramo alto.
+- **Golpe especial: Moldear el golpe.**
 
 #### Hierro 8
 
@@ -304,6 +334,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Dosificable** (ventaja): después de tirar, puedes restar 1 o 2 al último dado alto.
 - **Efecto** (ventaja): el backspin resta 4 en vez de 3.
+- **Golpe especial: Mordida.**
 
 #### Hierro 9
 
@@ -315,6 +346,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Efecto** (ventaja): el backspin resta 4 en vez de 3.
 - **Cae suave** (ventaja): si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.
+- **Golpe especial: Mordida.**
 
 ### Wedges
 

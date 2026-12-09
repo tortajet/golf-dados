@@ -33,6 +33,10 @@ Para 2 a 6 jugadores. Se juega al empezar cada hoyo, después de revelar el hoyo
 
 Como el mazo tiene 30 cartas, incluso con 6 jugadores quedan 16 sin salir en cada hoyo, así que la oferta cambia mucho de un hoyo a otro.
 
+## Golpes especiales
+
+Stinger, Moldear el golpe, Bola alta, Mordida y Bump & run son **golpes especiales**. Cada palo del draft desbloquea uno de ellos y puede hacerlo sin carta (ver [`palos.md`](palos.md)). La carta sirve para hacer ese golpe con cualquier palo. Como mucho se hace un golpe especial por tiro.
+
 ## Draft de palos
 
 Además del draft de cartas, al empezar la partida hay un draft de palos: cada jugador elige 2 palos, que se suman al Drive y al Pitching wedge que lleva todo el mundo. Las reglas están en [`palos.md`](palos.md).
@@ -53,7 +57,7 @@ Varias cartas dependen de estas reglas:
 |---|---|---|---|
 | 1 | **Golpe perfecto** | Eliges la cara de 1 dado en lugar de tirarlo. | 1 |
 | 2 | **Leer el viento** | Este tiro ignora el viento. | 2 |
-| 3 | **Stinger** | Bola rasa: los tramos de vuelo cuentan como bajos, sin viento ni curva. −1 a cada dado de vuelo y +2 al rebote. | 1 |
+| 3 | **Stinger** | Bola rasa: todos los tramos cuentan como bajos, sin viento ni curva, pero −2 a cada dado de vuelo. Si la bola cae al agua, rebota en ella: el dado de rebote cuenta ×½ y la bola sigue rodando. Si acaba en el agua, penalización normal. | 1 |
 | 4 | **Brazo fuerte** | Añades un dado de vuelo más, de uno de los colores permitidos para el vuelo de ese palo. Solo con drive o madera. | 1 |
 | 5 | **Swing seguro** | No hay golpe fallado y el desplazamiento del viento se reduce a la mitad. | 1 |
 | 6 | **Moldear el golpe** | Eliges la curva de cada tramo de vuelo por separado (0, 1 o 2 hacia cualquier lado). | 1 |
