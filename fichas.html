@@ -41,11 +41,12 @@ li small{color:var(--mut)}
  header,.famh,.famd{display:none}
  .grid{grid-template-columns:repeat(2,95mm);gap:6mm;padding:0;justify-content:center}
  .card{height:132mm;border-color:#999;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top{padding-top:8px;padding-bottom:8px} .top .papel{font-size:11px} ul{padding:6px 12px 8px;gap:4px} li{font-size:10.5px;line-height:1.3;gap:6px} .tag{font-size:8px}
 }
 </style></head><body>
 <header>
 <h1>Fichas de palos</h1>
-<p>Una ficha por palo: dados permitidos en cada tramo y sus rasgos. Las reglas completas están en <a href="https://github.com/tortajet/golf-dados/blob/main/palos.md">palos.md</a>. Cada jugador lleva Drive y Pitching wedge, más 2 palos del draft y el putter. Al imprimir salen 4 fichas por página A4.</p>
+<p>Una ficha por palo: dados permitidos en cada tramo, qué pasa con la cara ✗ (fallo) y la ★ (golpe máximo) del dado de golpe, y sus rasgos. Las reglas completas están en <a href="https://github.com/tortajet/golf-dados/blob/main/palos.md">palos.md</a>. Cada jugador lleva Drive y Pitching wedge, más 2 palos del draft y el putter. Al imprimir salen 4 fichas por página A4.</p>
 <p><a href="./">← Volver al simulador</a></p>
 </header>
 <div class="grid" id="grid"></div>
@@ -62,7 +63,8 @@ fetch('palos.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}
  const card=p=>{
   const [fam,fc]=FAM[p.familia]||[p.familia,'#333'];
   const tr=p.tramos.map(t=>`<div class="tramo"><b>${TR[t.tramo]}</b><div class="dots">${t.dados.map(x=>`<span class="dot" style="--c:${COL[x]}" title="${NM[x]}" aria-label="${NM[x]}"></span>`).join('')}</div></div>`).join('');
-  const rs=p.rasgos.map(id=>{const r=d.rasgos[id],[tl,tc]=TIP[r.tipo];return`<li><span class="tag" style="--t:${tc}">${tl}</span><div><strong>${esc(r.nombre)}</strong> <small>· ${TR[r.tramo]}</small><br>${esc(r.efecto)}</div></li>`}).join('');
+  const fm=d.fallos&&p.fallo?[['✗ Fallo','var(--i)',d.fallos[p.fallo]],['★ Máximo','var(--v)',d.maximos[p.maximo]]].map(([tl,tc,f])=>`<li><span class="tag" style="--t:${tc}">${tl}</span><div><strong>${esc(f.nombre)}</strong><br>${esc(f.efecto)}</div></li>`).join(''):'';
+  const rs=fm+p.rasgos.map(id=>{const r=d.rasgos[id],[tl,tc]=TIP[r.tipo];return`<li><span class="tag" style="--t:${tc}">${tl}</span><div><strong>${esc(r.nombre)}</strong> <small>· ${TR[r.tramo]}</small><br>${esc(r.efecto)}</div></li>`}).join('');
   return`<article class="card"><div class="top" style="--fc:${fc}"><div class="fam">${esc(fam)}${p.bolsa==='fijo'?' · siempre en la bolsa':p.bolsa==='draft'?' · draft':' · fuera del draft'}</div><h2>${esc(p.nombre)}</h2><div class="papel">${esc(p.papel)}</div></div><div class="tramos" style="--n:${p.tramos.length}">${tr}</div><div class="dist"><strong>${rg(p.distancia.m,'m')}</strong><span>${rg(p.distancia.cm,'cm')} en la mesa</span></div><ul>${rs}</ul></article>`};
  document.getElementById('grid').outerHTML=fam.map(f=>{const ps=d.palos.filter(p=>p.familia===f.id);return ps.length?`<section class="fam"><h2 class="famh">${esc(f.nombre)}</h2>${f.descripcion?`<p class="famd">${esc(f.descripcion)}</p>`:''}<div class="grid">${ps.map(card).join('')}</div></section>`:''}).join('');
 }).catch(e=>{document.getElementById('grid').outerHTML=`<p class="err">No se pudo cargar palos.json (${esc(e.message)}). Abre esta página desde GitHub Pages o desde un servidor local.</p>`});

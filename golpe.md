@@ -67,16 +67,23 @@ El dado de rebote se multiplica por el terreno donde cae la bola:
 - **Backspin:** −3 al rebote. **Topspin:** +2.
 - La bola rueda en la dirección del último tramo de vuelo.
 
-## Golpe fallado
+## Fallo y golpe máximo
 
-Si el dado de golpe saca su cara más baja, la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Desde el búnker se aplica el golpe pesado en su lugar (ver Penalizaciones).
+Cada dado lleva dos caras marcadas: **✗** en la cara más baja y **★** en la más alta. Si el dado repite valores, se marca solo una, para que cada marca salga exactamente 1 de cada 6 veces con cualquier dado.
 
-Las caras 1 y 2 de cada dado son las que aparecen primero en la tabla de dados; si un dado repite valores, hay que marcar en el dado físico cuáles son esas dos caras, para que el golpe pesado salga siempre 1 de cada 3 veces.
+Solo cuenta el **dado de golpe**:
+
+- **Cara ✗: fallo.** Se aplica el fallo del palo (slice, gancho, topada, tierra…).
+- **Cara ★: golpe máximo.** Se aplica el golpe máximo del palo (potente, cañonazo, precisión…).
+
+Cada palo tiene su fallo y su golpe máximo, impresos en la ficha; la lista completa está en [`palos.md`](palos.md#fallo-y-golpe-máximo). Desde el búnker, el golpe pesado sustituye al fallo; el golpe máximo se aplica igual.
+
+Las caras 1 y 2 de cada dado son las que aparecen primero en la tabla de dados; si un dado repite valores, hay que marcar en el dado físico cuáles son esas dos caras, para que el golpe pesado salga siempre 1 de cada 3 veces. La cara ✗ es una de ellas.
 
 ## Penalizaciones
 
 - **Desde el rough:** −2 al dado de golpe.
-- **Desde el búnker:** desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal.
+- **Desde el búnker:** desde un búnker de calle solo valen los hierros 5 a 9, los wedges y los palos con el rasgo Sale de la arena; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al fallo del palo.
 - **Agua o fuera de límites:** un golpe de penalización y se repite desde el mismo sitio.
 
 ## Modelo anterior

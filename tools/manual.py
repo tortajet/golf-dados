@@ -63,9 +63,9 @@ st['body'] = ParagraphStyle('body', fontName='Sans', fontSize=9.6, leading=14, t
 st['small'] = ParagraphStyle('small', parent=st['body'], fontSize=8.2, leading=11, textColor=MUTE)
 st['cell'] = ParagraphStyle('cell', parent=st['body'], fontSize=8.4, leading=11, spaceAfter=0)
 st['cellb'] = ParagraphStyle('cellb', parent=st['cell'], fontName='Sans-Bold')
-st['h1'] = ParagraphStyle('h1', fontName='Cond-Bold', fontSize=22, leading=26, textColor=VERDE, spaceBefore=4, spaceAfter=8)
-st['h2'] = ParagraphStyle('h2', fontName='Cond-Bold', fontSize=14, leading=18, textColor=TINTA, spaceBefore=10, spaceAfter=4)
-st['h3'] = ParagraphStyle('h3', fontName='Sans-Bold', fontSize=10, leading=14, textColor=VERDE, spaceBefore=6, spaceAfter=2)
+st['h1'] = ParagraphStyle('h1', fontName='Cond-Bold', fontSize=22, leading=26, textColor=VERDE, spaceBefore=4, spaceAfter=8, keepWithNext=1)
+st['h2'] = ParagraphStyle('h2', fontName='Cond-Bold', fontSize=14, leading=18, textColor=TINTA, spaceBefore=10, spaceAfter=4, keepWithNext=1)
+st['h3'] = ParagraphStyle('h3', fontName='Sans-Bold', fontSize=10, leading=14, textColor=VERDE, spaceBefore=6, spaceAfter=2, keepWithNext=1)
 st['bullet'] = ParagraphStyle('bullet', parent=st['body'], leftIndent=12, bulletIndent=2, spaceAfter=2)
 st['num'] = ParagraphStyle('num', parent=st['body'], leftIndent=16, bulletIndent=2, spaceAfter=3)
 st['box'] = ParagraphStyle('box', parent=st['body'], fontSize=9.2, leading=13, spaceAfter=2)
@@ -482,16 +482,20 @@ def construir(salida):
                'Algunos palos cambian el backspin (Efecto: −4, Retroceso: −5) o no lo permiten (Sin backspin).']))
 
     # ---------- golpe fallado y terreno ----------
-    A(P('Golpe fallado', 'h2'))
-    A(P('Si el dado de golpe saca <b>su cara más baja</b>, el golpe sale mal: la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha '
-        '(un fade involuntario, o un slice si ya se jugaba fade). Con el rasgo <b>Perdón</b> solo se desvía el primer tramo alto.'))
+    A(P('Fallo y golpe máximo', 'h2'))
+    A(P('Cada dado lleva dos caras marcadas: <b>✗</b> en la cara más baja y <b>★</b> en la más alta. Si un dado repite valores, se marca solo una, '
+        'así que cada marca sale 1 de cada 6 veces con cualquier dado. Solo cuenta el <b>dado de golpe</b>:'))
+    E(bullets(['<b>Cara ✗: fallo.</b> El golpe sale mal, cada palo a su manera: el Drive hace slice, los híbridos tiran a la izquierda, '
+               'los hierros largos salen topados y los wedges cogen tierra o salen calvos.',
+               '<b>Cara ★: golpe máximo.</b> El golpe sale perfecto: los palos largos ganan distancia y los cortos, control.',
+               'Cada ficha dice el fallo y el golpe máximo de su palo (tablas en el capítulo 5). Desde el búnker, el golpe pesado sustituye al fallo.']))
     A(P('Terreno desde el que se golpea', 'h2'))
     A(tabla([['Desde', 'Regla'],
              ['<b>Rough</b>', '−2 al dado de golpe.'],
-             ['<b>Búnker de calle</b>', 'Solo hierros 5 a 9 y wedges. El dado de golpe baja un grado.'],
+             ['<b>Búnker de calle</b>', 'Solo hierros 5 a 9, wedges y palos con Sale de la arena. El dado de golpe baja un grado.'],
              ['<b>Búnker de green</b>', 'Solo wedges. El dado de golpe baja un grado.'],
              ['<b>Golpe pesado</b> (búnker)', 'Si el dado de golpe saca su cara 1 o 2, cuenta la mitad (redondeando hacia abajo) y la curva de cada '
-                                              'tramo de vuelo aumenta 1 punto a la derecha. Sustituye al golpe fallado.'],
+                                              'tramo de vuelo aumenta 1 punto a la derecha. Sustituye al fallo del palo.'],
              ['<b>Agua o fuera de límites</b>', 'Un golpe de penalización y se repite desde el mismo sitio.']],
             [42 * mm, 128 * mm]))
     A(Spacer(1, 4))
@@ -538,8 +542,8 @@ def construir(salida):
                 '<b>Segunda ronda:</b> en orden inverso; quien eligió el último elige ahora el primero.',
                 '<b>En cada hoyo</b>, después de ver el viento, cada jugador puede cambiar 1 de sus 2 palos por uno de la mesa.']))
     A(P('Cómo se lee una ficha', 'h2'))
-    A(P('La ficha indica los dados permitidos en cada tramo, la distancia media, los <b>rasgos</b> del palo (ventajas, inconvenientes y restricciones) '
-        'y el <b>golpe especial</b> que desbloquea.'))
+    A(P('La ficha indica los dados permitidos en cada tramo, la distancia media, el <b>fallo</b> (cara ✗) y el <b>golpe máximo</b> (cara ★), '
+        'los <b>rasgos</b> del palo (ventajas, inconvenientes y restricciones) y el <b>golpe especial</b> que desbloquea.'))
     G = PALOS['golpes']
     R = PALOS['rasgos']
     FAM = {f['id']: f['nombre'] for f in PALOS['familias']}
@@ -556,6 +560,19 @@ def construir(salida):
     fuera = [p['nombre'] for p in PALOS['palos'] if p['bolsa'] == 'fuera']
     if fuera:
         A(P(f"Fuera del draft de momento: {', '.join(fuera)}.", 'small'))
+    FA, MX = PALOS['fallos'], PALOS['maximos']
+    A(P('Fallo y golpe máximo de cada palo', 'h2'))
+    rows = [['Palo', '✗ Fallo', '★ Golpe máximo']]
+    for p in PALOS['palos']:
+        if p['bolsa'] != 'fuera':
+            rows.append([f"<b>{p['nombre']}</b>", FA[p['fallo']]['nombre'], MX[p['maximo']]['nombre']])
+    A(tabla(rows, [40 * mm, 50 * mm, 50 * mm]))
+    A(Spacer(1, 4))
+    rows = [['✗ Fallo', 'Efecto']] + [[f"<b>{f['nombre']}</b>", f['efecto']] for f in FA.values()]
+    A(tabla(rows, [36 * mm, 134 * mm]))
+    A(Spacer(1, 4))
+    rows = [['★ Golpe máximo', 'Efecto']] + [[f"<b>{f['nombre']}</b>", f['efecto']] for f in MX.values()]
+    A(tabla(rows, [36 * mm, 134 * mm]))
     A(P('Golpes especiales', 'h2'))
     A(P('Cada palo del draft <b>desbloquea un golpe especial</b>, que se declara antes de tirar sin gastar carta. La carta de habilidad del mismo nombre '
         'permite hacer ese golpe con cualquier palo. Como mucho se hace un golpe especial por tiro.'))
@@ -610,9 +627,9 @@ def construir(salida):
              ['Viento por tramo', 'Fuerza 1: 1 cm · 2: 2 cm · 3: 4 cm. Afecta a golpe y vuelo, no al rebote'],
              ['Curva por tramo alto', 'Draw/fade 2 cm · hook/slice 4 cm'],
              ['Rebote', 'Calle y green ×1 · rough ×½ · búnker ×0 · backspin −3 · topspin +2'],
-             ['Golpe fallado', 'Cara más baja del dado de golpe: +1 de curva a la derecha en cada vuelo'],
+             ['Fallo / máximo', 'Cara ✗ o ★ del dado de golpe: se aplica el fallo o el golpe máximo del palo (1 de cada 6 cada uno)'],
              ['Rough', '−2 al dado de golpe'],
-             ['Búnker', 'Calle: hierros 5–9 y wedges · green: solo wedges · golpe −1 grado · caras 1–2: golpe pesado (½)'],
+             ['Búnker', 'Calle: hierros 5–9, wedges y Sale de la arena · green: solo wedges · golpe −1 grado · caras 1–2: golpe pesado (½)'],
              ['Agua / fuera', '+1 golpe y se repite desde el mismo sitio'],
              ['Bolsa', 'Drive + Pitching wedge + 2 palos de draft + putter'],
              ['Golpe especial', 'Uno por tiro: gratis con su palo, con carta con cualquier palo'],

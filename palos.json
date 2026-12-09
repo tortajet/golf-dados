@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "notas": "Catálogo de palos. Cada jugador lleva Drive y Pitching wedge fijos, 2 palos del draft (maderas, híbridos y hierros) y el putter. Distancia: media con la combinación de dados más corta y la más larga que permite el palo, cayendo en calle, sin viento ni efecto ni rasgos. Generado con tools/palos.py.",
   "bolsa": {
     "fijos": [
@@ -42,17 +42,29 @@
       "tipo": "ventaja",
       "efecto": "El viento no afecta al dado de golpe."
     },
-    "potente": {
-      "nombre": "Potente",
+    "desde_calle": {
+      "nombre": "Buena desde la calle",
       "tramo": "golpe",
       "tipo": "ventaja",
-      "efecto": "Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo."
+      "efecto": "Si golpeas desde la calle (no desde el tee), +1 al dado de golpe."
     },
-    "perdon": {
-      "nombre": "Perdón",
+    "sale_arena": {
+      "nombre": "Sale de la arena",
       "tramo": "golpe",
       "tipo": "ventaja",
-      "efecto": "El golpe fallado solo desvía el primer tramo alto."
+      "efecto": "Se puede usar desde un búnker de calle, como un hierro corto."
+    },
+    "voladora": {
+      "nombre": "Bola voladora",
+      "tramo": "golpe",
+      "tipo": "ventaja",
+      "efecto": "Desde el rough, el dado de golpe suma 1 en vez de restar 2, pero no se puede declarar backspin."
+    },
+    "tapado": {
+      "nombre": "Golpe tapado",
+      "tramo": "golpe",
+      "tipo": "ventaja",
+      "efecto": "Antes de tirar, puedes declarar golpe tapado: −1 a cada dado de vuelo y el viento cuenta 1 punto de fuerza menos en todos los tramos."
     },
     "corta_hierba": {
       "nombre": "Corta la hierba",
@@ -78,12 +90,6 @@
       "tipo": "ventaja",
       "efecto": "Antes de tirar, puedes declarar flop: el dado de golpe resta 1 y la bola no rueda (rebote 0)."
     },
-    "exigente": {
-      "nombre": "Exigente",
-      "tramo": "golpe",
-      "tipo": "inconveniente",
-      "efecto": "Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2."
-    },
     "se_engancha": {
       "nombre": "Se engancha en el rough",
       "tramo": "golpe",
@@ -95,6 +101,18 @@
       "tramo": "vuelo",
       "tipo": "ventaja",
       "efecto": "Con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos."
+    },
+    "regular": {
+      "nombre": "Regular",
+      "tramo": "vuelo",
+      "tipo": "ventaja",
+      "efecto": "Si un dado de vuelo saca su cara más baja, cuenta como su segunda cara."
+    },
+    "tendencia_draw": {
+      "nombre": "Tendencia al draw",
+      "tramo": "vuelo",
+      "tipo": "inconveniente",
+      "efecto": "Si juegas recto, el último tramo de vuelo curva 1 punto a la izquierda."
     },
     "trabajable": {
       "nombre": "Trabajable",
@@ -178,6 +196,74 @@
       "efecto": "El backspin resta 6 en vez de 3."
     }
   },
+  "fallos": {
+    "slice": {
+      "nombre": "Slice",
+      "efecto": "+2 de curva a la derecha en cada tramo alto."
+    },
+    "desviada": {
+      "nombre": "Desviada",
+      "efecto": "+1 de curva a la derecha en cada tramo alto."
+    },
+    "desviada_leve": {
+      "nombre": "Desviada leve",
+      "efecto": "+1 de curva a la derecha solo en el primer tramo alto."
+    },
+    "gancho": {
+      "nombre": "Gancho",
+      "efecto": "+2 de curva a la izquierda en cada tramo alto."
+    },
+    "topada": {
+      "nombre": "Topada",
+      "efecto": "+1 de curva a la derecha en cada tramo alto y el primer dado de vuelo resta 2."
+    },
+    "globo": {
+      "nombre": "Globo",
+      "efecto": "La bola se va hacia arriba: −1 a cada dado de vuelo y el viento cuenta 1 punto de fuerza más en los tramos altos (máximo 3)."
+    },
+    "volador": {
+      "nombre": "Volador",
+      "efecto": "Sale sin efecto: no hay backspin y +2 al rebote."
+    },
+    "tierra": {
+      "nombre": "Tierra",
+      "efecto": "Coges tierra antes que la bola: el dado de golpe resta 3."
+    },
+    "calvo": {
+      "nombre": "Calvo",
+      "efecto": "Le pegas a la bola por el centro: sale rasa, el dado de golpe suma 3, no hay curva y no hay backspin."
+    }
+  },
+  "maximos": {
+    "potente": {
+      "nombre": "Potente",
+      "efecto": "+1 a cada dado de vuelo."
+    },
+    "canonazo": {
+      "nombre": "Cañonazo",
+      "efecto": "+2 al primer dado de vuelo."
+    },
+    "bola_tensa": {
+      "nombre": "Bola tensa",
+      "efecto": "El viento no afecta a los tramos de vuelo."
+    },
+    "rodada_larga": {
+      "nombre": "Rodada larga",
+      "efecto": "Si cae en calle, +3 al rebote."
+    },
+    "precision": {
+      "nombre": "Precisión",
+      "efecto": "Al acabar el golpe, puedes mover la bola hasta 1 punto (2 cm) en cualquier dirección."
+    },
+    "frena": {
+      "nombre": "Bola muerta",
+      "efecto": "Si cae en el green, se queda muerta: no rueda."
+    },
+    "curva_libre": {
+      "nombre": "Curva libre",
+      "efecto": "Eliges el efecto lateral después de ver los dados."
+    }
+  },
   "palos": [
     {
       "id": "drive",
@@ -225,7 +311,9 @@
         ]
       },
       "bolsa": "fijo",
-      "golpe": null
+      "golpe": null,
+      "fallo": "slice",
+      "maximo": "potente"
     },
     {
       "id": "madera3",
@@ -278,7 +366,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "stinger"
+      "golpe": "stinger",
+      "fallo": "desviada",
+      "maximo": "potente"
     },
     {
       "id": "madera4",
@@ -316,7 +406,7 @@
       ],
       "rasgos": [
         "golpe_raso",
-        "perdon",
+        "desde_calle",
         "se_engancha"
       ],
       "distancia": {
@@ -330,13 +420,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "stinger"
+      "golpe": "stinger",
+      "fallo": "desviada_leve",
+      "maximo": "bola_tensa"
     },
     {
       "id": "madera5",
       "nombre": "Madera 5",
       "familia": "madera",
-      "papel": "La madera fácil: perdona el mal contacto y llega al green de un par 5.",
+      "papel": "La madera fácil: perdona el mal contacto y sale de los búnkeres de calle.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -367,7 +459,7 @@
         }
       ],
       "rasgos": [
-        "perdon",
+        "sale_arena",
         "cae_suave"
       ],
       "distancia": {
@@ -381,7 +473,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bola_alta"
+      "golpe": "bola_alta",
+      "fallo": "desviada_leve",
+      "maximo": "rodada_larga"
     },
     {
       "id": "madera7",
@@ -432,7 +526,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bola_alta"
+      "golpe": "bola_alta",
+      "fallo": "globo",
+      "maximo": "precision"
     },
     {
       "id": "madera9",
@@ -483,13 +579,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bola_alta"
+      "golpe": "bola_alta",
+      "fallo": "globo",
+      "maximo": "frena"
     },
     {
       "id": "hibrido2",
       "nombre": "Híbrido 2",
       "familia": "hibrido",
-      "papel": "Pegada máxima desde cualquier sitio, también desde el rough.",
+      "papel": "Pegada máxima desde cualquier sitio, también desde el rough, pero tira a la izquierda.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -514,8 +612,8 @@
       ],
       "rasgos": [
         "corta_hierba",
-        "potente",
-        "sin_backspin"
+        "sin_backspin",
+        "tendencia_draw"
       ],
       "distancia": {
         "m": [
@@ -528,13 +626,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bump"
+      "golpe": "bump",
+      "fallo": "gancho",
+      "maximo": "canonazo"
     },
     {
       "id": "hibrido3",
       "nombre": "Híbrido 3",
       "familia": "hibrido",
-      "papel": "El comodín para salir lejos del rough.",
+      "papel": "El comodín para salir lejos del rough, aunque tira a la izquierda.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -573,13 +673,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bump"
+      "golpe": "bump",
+      "fallo": "gancho",
+      "maximo": "canonazo"
     },
     {
       "id": "hibrido4",
       "nombre": "Híbrido 4",
       "familia": "hibrido",
-      "papel": "Sustituye a los hierros largos: misma distancia, mucho más fácil.",
+      "papel": "Sustituye a los hierros largos: misma distancia, mucho más fácil, también desde la arena.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -605,7 +707,7 @@
       ],
       "rasgos": [
         "corta_hierba",
-        "perdon"
+        "sale_arena"
       ],
       "distancia": {
         "m": [
@@ -618,7 +720,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bump"
+      "golpe": "bump",
+      "fallo": "desviada_leve",
+      "maximo": "rodada_larga"
     },
     {
       "id": "hibrido5",
@@ -649,7 +753,7 @@
       ],
       "rasgos": [
         "corta_hierba",
-        "perdon",
+        "desde_calle",
         "cae_suave"
       ],
       "distancia": {
@@ -663,7 +767,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bola_alta"
+      "golpe": "bola_alta",
+      "fallo": "desviada_leve",
+      "maximo": "frena"
     },
     {
       "id": "hierro1",
@@ -709,13 +815,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "stinger"
+      "golpe": "stinger",
+      "fallo": "topada",
+      "maximo": "rodada_larga"
     },
     {
       "id": "hierro2",
       "nombre": "Hierro 2",
       "familia": "hierro",
-      "papel": "Bola baja que no sufre con el viento, pero castiga el mal contacto.",
+      "papel": "Bola baja y sin efecto que no sufre con el viento, pero castiga el mal contacto.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -740,7 +848,7 @@
       ],
       "rasgos": [
         "golpe_raso",
-        "exigente"
+        "sin_backspin"
       ],
       "distancia": {
         "m": [
@@ -753,13 +861,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "stinger"
+      "golpe": "stinger",
+      "fallo": "topada",
+      "maximo": "canonazo"
     },
     {
       "id": "hierro3",
       "nombre": "Hierro 3",
       "familia": "hierro",
-      "papel": "Trayectoria baja y estable con viento a favor o en contra.",
+      "papel": "Trayectoria baja y estable: se puede tapar para jugar bajo el viento.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -784,7 +894,7 @@
       ],
       "rasgos": [
         "penetrante",
-        "exigente"
+        "tapado"
       ],
       "distancia": {
         "m": [
@@ -797,13 +907,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "bump"
+      "golpe": "bump",
+      "fallo": "topada",
+      "maximo": "bola_tensa"
     },
     {
       "id": "hierro4",
       "nombre": "Hierro 4",
       "familia": "hierro",
-      "papel": "El hierro largo más manejable: permite trabajar la curva.",
+      "papel": "El hierro largo más manejable: trabaja la curva y su vuelo es regular.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -828,7 +940,7 @@
       ],
       "rasgos": [
         "trabajable",
-        "exigente"
+        "regular"
       ],
       "distancia": {
         "m": [
@@ -841,13 +953,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "moldear"
+      "golpe": "moldear",
+      "fallo": "topada",
+      "maximo": "curva_libre"
     },
     {
       "id": "hierro5",
       "nombre": "Hierro 5",
       "familia": "hierro",
-      "papel": "Mucho rango y control de la curva, pero castiga el mal contacto.",
+      "papel": "Mucho rango y control de la curva, también desde el rough, pero castiga el mal contacto.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -874,7 +988,7 @@
       ],
       "rasgos": [
         "trabajable",
-        "exigente"
+        "voladora"
       ],
       "distancia": {
         "m": [
@@ -887,13 +1001,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "moldear"
+      "golpe": "moldear",
+      "fallo": "topada",
+      "maximo": "precision"
     },
     {
       "id": "hierro6",
       "nombre": "Hierro 6",
       "familia": "hierro",
-      "papel": "Un hierro medio sin sorpresas que permite trabajar la curva.",
+      "papel": "Un hierro medio que trabaja la curva y se juega bajo el viento.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -917,7 +1033,8 @@
         }
       ],
       "rasgos": [
-        "trabajable"
+        "trabajable",
+        "tapado"
       ],
       "distancia": {
         "m": [
@@ -930,13 +1047,15 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "moldear"
+      "golpe": "moldear",
+      "fallo": "desviada",
+      "maximo": "curva_libre"
     },
     {
       "id": "hierro7",
       "nombre": "Hierro 7",
       "familia": "hierro",
-      "papel": "El más versátil: curva a voluntad y perdona el mal contacto.",
+      "papel": "El más versátil: curva a voluntad, sale bien del rough y perdona el mal contacto.",
       "tramos": [
         {
           "tramo": "golpe",
@@ -961,7 +1080,7 @@
       ],
       "rasgos": [
         "trabajable",
-        "perdon"
+        "voladora"
       ],
       "distancia": {
         "m": [
@@ -974,7 +1093,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "moldear"
+      "golpe": "moldear",
+      "fallo": "desviada_leve",
+      "maximo": "precision"
     },
     {
       "id": "hierro8",
@@ -1018,7 +1139,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "mordida"
+      "golpe": "mordida",
+      "fallo": "volador",
+      "maximo": "frena"
     },
     {
       "id": "hierro9",
@@ -1061,7 +1184,9 @@
         ]
       },
       "bolsa": "draft",
-      "golpe": "mordida"
+      "golpe": "mordida",
+      "fallo": "volador",
+      "maximo": "frena"
     },
     {
       "id": "pitching",
@@ -1096,7 +1221,9 @@
         ]
       },
       "bolsa": "fijo",
-      "golpe": null
+      "golpe": null,
+      "fallo": "tierra",
+      "maximo": "frena"
     },
     {
       "id": "gap",
@@ -1134,7 +1261,9 @@
         ]
       },
       "bolsa": "fuera",
-      "golpe": null
+      "golpe": null,
+      "fallo": "tierra",
+      "maximo": "precision"
     },
     {
       "id": "sand",
@@ -1172,7 +1301,9 @@
         ]
       },
       "bolsa": "fuera",
-      "golpe": null
+      "golpe": null,
+      "fallo": "calvo",
+      "maximo": "frena"
     },
     {
       "id": "lob",
@@ -1209,7 +1340,9 @@
         ]
       },
       "bolsa": "fuera",
-      "golpe": null
+      "golpe": null,
+      "fallo": "calvo",
+      "maximo": "precision"
     }
   ]
 }

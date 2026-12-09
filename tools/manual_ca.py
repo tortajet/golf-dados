@@ -53,6 +53,10 @@ for _p in PALOS['palos']:
     _p['nombre'] = _ca('palos', _p['id'])
 for _c in CARTAS['cartas']:
     _c['nombre'], _c['efecto'] = _ca('cartas', _c['id'])
+for _k, _f in PALOS['fallos'].items():
+    _f['nombre'], _f['efecto'] = _ca('fallos', _k)
+for _k, _f in PALOS['maximos'].items():
+    _f['nombre'], _f['efecto'] = _ca('maximos', _k)
 
 FONT_DIR = next((d for d in (Path('/usr/share/fonts/TTF'), Path('/usr/share/fonts/truetype/dejavu'))
                  if (d / 'DejaVuSans.ttf').exists()), Path('/usr/share/fonts/TTF'))
@@ -88,9 +92,9 @@ st['body'] = ParagraphStyle('body', fontName='Sans', fontSize=9.6, leading=14, t
 st['small'] = ParagraphStyle('small', parent=st['body'], fontSize=8.2, leading=11, textColor=MUTE)
 st['cell'] = ParagraphStyle('cell', parent=st['body'], fontSize=8.4, leading=11, spaceAfter=0)
 st['cellb'] = ParagraphStyle('cellb', parent=st['cell'], fontName='Sans-Bold')
-st['h1'] = ParagraphStyle('h1', fontName='Cond-Bold', fontSize=22, leading=26, textColor=VERDE, spaceBefore=4, spaceAfter=8)
-st['h2'] = ParagraphStyle('h2', fontName='Cond-Bold', fontSize=14, leading=18, textColor=TINTA, spaceBefore=10, spaceAfter=4)
-st['h3'] = ParagraphStyle('h3', fontName='Sans-Bold', fontSize=10, leading=14, textColor=VERDE, spaceBefore=6, spaceAfter=2)
+st['h1'] = ParagraphStyle('h1', fontName='Cond-Bold', fontSize=22, leading=26, textColor=VERDE, spaceBefore=4, spaceAfter=8, keepWithNext=1)
+st['h2'] = ParagraphStyle('h2', fontName='Cond-Bold', fontSize=14, leading=18, textColor=TINTA, spaceBefore=10, spaceAfter=4, keepWithNext=1)
+st['h3'] = ParagraphStyle('h3', fontName='Sans-Bold', fontSize=10, leading=14, textColor=VERDE, spaceBefore=6, spaceAfter=2, keepWithNext=1)
 st['bullet'] = ParagraphStyle('bullet', parent=st['body'], leftIndent=12, bulletIndent=2, spaceAfter=2)
 st['num'] = ParagraphStyle('num', parent=st['body'], leftIndent=16, bulletIndent=2, spaceAfter=3)
 st['box'] = ParagraphStyle('box', parent=st['body'], fontSize=9.2, leading=13, spaceAfter=2)
@@ -507,16 +511,20 @@ def construir(salida):
                'Alguns pals canvien el backspin (Efecte: −4, Retrocés: −5) o no el permeten (Sense backspin).']))
 
     # ---------- golpe fallado y terreno ----------
-    A(P('Cop fallat', 'h2'))
-    A(P('Si el dau de cop treu <b>la seva cara més baixa</b>, el cop surt malament: la corba de cada tram de vol augmenta 1 punt cap a la dreta '
-        '(un fade involuntari, o un slice si ja es jugava fade). Amb el tret <b>Perdó</b> només es desvia el primer tram alt.'))
+    A(P('Fallada i cop màxim', 'h2'))
+    A(P('Cada dau porta dues cares marcades: <b>✗</b> a la cara més baixa i <b>★</b> a la més alta. Si un dau repeteix valors, només se’n marca una, '
+        'així que cada marca surt 1 de cada 6 vegades amb qualsevol dau. Només compta el <b>dau de cop</b>:'))
+    E(bullets(['<b>Cara ✗: fallada.</b> El cop surt malament, cada pal a la seva manera: el Drive fa slice, els híbrids tiren a l’esquerra, '
+               'els ferros llargs surten topats i els wedges agafen terra o surten calbs.',
+               '<b>Cara ★: cop màxim.</b> El cop surt perfecte: els pals llargs guanyen distància i els curts, control.',
+               'Cada fitxa diu la fallada i el cop màxim del seu pal (taules al capítol 5). Des del búnquer, el cop pesat substitueix la fallada.']))
     A(P('Terreny des del qual es colpeja', 'h2'))
     A(tabla([['Des de', 'Regla'],
              ['<b>Rough</b>', '−2 al dau de cop.'],
-             ['<b>Búnquer de carrer</b>', 'Només ferros 5 a 9 i wedges. El dau de cop baixa un grau.'],
+             ['<b>Búnquer de carrer</b>', 'Només ferros 5 a 9, wedges i pals amb Surt de la sorra. El dau de cop baixa un grau.'],
              ['<b>Búnquer de green</b>', 'Només wedges. El dau de cop baixa un grau.'],
              ['<b>Cop pesat</b> (búnquer)', 'Si el dau de cop treu la cara 1 o 2, compta la meitat (arrodonint cap avall) i la corba de cada '
-                                              'tram de vol augmenta 1 punt a la dreta. Substitueix el cop fallat.'],
+                                              'tram de vol augmenta 1 punt a la dreta. Substitueix la fallada del pal.'],
              ['<b>Aigua o fora de límits</b>', 'Un cop de penalització i es repeteix des del mateix lloc.']],
             [42 * mm, 128 * mm]))
     A(Spacer(1, 4))
@@ -563,8 +571,8 @@ def construir(salida):
                 '<b>Segona ronda:</b> en ordre invers; qui ha triat l’últim tria ara el primer.',
                 '<b>A cada forat</b>, després de veure el vent, cada jugador pot canviar 1 dels seus 2 pals per un de la taula.']))
     A(P('Com es llegeix una fitxa', 'h2'))
-    A(P('La fitxa indica els daus permesos a cada tram, la distància mitjana, els <b>trets</b> del pal (avantatges, inconvenients i restriccions) '
-        'i el <b>cop especial</b> que desbloqueja.'))
+    A(P('La fitxa indica els daus permesos a cada tram, la distància mitjana, la <b>fallada</b> (cara ✗) i el <b>cop màxim</b> (cara ★), '
+        'els <b>trets</b> del pal (avantatges, inconvenients i restriccions) i el <b>cop especial</b> que desbloqueja.'))
     G = PALOS['golpes']
     R = PALOS['rasgos']
     FAM = {f['id']: f['nombre'] for f in PALOS['familias']}
@@ -581,6 +589,19 @@ def construir(salida):
     fuera = [p['nombre'] for p in PALOS['palos'] if p['bolsa'] == 'fuera']
     if fuera:
         A(P(f"Fora del draft de moment: {', '.join(fuera)}.", 'small'))
+    FA, MX = PALOS['fallos'], PALOS['maximos']
+    A(P('Fallada i cop màxim de cada pal', 'h2'))
+    rows = [['Pal', '✗ Fallada', '★ Cop màxim']]
+    for p in PALOS['palos']:
+        if p['bolsa'] != 'fuera':
+            rows.append([f"<b>{p['nombre']}</b>", FA[p['fallo']]['nombre'], MX[p['maximo']]['nombre']])
+    A(tabla(rows, [40 * mm, 50 * mm, 50 * mm]))
+    A(Spacer(1, 4))
+    rows = [['✗ Fallada', 'Efecte']] + [[f"<b>{f['nombre']}</b>", f['efecto']] for f in FA.values()]
+    A(tabla(rows, [36 * mm, 134 * mm]))
+    A(Spacer(1, 4))
+    rows = [['★ Cop màxim', 'Efecte']] + [[f"<b>{f['nombre']}</b>", f['efecto']] for f in MX.values()]
+    A(tabla(rows, [36 * mm, 134 * mm]))
     A(P('Cops especials', 'h2'))
     A(P('Cada pal del draft <b>desbloqueja un cop especial</b>, que es declara abans de tirar sense gastar cap carta. La carta d’habilitat del mateix nom '
         'permet fer aquest cop amb qualsevol pal. Com a màxim es fa un cop especial per cop.'))
@@ -635,9 +656,9 @@ def construir(salida):
              ['Vent per tram', 'Força 1: 1 cm · 2: 2 cm · 3: 4 cm. Afecta el cop i el vol, no el rebot'],
              ['Corba per tram alt', 'Draw/fade 2 cm · hook/slice 4 cm'],
              ['Rebot', 'Carrer i green ×1 · rough ×½ · búnquer ×0 · backspin −3 · topspin +2'],
-             ['Cop fallat', 'Cara més baixa del dau de cop: +1 de corba a la dreta a cada vol'],
+             ['Fallada / màxim', 'Cara ✗ o ★ del dau de cop: s’aplica la fallada o el cop màxim del pal (1 de cada 6 cadascuna)'],
              ['Rough', '−2 al dau de cop'],
-             ['Búnquer', 'Carrer: ferros 5–9 i wedges · green: només wedges · cop −1 grau · cares 1–2: cop pesat (½)'],
+             ['Búnquer', 'Carrer: ferros 5–9, wedges i Surt de la sorra · green: només wedges · cop −1 grau · cares 1–2: cop pesat (½)'],
              ['Aigua / fora', '+1 cop i es repeteix des del mateix lloc'],
              ['Bossa', 'Drive + Pitching wedge + 2 pals de draft + putter'],
              ['Cop especial', 'Un per cop: gratis amb el seu pal, amb carta amb qualsevol pal'],

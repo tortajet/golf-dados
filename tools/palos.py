@@ -27,15 +27,18 @@ CORTO = {'Vi': 'violeta', 'A': 'azul', 'Ve': 'verde', 'B': 'blanco', 'Am': 'amar
 
 RASGOS = {
     'golpe_raso': ('Golpe raso', 'golpe', 'ventaja', 'El viento no afecta al dado de golpe.'),
-    'potente': ('Potente', 'golpe', 'ventaja', 'Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo.'),
-    'perdon': ('Perdón', 'golpe', 'ventaja', 'El golpe fallado solo desvía el primer tramo alto.'),
+    'desde_calle': ('Buena desde la calle', 'golpe', 'ventaja', 'Si golpeas desde la calle (no desde el tee), +1 al dado de golpe.'),
+    'sale_arena': ('Sale de la arena', 'golpe', 'ventaja', 'Se puede usar desde un búnker de calle, como un hierro corto.'),
+    'voladora': ('Bola voladora', 'golpe', 'ventaja', 'Desde el rough, el dado de golpe suma 1 en vez de restar 2, pero no se puede declarar backspin.'),
+    'tapado': ('Golpe tapado', 'golpe', 'ventaja', 'Antes de tirar, puedes declarar golpe tapado: −1 a cada dado de vuelo y el viento cuenta 1 punto de fuerza menos en todos los tramos.'),
     'corta_hierba': ('Corta la hierba', 'golpe', 'ventaja', 'Desde el rough no hay −2 al dado de golpe.'),
     'medio_golpe': ('Medio golpe', 'golpe', 'ventaja', 'Antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba.'),
     'explosion': ('Explosión', 'golpe', 'ventaja', 'Desde el búnker no hay golpe pesado. El dado de golpe sí baja un grado.'),
     'flop': ('Flop', 'golpe', 'ventaja', 'Antes de tirar, puedes declarar flop: el dado de golpe resta 1 y la bola no rueda (rebote 0).'),
-    'exigente': ('Exigente', 'golpe', 'inconveniente', 'Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.'),
     'se_engancha': ('Se engancha en el rough', 'golpe', 'inconveniente', 'Desde el rough, además del −2, el dado de golpe baja un grado.'),
     'penetrante': ('Vuelo penetrante', 'vuelo', 'ventaja', 'Con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos.'),
+    'regular': ('Regular', 'vuelo', 'ventaja', 'Si un dado de vuelo saca su cara más baja, cuenta como su segunda cara.'),
+    'tendencia_draw': ('Tendencia al draw', 'vuelo', 'inconveniente', 'Si juegas recto, el último tramo de vuelo curva 1 punto a la izquierda.'),
     'trabajable': ('Trabajable', 'vuelo', 'ventaja', 'Tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto.'),
     'dosificable': ('Dosificable', 'alto', 'ventaja', 'Después de tirar, puedes restar 1 o 2 al último dado alto.'),
     'expuesto': ('Expuesto al viento', 'alto', 'inconveniente', 'En los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada.'),
@@ -45,6 +48,39 @@ RASGOS = {
     'cae_suave': ('Cae suave', 'rebote', 'ventaja', 'Si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo.'),
     'sin_backspin': ('Sin backspin', 'rebote', 'inconveniente', 'No se puede declarar backspin.'),
     'solo_tee': ('Solo desde el tee', 'palo', 'restriccion', 'Fuera del tee, el dado de golpe baja un grado.'),
+}
+
+# Fallo y golpe máximo: los marca el dado de golpe. Cara ✗ (la más baja, 1 de cada 6) y cara ★ (la más alta, 1 de cada 6).
+FALLOS = {
+    'slice': ('Slice', '+2 de curva a la derecha en cada tramo alto.'),
+    'desviada': ('Desviada', '+1 de curva a la derecha en cada tramo alto.'),
+    'desviada_leve': ('Desviada leve', '+1 de curva a la derecha solo en el primer tramo alto.'),
+    'gancho': ('Gancho', '+2 de curva a la izquierda en cada tramo alto.'),
+    'topada': ('Topada', '+1 de curva a la derecha en cada tramo alto y el primer dado de vuelo resta 2.'),
+    'globo': ('Globo', 'La bola se va hacia arriba: −1 a cada dado de vuelo y el viento cuenta 1 punto de fuerza más en los tramos altos (máximo 3).'),
+    'volador': ('Volador', 'Sale sin efecto: no hay backspin y +2 al rebote.'),
+    'tierra': ('Tierra', 'Coges tierra antes que la bola: el dado de golpe resta 3.'),
+    'calvo': ('Calvo', 'Le pegas a la bola por el centro: sale rasa, el dado de golpe suma 3, no hay curva y no hay backspin.'),
+}
+MAXIMOS = {
+    'potente': ('Potente', '+1 a cada dado de vuelo.'),
+    'canonazo': ('Cañonazo', '+2 al primer dado de vuelo.'),
+    'bola_tensa': ('Bola tensa', 'El viento no afecta a los tramos de vuelo.'),
+    'rodada_larga': ('Rodada larga', 'Si cae en calle, +3 al rebote.'),
+    'precision': ('Precisión', 'Al acabar el golpe, puedes mover la bola hasta 1 punto (2 cm) en cualquier dirección.'),
+    'frena': ('Bola muerta', 'Si cae en el green, se queda muerta: no rueda.'),
+    'curva_libre': ('Curva libre', 'Eliges el efecto lateral después de ver los dados.'),
+}
+# palo: (fallo, máximo)
+CARAS = {
+    'drive': ('slice', 'potente'), 'madera3': ('desviada', 'potente'), 'madera4': ('desviada_leve', 'bola_tensa'),
+    'madera5': ('desviada_leve', 'rodada_larga'), 'madera7': ('globo', 'precision'), 'madera9': ('globo', 'frena'),
+    'hibrido2': ('gancho', 'canonazo'), 'hibrido3': ('gancho', 'canonazo'), 'hibrido4': ('desviada_leve', 'rodada_larga'),
+    'hibrido5': ('desviada_leve', 'frena'),
+    'hierro1': ('topada', 'rodada_larga'), 'hierro2': ('topada', 'canonazo'), 'hierro3': ('topada', 'bola_tensa'),
+    'hierro4': ('topada', 'curva_libre'), 'hierro5': ('topada', 'precision'), 'hierro6': ('desviada', 'curva_libre'),
+    'hierro7': ('desviada_leve', 'precision'), 'hierro8': ('volador', 'frena'), 'hierro9': ('volador', 'frena'),
+    'pitching': ('tierra', 'frena'), 'gap': ('tierra', 'precision'), 'sand': ('calvo', 'frena'), 'lob': ('calvo', 'precision'),
 }
 
 # Golpes especiales: el palo los desbloquea sin carta; la carta del mismo nombre permite hacerlos con cualquier palo.
@@ -78,21 +114,21 @@ FAMILIAS = [
 PALOS = [
     ('drive', 'Drive', 'madera', 'El más largo. Lo llevan todos los jugadores y no tiene rasgos.', 'R F|R Am|R Am|Ve', []),
     ('madera3', 'Madera 3', 'madera', 'Casi tan larga como el drive y más estable con viento, también desde la calle.', 'R Am|Am B|Am B|Ve A', ['golpe_raso', 'penetrante', 'se_engancha']),
-    ('madera4', 'Madera 4', 'madera', 'Algo más corta que la 3 y más fácil de pegar desde la calle.', 'Am B|Am B|B|Ve A', ['golpe_raso', 'perdon', 'se_engancha']),
-    ('madera5', 'Madera 5', 'madera', 'La madera fácil: perdona el mal contacto y llega al green de un par 5.', 'Am B|B|B Ve|Ve A', ['perdon', 'cae_suave']),
+    ('madera4', 'Madera 4', 'madera', 'Algo más corta que la 3 y más fácil de pegar desde la calle.', 'Am B|Am B|B|Ve A', ['golpe_raso', 'desde_calle', 'se_engancha']),
+    ('madera5', 'Madera 5', 'madera', 'La madera fácil: perdona el mal contacto y sale de los búnkeres de calle.', 'Am B|B|B Ve|Ve A', ['sale_arena', 'cae_suave']),
     ('madera7', 'Madera 7', 'madera', 'Bola alta y suave que sale bien del rough.', 'B|B Ve|B Ve|A Ve', ['corta_hierba', 'cae_suave']),
     ('madera9', 'Madera 9', 'madera', 'La más alta de las maderas: sale del rough y frena, pero el viento la mueve.', 'B Ve|B Ve|Ve|A', ['corta_hierba', 'cae_suave', 'expuesto']),
-    ('hibrido2', 'Híbrido 2', 'hibrido', 'Pegada máxima desde cualquier sitio, también desde el rough.', 'F|R F|Ve A', ['corta_hierba', 'potente', 'sin_backspin']),
-    ('hibrido3', 'Híbrido 3', 'hibrido', 'El comodín para salir lejos del rough.', 'R F|R Am|Ve A', ['corta_hierba', 'sin_backspin']),
-    ('hibrido4', 'Híbrido 4', 'hibrido', 'Sustituye a los hierros largos: misma distancia, mucho más fácil.', 'R Am|Am B|Ve A', ['corta_hierba', 'perdon']),
-    ('hibrido5', 'Híbrido 5', 'hibrido', 'El híbrido más alto: perdona, sale del rough y para en el green.', 'Am B|B Ve|A', ['corta_hierba', 'perdon', 'cae_suave']),
+    ('hibrido2', 'Híbrido 2', 'hibrido', 'Pegada máxima desde cualquier sitio, también desde el rough, pero tira a la izquierda.', 'F|R F|Ve A', ['corta_hierba', 'sin_backspin', 'tendencia_draw']),
+    ('hibrido3', 'Híbrido 3', 'hibrido', 'El comodín para salir lejos del rough, aunque tira a la izquierda.', 'R F|R Am|Ve A', ['corta_hierba', 'sin_backspin']),
+    ('hibrido4', 'Híbrido 4', 'hibrido', 'Sustituye a los hierros largos: misma distancia, mucho más fácil, también desde la arena.', 'R Am|Am B|Ve A', ['corta_hierba', 'sale_arena']),
+    ('hibrido5', 'Híbrido 5', 'hibrido', 'El híbrido más alto: perdona, sale del rough y para en el green.', 'Am B|B Ve|A', ['corta_hierba', 'desde_calle', 'cae_suave']),
     ('hierro1', 'Hierro 1', 'hierro', 'Hierro de salida: bola rasa que corre mucho, pero solo rinde desde el tee.', 'R F|R Am|B Ve', ['golpe_raso', 'rodada', 'solo_tee']),
-    ('hierro2', 'Hierro 2', 'hierro', 'Bola baja que no sufre con el viento, pero castiga el mal contacto.', 'R F|Am|A Ve', ['golpe_raso', 'exigente']),
-    ('hierro3', 'Hierro 3', 'hierro', 'Trayectoria baja y estable con viento a favor o en contra.', 'R Am|Am B|A', ['penetrante', 'exigente']),
-    ('hierro4', 'Hierro 4', 'hierro', 'El hierro largo más manejable: permite trabajar la curva.', 'R Am|B|A Vi', ['trabajable', 'exigente']),
-    ('hierro5', 'Hierro 5', 'hierro', 'Mucho rango y control de la curva, pero castiga el mal contacto.', 'R Am B|B Ve|A Vi', ['trabajable', 'exigente']),
-    ('hierro6', 'Hierro 6', 'hierro', 'Un hierro medio sin sorpresas que permite trabajar la curva.', 'Am B|Ve|A Vi', ['trabajable']),
-    ('hierro7', 'Hierro 7', 'hierro', 'El más versátil: curva a voluntad y perdona el mal contacto.', 'B Ve|Ve|A Vi', ['trabajable', 'perdon']),
+    ('hierro2', 'Hierro 2', 'hierro', 'Bola baja y sin efecto que no sufre con el viento, pero castiga el mal contacto.', 'R F|Am|A Ve', ['golpe_raso', 'sin_backspin']),
+    ('hierro3', 'Hierro 3', 'hierro', 'Trayectoria baja y estable: se puede tapar para jugar bajo el viento.', 'R Am|Am B|A', ['penetrante', 'tapado']),
+    ('hierro4', 'Hierro 4', 'hierro', 'El hierro largo más manejable: trabaja la curva y su vuelo es regular.', 'R Am|B|A Vi', ['trabajable', 'regular']),
+    ('hierro5', 'Hierro 5', 'hierro', 'Mucho rango y control de la curva, también desde el rough, pero castiga el mal contacto.', 'R Am B|B Ve|A Vi', ['trabajable', 'voladora']),
+    ('hierro6', 'Hierro 6', 'hierro', 'Un hierro medio que trabaja la curva y se juega bajo el viento.', 'Am B|Ve|A Vi', ['trabajable', 'tapado']),
+    ('hierro7', 'Hierro 7', 'hierro', 'El más versátil: curva a voluntad, sale bien del rough y perdona el mal contacto.', 'B Ve|Ve|A Vi', ['trabajable', 'voladora']),
     ('hierro8', 'Hierro 8', 'hierro', 'Para atacar el green: se ajusta la distancia y la bola frena.', 'B Ve|Ve A|Vi', ['dosificable', 'efecto']),
     ('hierro9', 'Hierro 9', 'hierro', 'Aproximación corta con hierro: la bola frena y se queda en el green.', 'Ve A|A|Vi', ['efecto', 'cae_suave']),
     ('pitching', 'Pitching wedge', 'wedge', 'Aproximaciones de media distancia. Lo llevan todos los jugadores y no tiene rasgos.', 'B Ve|A Vi', []),
@@ -125,16 +161,20 @@ def construir():
             'distancia': {'m': [round(lo * 7), round(hi * 7)], 'cm': [round(lo * 2), round(hi * 2)]},
             'bolsa': 'fijo' if pid in FIJOS else 'draft' if fam in DRAFT_FAMILIAS else 'fuera',
             'golpe': GOLPE_DE.get(pid),
+            'fallo': CARAS[pid][0], 'maximo': CARAS[pid][1],
         })
     usados = {r for p in palos for r in p['rasgos']}
     assert usados == set(RASGOS), set(RASGOS) ^ usados
+    assert {p['fallo'] for p in palos} == set(FALLOS) and {p['maximo'] for p in palos} == set(MAXIMOS)
     return {
-        'version': 2,
+        'version': 3,
         'notas': 'Catálogo de palos. Cada jugador lleva Drive y Pitching wedge fijos, 2 palos del draft (maderas, híbridos y hierros) y el putter. Distancia: media con la combinación de dados más corta y la más larga que permite el palo, cayendo en calle, sin viento ni efecto ni rasgos. Generado con tools/palos.py.',
         'bolsa': {'fijos': FIJOS, 'draft': POR_DRAFT, 'familias_draft': DRAFT_FAMILIAS},
         'familias': [{'id': f, 'nombre': n, 'descripcion': d} for f, n, d in FAMILIAS],
         'rasgos': {k: {'nombre': n, 'tramo': t, 'tipo': ti, 'efecto': e} for k, (n, t, ti, e) in RASGOS.items()},
         'golpes': {k: {'nombre': n, 'carta': c, 'efecto': e} for k, (n, c, e) in GOLPES.items()},
+        'fallos': {k: {'nombre': n, 'efecto': e} for k, (n, e) in FALLOS.items()},
+        'maximos': {k: {'nombre': n, 'efecto': e} for k, (n, e) in MAXIMOS.items()},
         'palos': palos,
     }
 
@@ -157,7 +197,7 @@ def markdown(cat):
     w('> Este documento se genera con `python3 tools/palos.py`. Para cambiar un palo o un rasgo, edita el script y vuelve a ejecutarlo.\n')
     w('## La bolsa y el draft\n')
     w('Cada jugador lleva **4 palos**, más el putter:\n')
-    w('- **Drive y Pitching wedge**, que lleva todo el mundo. Son los palos de referencia y no tienen rasgos.')
+    w('- **Drive y Pitching wedge**, que lleva todo el mundo. Son los palos de referencia: no tienen rasgos, pero sí fallo y golpe máximo.')
     w('- **2 palos del draft**, elegidos entre las maderas, los híbridos y los hierros. Son los que tienen rasgos.\n')
     w('Con el Pitching wedge siempre en la bolsa, todos los jugadores tienen un palo corto y un palo válido para salir de cualquier búnker.\n')
     w('### Draft de palos\n')
@@ -170,9 +210,10 @@ def markdown(cat):
     fuera = [p['nombre'] for p in cat['palos'] if p['bolsa'] == 'fuera']
     if fuera:
         w(f"**Fuera del draft:** {', '.join(fuera)}. Siguen en el catálogo, pero de momento no se juegan.\n")
-    w('El simulador (`index.html`) tiene el catálogo completo y esta bolsa, y aplica todos los rasgos salvo Trabajable, que solo cambia el orden de las decisiones en la mesa.\n')
+    w('El simulador (`index.html`) tiene el catálogo completo y esta bolsa, y aplica todos los rasgos, fallos y golpes máximos salvo Trabajable y Curva libre, que solo cambian el orden de las decisiones en la mesa.\n')
     w('## Cómo se lee una ficha\n')
     w('- **Tramos:** un dado por tramo, en orden: golpe, vuelo (si lo hay) y rebote, con los colores permitidos en cada uno.')
+    w('- **✗ Fallo y ★ golpe máximo:** lo que pasa cuando el dado de golpe saca su cara más baja o la más alta.')
     w('- **Rasgos:** reglas propias del palo. Cada rasgo dice a qué tramo afecta y si es una ventaja, un inconveniente o una restricción.')
     w('- **Distancia:** media con la combinación de dados más corta y la más larga que permite el palo, cayendo en calle, sin viento, sin efecto y sin contar los rasgos.\n')
     w('## Escalera de distancias\n')
@@ -194,6 +235,22 @@ def markdown(cat):
     w('')
     w('**Tramos altos** son los de vuelo y, en los palos de 2 dados (wedges), también el de golpe.\n')
     w('**Cartas y rasgos.** Si una carta y un rasgo cambian lo mismo, manda la carta. Por ejemplo, con la carta Mordida el backspin resta 6, aunque el palo tenga Efecto o Retroceso. Con Stinger los tramos de vuelo son bajos, así que Expuesto al viento no se aplica.\n')
+    w('## Fallo y golpe máximo\n')
+    w('Cada dado lleva dos caras marcadas: **✗** en la cara más baja y **★** en la más alta. Si un dado repite valores, se marca solo una de ellas, así que cada marca sale exactamente 1 de cada 6 veces con cualquier dado.\n')
+    w('Si el **dado de golpe** saca la cara ✗, se aplica el **fallo** del palo; si saca la ★, su **golpe máximo**. Los dados de vuelo y de rebote no cuentan. Desde el búnker, el golpe pesado sustituye al fallo; el golpe máximo se aplica igual.\n')
+    w('Los fallos imitan los errores típicos de cada palo: el driver hace slice, los híbridos tiran a la izquierda, los hierros largos salen topados, los cortos vuelan sin efecto y los wedges cogen tierra o salen calvos. Los palos largos ganan distancia con el golpe máximo; los cortos, control.\n')
+    w('### Fallos\n')
+    w('| Fallo | Efecto | Palos |')
+    w('|---|---|---|')
+    for k, f in cat['fallos'].items():
+        w(f"| **{f['nombre']}** | {f['efecto']} | {', '.join(p['nombre'] for p in cat['palos'] if p['fallo'] == k)} |")
+    w('')
+    w('### Golpes máximos\n')
+    w('| Golpe máximo | Efecto | Palos |')
+    w('|---|---|---|')
+    for k, f in cat['maximos'].items():
+        w(f"| **{f['nombre']}** | {f['efecto']} | {', '.join(p['nombre'] for p in cat['palos'] if p['maximo'] == k)} |")
+    w('')
     w('## Golpes especiales\n')
     w('Cada palo del draft **desbloquea un golpe especial**: se puede declarar antes de tirar sin gastar carta. Las cartas del mismo nombre permiten hacer ese golpe con cualquier palo. Como mucho se hace un golpe especial por tiro. Drive y Pitching wedge no desbloquean ninguno.\n')
     w('| Golpe | Efecto | Lo desbloquean |')
@@ -219,6 +276,8 @@ def markdown(cat):
             for k in p['rasgos']:
                 r = R[k]
                 w(f"- **{r['nombre']}** ({TIPO_N[r['tipo']].lower()}): {r['efecto'][0].lower() + r['efecto'][1:]}")
+            w(f"- **✗ {cat['fallos'][p['fallo']]['nombre']}:** {cat['fallos'][p['fallo']]['efecto'][0].lower() + cat['fallos'][p['fallo']]['efecto'][1:]}")
+            w(f"- **★ {cat['maximos'][p['maximo']]['nombre']}:** {cat['maximos'][p['maximo']]['efecto'][0].lower() + cat['maximos'][p['maximo']]['efecto'][1:]}")
             if p['golpe']:
                 w(f"- **Golpe especial: {cat['golpes'][p['golpe']]['nombre']}.**")
             w('')
@@ -247,7 +306,7 @@ if __name__ == '__main__':
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
     ini, fin = '/*catalogo*/', '/*fin catalogo*/'
     i, j = html.index(ini) + len(ini), html.index(fin)
-    mini = {k: cat[k] for k in ('familias', 'rasgos', 'golpes', 'palos')}
+    mini = {k: cat[k] for k in ('familias', 'rasgos', 'golpes', 'fallos', 'maximos', 'palos')}
     html = html[:i] + json.dumps(mini, ensure_ascii=False, separators=(',', ':')) + html[j:]
     (ROOT / 'index.html').write_text(html, encoding='utf-8')
     print(f"{len(cat['palos'])} palos, {len(cat['rasgos'])} rasgos")

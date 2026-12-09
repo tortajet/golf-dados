@@ -46,7 +46,7 @@ Además del draft de cartas, al empezar la partida hay un draft de palos: cada j
 Varias cartas dependen de estas reglas:
 
 - **Desde el rough:** −2 al dado de golpe.
-- **Desde el búnker:** desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal.
+- **Desde el búnker:** desde un búnker de calle solo valen los hierros 5 a 9, los wedges y los palos con el rasgo Sale de la arena; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al fallo del palo.
 - **Agua o fuera de límites:** un golpe de penalización y se repite desde el mismo sitio.
 
 ## Las cartas
@@ -59,7 +59,7 @@ Varias cartas dependen de estas reglas:
 | 2 | **Leer el viento** | Este tiro ignora el viento. | 2 |
 | 3 | **Stinger** | Bola rasa: todos los tramos cuentan como bajos, sin viento ni curva, pero −2 a cada dado de vuelo. Si la bola cae al agua, rebota en ella: el dado de rebote cuenta ×½ y la bola sigue rodando. Si acaba en el agua, penalización normal. | 1 |
 | 4 | **Brazo fuerte** | Añades un dado de vuelo más, de uno de los colores permitidos para el vuelo de ese palo. Solo con drive o madera. | 1 |
-| 5 | **Swing seguro** | No hay golpe fallado y el desplazamiento del viento se reduce a la mitad. | 1 |
+| 5 | **Swing seguro** | El dado de golpe no aplica su fallo (cara ✗) y el desplazamiento del viento se reduce a la mitad. | 1 |
 | 6 | **Moldear el golpe** | Eliges la curva de cada tramo de vuelo por separado (0, 1 o 2 hacia cualquier lado). | 1 |
 | 7 | **Bola alta** | La bola sobrevuela árboles y obstáculos altos, pero el rebote cuenta ×½. | 1 |
 | 8 | **Mordida** | El backspin resta 6 en vez de 3. | 1 |

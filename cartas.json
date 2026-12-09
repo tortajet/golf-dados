@@ -35,7 +35,7 @@
       "id": "swing-seguro",
       "nombre": "Swing seguro",
       "momento": "preparacion",
-      "efecto": "No hay golpe fallado y el desplazamiento del viento se reduce a la mitad.",
+      "efecto": "El dado de golpe no aplica su fallo (cara ✗) y el desplazamiento del viento se reduce a la mitad.",
       "copias": 1
     },
     {

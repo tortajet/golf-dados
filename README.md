@@ -12,7 +12,7 @@ Manual en català (*Hole in one*): https://tortajet.github.io/golf-dados/manual.
 
 - Catálogo completo de 23 palos con sus rasgos y bolsa de 4 palos por hoyo.
 - Eliges palo y asignas un dado a cada tramo del golpe (golpe, vuelo, rebote), con las restricciones de color de cada palo.
-- Efecto lateral y vertical, viento acumulado (cada tramo sigue la dirección del anterior), apunte y regla de golpe fallado.
+- Efecto lateral y vertical, viento acumulado (cada tramo sigue la dirección del anterior), apunte, y fallo (cara ✗) y golpe máximo (cara ★) propios de cada palo.
 - Carta "Cambio de grado": un dado sube o baja un grado en la escalera.
 - Vista en hexágonos o en una mesa a escala en centímetros (2 cm por punto de dado).
 - Distribución exacta de distancias para cada combinación de dados.
