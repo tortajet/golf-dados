@@ -4,6 +4,8 @@ Prototipo de un juego de mesa de golf que se juega tirando dados de colores.
 
 Juega en: https://tortajet.github.io/golf-dados/
 
+Manual de juego en PDF: https://tortajet.github.io/golf-dados/manual.pdf (se genera con `python3 tools/manual.py` a partir de `palos.json` y `cartas.json`).
+
 `index.html` es un simulador de golpe que se abre directamente en el navegador, sin instalar nada:
 
 - Catálogo completo de 23 palos con sus rasgos y bolsa de 4 palos por hoyo.
