@@ -6,6 +6,8 @@ Juega en: https://tortajet.github.io/golf-dados/
 
 Manual de juego en PDF: https://tortajet.github.io/golf-dados/manual.pdf (se genera con `python3 tools/manual.py` a partir de `palos.json` y `cartas.json`).
 
+Manual en català (*Hole in one*): https://tortajet.github.io/golf-dados/manual.ca.pdf (es genera amb `python3 tools/manual_ca.py`; les traduccions dels pals, trets i cartes són a `tools/ca.json`).
+
 `index.html` es un simulador de golpe que se abre directamente en el navegador, sin instalar nada:
 
 - Catálogo completo de 23 palos con sus rasgos y bolsa de 4 palos por hoyo.

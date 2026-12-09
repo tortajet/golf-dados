@@ -29,7 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PALOS = json.loads((ROOT / 'palos.json').read_text(encoding='utf-8'))
 CARTAS = json.loads((ROOT / 'cartas.json').read_text(encoding='utf-8'))
 
-FONT_DIR = Path('/usr/share/fonts/TTF')
+FONT_DIR = next((d for d in (Path('/usr/share/fonts/TTF'), Path('/usr/share/fonts/truetype/dejavu'))
+                 if (d / 'DejaVuSans.ttf').exists()), Path('/usr/share/fonts/TTF'))
 pdfmetrics.registerFont(TTFont('Sans', str(FONT_DIR / 'DejaVuSans.ttf')))
 pdfmetrics.registerFont(TTFont('Sans-Bold', str(FONT_DIR / 'DejaVuSans-Bold.ttf')))
 pdfmetrics.registerFont(TTFont('Sans-Oblique', str(FONT_DIR / 'DejaVuSans-Oblique.ttf')))

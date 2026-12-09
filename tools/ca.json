@@ -1,0 +1,232 @@
+{
+ "_nota": "Traduccions al català de palos.json i cartas.json per a tools/manual_ca.py. Les claus són els id de les dades originals.",
+ "familias": {
+  "madera": "Fustes",
+  "hibrido": "Híbrids",
+  "hierro": "Ferros",
+  "wedge": "Wedges"
+ },
+ "palos": {
+  "drive": "Drive",
+  "madera3": "Fusta 3",
+  "madera4": "Fusta 4",
+  "madera5": "Fusta 5",
+  "madera7": "Fusta 7",
+  "madera9": "Fusta 9",
+  "hibrido2": "Híbrid 2",
+  "hibrido3": "Híbrid 3",
+  "hibrido4": "Híbrid 4",
+  "hibrido5": "Híbrid 5",
+  "hierro1": "Ferro 1",
+  "hierro2": "Ferro 2",
+  "hierro3": "Ferro 3",
+  "hierro4": "Ferro 4",
+  "hierro5": "Ferro 5",
+  "hierro6": "Ferro 6",
+  "hierro7": "Ferro 7",
+  "hierro8": "Ferro 8",
+  "hierro9": "Ferro 9",
+  "pitching": "Pitching wedge",
+  "gap": "Gap wedge",
+  "sand": "Sand wedge",
+  "lob": "Lob wedge"
+ },
+ "rasgos": {
+  "golpe_raso": [
+   "Cop ras",
+   "El vent no afecta el dau de cop."
+  ],
+  "potente": [
+   "Potent",
+   "Si el dau de cop treu la seva cara més alta, +1 a cada dau de vol."
+  ],
+  "perdon": [
+   "Perdó",
+   "El cop fallat només desvia el primer tram alt."
+  ],
+  "corta_hierba": [
+   "Talla l'herba",
+   "Des del rough no hi ha −2 al dau de cop."
+  ],
+  "medio_golpe": [
+   "Mig cop",
+   "Abans de tirar, pots declarar que el dau de cop compta la meitat, arrodonint cap amunt."
+  ],
+  "explosion": [
+   "Explosió",
+   "Des del búnquer no hi ha cop pesat. El dau de cop sí que baixa un grau."
+  ],
+  "flop": [
+   "Flop",
+   "Abans de tirar, pots declarar flop: el dau de cop resta 1 i la bola no roda (rebot 0)."
+  ],
+  "exigente": [
+   "Exigent",
+   "Si el dau de cop treu la seva cara més baixa, a més del cop fallat, el primer dau de vol resta 2."
+  ],
+  "se_engancha": [
+   "S'enganxa al rough",
+   "Des del rough, a més del −2, el dau de cop baixa un grau."
+  ],
+  "penetrante": [
+   "Vol penetrant",
+   "Amb vent a favor o en contra, el vent compta 1 punt de força menys."
+  ],
+  "trabajable": [
+   "Treballable",
+   "Primer tires el dau de cop; després declares l'efecte lateral i tires la resta."
+  ],
+  "dosificable": [
+   "Dosificable",
+   "Després de tirar, pots restar 1 o 2 a l'últim dau alt."
+  ],
+  "expuesto": [
+   "Exposat al vent",
+   "Als trams alts, el vent compta 1 punt de força més (màxim 3). Sense vent no canvia res."
+  ],
+  "efecto": [
+   "Efecte",
+   "El backspin resta 4 en lloc de 3."
+  ],
+  "retroceso": [
+   "Retrocés",
+   "El backspin resta 5 en lloc de 3. Si el rebot queda en negatiu, la bola retrocedeix aquests punts."
+  ],
+  "rodada": [
+   "Rodada",
+   "Si la bola cau al carrer, +2 al rebot."
+  ],
+  "cae_suave": [
+   "Cau suau",
+   "Si la bola cau al green, el rebot compta la meitat, arrodonint cap avall."
+  ],
+  "sin_backspin": [
+   "Sense backspin",
+   "No es pot declarar backspin."
+  ],
+  "solo_tee": [
+   "Només des del tee",
+   "Fora del tee, el dau de cop baixa un grau."
+  ]
+ },
+ "golpes": {
+  "stinger": [
+   "Stinger",
+   "Bola rasa: tots els trams compten com a baixos, sense vent ni corba, però −2 a cada dau de vol. Si la bola cau a l'aigua, hi rebota: el dau de rebot compta ×½ i la bola continua rodant. Si acaba a l'aigua, penalització normal."
+  ],
+  "bola_alta": [
+   "Bola alta",
+   "La bola passa per sobre d'arbres i obstacles alts i cau gairebé vertical: el rebot compta ×½, arrodonint cap avall."
+  ],
+  "bump": [
+   "Bump & run",
+   "Si la bola cau al carrer o al green, el rebot compta ×2."
+  ],
+  "moldear": [
+   "Modelar el cop",
+   "Tries la corba de cada tram de vol per separat (0, 1 o 2 cap a qualsevol costat)."
+  ],
+  "mordida": [
+   "Mossegada",
+   "El backspin resta 6 en lloc de 3."
+  ]
+ },
+ "cartas": {
+  "golpe-perfecto": [
+   "Cop perfecte",
+   "Tries la cara d'1 dau en lloc de tirar-lo."
+  ],
+  "leer-el-viento": [
+   "Llegir el vent",
+   "Aquest cop ignora el vent."
+  ],
+  "stinger": [
+   "Stinger",
+   "Bola rasa: tots els trams compten com a baixos, sense vent ni corba, però −2 a cada dau de vol. Si la bola cau a l'aigua, hi rebota: el dau de rebot compta ×½ i la bola continua rodant. Si acaba a l'aigua, penalització normal."
+  ],
+  "brazo-fuerte": [
+   "Braç fort",
+   "Afegeixes un dau de vol més, d'un dels colors permesos per al vol d'aquest pal. Només amb drive o fusta."
+  ],
+  "swing-seguro": [
+   "Swing segur",
+   "No hi ha cop fallat i el desplaçament del vent es redueix a la meitat."
+  ],
+  "moldear-el-golpe": [
+   "Modelar el cop",
+   "Tries la corba de cada tram de vol per separat (0, 1 o 2 cap a qualsevol costat)."
+  ],
+  "bola-alta": [
+   "Bola alta",
+   "La bola passa per sobre d'arbres i obstacles alts, però el rebot compta ×½."
+  ],
+  "mordida": [
+   "Mossegada",
+   "El backspin resta 6 en lloc de 3."
+  ],
+  "bump-and-run": [
+   "Bump & run",
+   "Si la bola cau al carrer o al green, el rebot compta ×2."
+  ],
+  "caddie": [
+   "Caddie",
+   "Gires la direcció del vent 1 costat (60°) o en canvies la força en ±1."
+  ],
+  "cambio-de-grado": [
+   "Canvi de grau",
+   "Un dau del cop puja o baixa un grau a l'escala de daus, encara que el pal no permeti aquell color."
+  ],
+  "juego-desde-el-rough": [
+   "Joc des del rough",
+   "Ignores la penalització per jugar des del rough i totes les restriccions del búnquer: pots fer servir qualsevol pal, el dau de cop no baixa de grau i no hi ha cop pesat."
+  ],
+  "segunda-oportunidad": [
+   "Segona oportunitat",
+   "Tornes a tirar 1 dau i et quedes el resultat nou."
+  ],
+  "ajuste-fino": [
+   "Ajust fi",
+   "+1 o −1 al resultat d'un dau."
+  ],
+  "cambio-de-tramo": [
+   "Canvi de tram",
+   "Intercanvies els resultats de dos daus."
+  ],
+  "medio-swing": [
+   "Mig swing",
+   "Un dau compta la meitat, arrodonint cap amunt."
+  ],
+  "mulligan": [
+   "Mulligan",
+   "Repeteixes el cop sencer i et quedes el segon."
+  ],
+  "bote-afortunado": [
+   "Bot afortunat",
+   "El rebot compta ×1 en qualsevol terreny excepte l'aigua."
+  ],
+  "freno-en-seco": [
+   "Frenada en sec",
+   "La bola s'atura on cau (rebot 0)."
+  ],
+  "pendiente-a-favor": [
+   "Pendent a favor",
+   "Desplaces la posició final 1 punt (2 cm) en qualsevol direcció."
+  ],
+  "salvada-en-la-orilla": [
+   "Salvada a la vora",
+   "Si la bola acaba a l'aigua, la deixes a la vora més propera sense penalització."
+  ],
+  "leer-la-caida": [
+   "Llegir la caiguda",
+   "Pots col·locar la plantilla abans d'apuntar: és l'única manera de mesurar al green."
+  ],
+  "ojo-de-caddie": [
+   "Ull de caddie",
+   "Mesures la distància al forat abans de triar el dau."
+  ],
+  "putt-firme": [
+   "Putt ferm",
+   "La bola entra encara que li quedin 3–4 punts en passar pel forat."
+  ]
+ }
+}
