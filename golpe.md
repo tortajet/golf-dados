@@ -19,7 +19,7 @@ Cada palo tira un número fijo de dados, uno por tramo, en este orden:
 
 En los palos de 2 dados no hay tramo de vuelo, así que el dado de golpe cuenta como alto: le afectan el viento y la curva.
 
-Los palos con el rasgo **golpe raso** (Drive, Madera 3, Madera 4, Hierro 1 y Hierro 2) no sufren el viento en el dado de golpe. Los rasgos de cada palo están en [`palos.md`](palos.md).
+Los palos con el rasgo **golpe raso** (Madera 3, Madera 4, Hierro 1 y Hierro 2) no sufren el viento en el dado de golpe. Los rasgos de cada palo están en [`palos.md`](palos.md).
 
 Cada palo limita los colores que se pueden usar en cada tramo (ver la tabla de palos en el simulador).
 
@@ -39,7 +39,7 @@ Cada palo limita los colores que se pueden usar en cada tramo (ver la tabla de p
 
 Así el desvío crece tramo a tramo, como en el golf real: el viento no solo empuja la bola, también le cambia la dirección.
 
-Con viento cruzado, un drive medio se desvía unos 15 m con fuerza 1, unos 31 m con fuerza 2 y unos 60 m con fuerza 3.
+Con viento de lado, un drive medio se desvía unos 29 m con fuerza 1, unos 52 m con fuerza 2 y unos 93 m con fuerza 3.
 
 ## Curva (efecto lateral)
 
@@ -76,7 +76,7 @@ Las caras 1 y 2 de cada dado son las que aparecen primero en la tabla de dados; 
 ## Penalizaciones
 
 - **Desde el rough:** −2 al dado de golpe.
-- **Desde el búnker:** desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal. Si no llevas ningún palo permitido, juegas el más corto de tu bolsa como si fuera de 2 dados (solo su dado de golpe y su dado de rebote), el dado de golpe baja dos grados en lugar de uno y el palo pierde sus rasgos de ventaja; el golpe pesado se aplica igual. Así nunca sale a cuenta no llevar un palo válido.
+- **Desde el búnker:** desde un búnker de calle solo valen los hierros 5 a 9 y los wedges; desde uno de green, solo los wedges. El dado de golpe baja un grado en la escalera (el violeta no puede bajar más). Si sale su cara 1 o 2, es un **golpe pesado**: el dado de golpe cuenta la mitad, redondeando hacia abajo, y la curva de cada tramo de vuelo aumenta 1 punto hacia la derecha. Sustituye al golpe fallado normal.
 - **Agua o fuera de límites:** un golpe de penalización y se repite desde el mismo sitio.
 
 ## Modelo anterior

@@ -4,12 +4,27 @@ Catálogo de palos del juego. Cada ficha dice qué dados tira el palo en cada tr
 
 > Este documento se genera con `python3 tools/palos.py`. Para cambiar un palo o un rasgo, edita el script y vuelve a ejecutarlo.
 
-## Elegir los palos del hoyo
+## La bolsa y el draft
 
-- Al empezar cada hoyo, después de revelar el hoyo y su carta de viento, cada jugador elige **4 palos** del catálogo. El putter no cuenta: siempre se lleva.
-- Como se elige después de ver el viento, los rasgos de viento pesan en la decisión: con fuerza 3, el Drive (Expuesto al viento) es arriesgado y la Madera 3 o el Hierro 2 se vuelven atractivos.
-- Solo se puede golpear con los 4 palos elegidos. Desde el búnker valen los que permitan sus reglas (ver [`golpe.md`](golpe.md)). Si no llevas ninguno válido, juegas el más corto de la bolsa solo con golpe y rebote, el golpe baja dos grados y sin rasgos de ventaja.
-- El simulador (`index.html`) tiene el catálogo completo, la bolsa de 4 palos y aplica todos los rasgos salvo Trabajable, que solo cambia el orden de las decisiones en la mesa.
+Cada jugador lleva **4 palos**, más el putter:
+
+- **Drive y Pitching wedge**, que lleva todo el mundo. Son los palos de referencia y no tienen rasgos.
+- **2 palos del draft**, elegidos entre las maderas, los híbridos y los hierros. Son los que tienen rasgos.
+
+Con el Pitching wedge siempre en la bolsa, todos los jugadores tienen un palo corto y un palo válido para salir de cualquier búnker.
+
+### Draft de palos
+
+1. Al empezar la partida se ponen boca arriba las fichas de draft: maderas (salvo el Drive), híbridos y hierros. Hay una ficha de cada palo.
+2. **Primera ronda:** cada jugador elige 1 palo, por turnos. El orden se sortea.
+3. **Segunda ronda:** cada jugador elige otro palo, en orden inverso: quien eligió el último elige ahora el primero.
+4. **Cambio en cada hoyo:** después de revelar el hoyo y su carta de viento, cada jugador puede cambiar 1 de sus 2 palos por uno de los que siguen en la mesa. Empieza quien hizo peor resultado en el hoyo anterior. Así el viento sigue pesando en la elección.
+
+Hay 18 fichas de draft, así que con 6 jugadores (12 elecciones) quedan 6 en la mesa para los cambios.
+
+**Fuera del draft:** Gap wedge, Sand wedge, Lob wedge. Siguen en el catálogo, pero de momento no se juegan.
+
+El simulador (`index.html`) tiene el catálogo completo y esta bolsa, y aplica todos los rasgos salvo Trabajable, que solo cambia el orden de las decisiones en la mesa.
 
 ## Cómo se lee una ficha
 
@@ -51,25 +66,25 @@ Los rasgos tienen nombre y regla fijos: el mismo rasgo significa siempre lo mism
 
 | Rasgo | Tramo | Tipo | Regla | Palos |
 |---|---|---|---|---|
-| **Golpe raso** | Golpe | Ventaja | El viento no afecta al dado de golpe. | Drive, Madera 3, Madera 4, Hierro 1, Hierro 2 |
-| **Potente** | Golpe | Ventaja | Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo. | Drive |
+| **Golpe raso** | Golpe | Ventaja | El viento no afecta al dado de golpe. | Madera 3, Madera 4, Hierro 1, Hierro 2 |
+| **Potente** | Golpe | Ventaja | Si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo. | Híbrido 2 |
 | **Perdón** | Golpe | Ventaja | El golpe fallado solo desvía el primer tramo alto. | Madera 4, Madera 5, Híbrido 4, Híbrido 5, Hierro 7 |
 | **Corta la hierba** | Golpe | Ventaja | Desde el rough no hay −2 al dado de golpe. | Madera 7, Madera 9, Híbrido 2, Híbrido 3, Híbrido 4, Híbrido 5 |
-| **Medio golpe** | Golpe | Ventaja | Antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba. | Pitching wedge, Gap wedge |
+| **Medio golpe** | Golpe | Ventaja | Antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba. | Gap wedge |
 | **Explosión** | Golpe | Ventaja | Desde el búnker no hay golpe pesado. El dado de golpe sí baja un grado. | Sand wedge |
 | **Flop** | Golpe | Ventaja | Antes de tirar, puedes declarar flop: el dado de golpe resta 1 y la bola no rueda (rebote 0). | Lob wedge |
-| **Exigente** | Golpe | Inconveniente | Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2. | Hierro 1, Hierro 2, Hierro 3, Hierro 4, Hierro 5 |
+| **Exigente** | Golpe | Inconveniente | Si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2. | Hierro 2, Hierro 3, Hierro 4, Hierro 5 |
 | **Se engancha en el rough** | Golpe | Inconveniente | Desde el rough, además del −2, el dado de golpe baja un grado. | Madera 3, Madera 4 |
 | **Vuelo penetrante** | Vuelo | Ventaja | Con viento a favor o en contra, el viento cuenta 1 punto de fuerza menos. | Madera 3, Hierro 3 |
 | **Trabajable** | Vuelo | Ventaja | Tiras primero el dado de golpe; después declaras el efecto lateral y tiras el resto. | Hierro 4, Hierro 5, Hierro 6, Hierro 7 |
 | **Dosificable** | Tramos altos | Ventaja | Después de tirar, puedes restar 1 o 2 al último dado alto. | Hierro 8, Gap wedge |
-| **Expuesto al viento** | Tramos altos | Inconveniente | En los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada. | Drive, Madera 9, Sand wedge, Lob wedge |
-| **Efecto** | Rebote | Ventaja | El backspin resta 4 en vez de 3. | Hierro 8, Hierro 9, Pitching wedge, Sand wedge |
+| **Expuesto al viento** | Tramos altos | Inconveniente | En los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada. | Madera 9, Sand wedge, Lob wedge |
+| **Efecto** | Rebote | Ventaja | El backspin resta 4 en vez de 3. | Hierro 8, Hierro 9, Sand wedge |
 | **Retroceso** | Rebote | Ventaja | El backspin resta 5 en vez de 3. Si el rebote queda en negativo, la bola retrocede esos puntos. | Lob wedge |
-| **Rodada** | Rebote | Ventaja | Si la bola cae en calle, +2 al rebote. | Híbrido 2, Hierro 1 |
+| **Rodada** | Rebote | Ventaja | Si la bola cae en calle, +2 al rebote. | Hierro 1 |
 | **Cae suave** | Rebote | Ventaja | Si la bola cae en el green, el rebote cuenta la mitad, redondeando hacia abajo. | Madera 5, Madera 7, Madera 9, Híbrido 5, Hierro 9 |
 | **Sin backspin** | Rebote | Inconveniente | No se puede declarar backspin. | Híbrido 2, Híbrido 3 |
-| **Solo desde el tee** | Palo | Restricción | Fuera del tee, el dado de golpe baja un grado. | Drive |
+| **Solo desde el tee** | Palo | Restricción | Fuera del tee, el dado de golpe baja un grado. | Hierro 1 |
 
 **Tramos altos** son los de vuelo y, en los palos de 2 dados (wedges), también el de golpe.
 
@@ -83,16 +98,12 @@ Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo
 
 #### Drive
 
-*El más largo, pero solo rinde desde el tee y sufre con el viento.*
+*El más largo. Lo llevan todos los jugadores y no tiene rasgos.*
 
 | Golpe | Vuelo | Vuelo | Rebote | Distancia |
 |---|---|---|---|---|
 | Rojo, violeta fuerte | Rojo, amarillo | Rojo, amarillo | Verde | 266–281 m (76–80 cm) |
 
-- **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
-- **Potente** (ventaja): si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo.
-- **Expuesto al viento** (inconveniente): en los tramos altos, el viento cuenta 1 punto de fuerza más (máximo 3). Sin viento no cambia nada.
-- **Solo desde el tee** (restricción): fuera del tee, el dado de golpe baja un grado.
 
 #### Madera 3
 
@@ -158,14 +169,14 @@ Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mu
 
 #### Híbrido 2
 
-*Sale raso del rough y corre mucho por la calle.*
+*Pegada máxima desde cualquier sitio, también desde el rough.*
 
 | Golpe | Vuelo | Rebote | Distancia |
 |---|---|---|---|
 | Violeta fuerte | Rojo, violeta fuerte | Verde, azul | 201–216 m (57–62 cm) |
 
 - **Corta la hierba** (ventaja): desde el rough no hay −2 al dado de golpe.
-- **Rodada** (ventaja): si la bola cae en calle, +2 al rebote.
+- **Potente** (ventaja): si el dado de golpe saca su cara más alta, +1 a cada dado de vuelo.
 - **Sin backspin** (inconveniente): no se puede declarar backspin.
 
 #### Híbrido 3
@@ -208,7 +219,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 #### Hierro 1
 
-*Hierro de salida: bola rasa que corre mucho. Solo para manos expertas.*
+*Hierro de salida: bola rasa que corre mucho, pero solo rinde desde el tee.*
 
 | Golpe | Vuelo | Rebote | Distancia |
 |---|---|---|---|
@@ -216,7 +227,7 @@ Tres dados. Los largos (1–4) son exigentes; los medios (5–7) permiten trabaj
 
 - **Golpe raso** (ventaja): el viento no afecta al dado de golpe.
 - **Rodada** (ventaja): si la bola cae en calle, +2 al rebote.
-- **Exigente** (inconveniente): si el dado de golpe saca su cara más baja, además del golpe fallado, el primer dado de vuelo resta 2.
+- **Solo desde el tee** (restricción): fuera del tee, el dado de golpe baja un grado.
 
 #### Hierro 2
 
@@ -311,14 +322,12 @@ Dos dados: no hay tramo de vuelo, así que el dado de golpe cuenta como alto. Pa
 
 #### Pitching wedge
 
-*Aproximaciones de media distancia, con golpe completo o medio.*
+*Aproximaciones de media distancia. Lo llevan todos los jugadores y no tiene rasgos.*
 
 | Golpe | Rebote | Distancia |
 |---|---|---|
 | Blanco, verde | Azul, violeta | 79–111 m (23–32 cm) |
 
-- **Medio golpe** (ventaja): antes de tirar, puedes declarar que el dado de golpe cuenta la mitad, redondeando hacia arriba.
-- **Efecto** (ventaja): el backspin resta 4 en vez de 3.
 
 #### Gap wedge
 
@@ -361,7 +370,7 @@ Los palos largos tienen más inconvenientes, porque ya ganan en distancia. Los c
 
 | Palo | Ventajas | Inconvenientes y restricciones |
 |---|---|---|
-| Drive | 2 | 2 |
+| Drive | 0 | 0 |
 | Madera 3 | 2 | 1 |
 | Madera 4 | 2 | 1 |
 | Madera 5 | 2 | 0 |
@@ -380,7 +389,7 @@ Los palos largos tienen más inconvenientes, porque ya ganan en distancia. Los c
 | Hierro 7 | 2 | 0 |
 | Hierro 8 | 2 | 0 |
 | Hierro 9 | 2 | 0 |
-| Pitching wedge | 2 | 0 |
+| Pitching wedge | 0 | 0 |
 | Gap wedge | 2 | 0 |
 | Sand wedge | 2 | 1 |
 | Lob wedge | 2 | 1 |
@@ -391,6 +400,6 @@ Existen otros palos poco habituales que no se han incluido: maderas 11 y superio
 
 ## Pendiente
 
-- **Bolsa sin palos cortos:** con 4 palos se puede llegar cerca del green sin ningún palo que haga menos de 100 m, y entonces la bola se pasa una y otra vez. Falta decidir si hace falta una regla (por ejemplo, golpe a media potencia con cualquier palo) o si es parte del riesgo al elegir la bolsa.
+- Decidir qué hacer con Gap wedge, Sand wedge y Lob wedge, que ahora quedan fuera del draft.
 - Medir con el simulador cuánto vale cada rasgo y equilibrar los palos.
 - El hueco entre el Hierro 9 (121 m de media) y el Pitching wedge (95 m) es el mayor de la escalera.

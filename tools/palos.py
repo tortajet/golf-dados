@@ -47,6 +47,10 @@ RASGOS = {
     'solo_tee': ('Solo desde el tee', 'palo', 'restriccion', 'Fuera del tee, el dado de golpe baja un grado.'),
 }
 
+FIJOS = ['drive', 'pitching']          # siempre en la bolsa de todos los jugadores
+DRAFT_FAMILIAS = ['madera', 'hibrido', 'hierro']
+POR_DRAFT = 2
+
 FAMILIAS = [
     ('madera', 'Maderas', 'Cuatro dados: golpe, dos de vuelo y rebote. Las más largas. Las de número bajo salen rasas; las de número alto vuelan más alto y caen más suave.'),
     ('hibrido', 'Híbridos', 'Tres dados. Entre madera y hierro: casi la distancia de un hierro largo, pero mucho más fáciles desde el rough.'),
@@ -56,17 +60,17 @@ FAMILIAS = [
 
 # id, nombre, familia, papel, tramos ('golpe|vuelo...|rebote' con colores abreviados), rasgos
 PALOS = [
-    ('drive', 'Drive', 'madera', 'El más largo, pero solo rinde desde el tee y sufre con el viento.', 'R F|R Am|R Am|Ve', ['golpe_raso', 'potente', 'expuesto', 'solo_tee']),
+    ('drive', 'Drive', 'madera', 'El más largo. Lo llevan todos los jugadores y no tiene rasgos.', 'R F|R Am|R Am|Ve', []),
     ('madera3', 'Madera 3', 'madera', 'Casi tan larga como el drive y más estable con viento, también desde la calle.', 'R Am|Am B|Am B|Ve A', ['golpe_raso', 'penetrante', 'se_engancha']),
     ('madera4', 'Madera 4', 'madera', 'Algo más corta que la 3 y más fácil de pegar desde la calle.', 'Am B|Am B|B|Ve A', ['golpe_raso', 'perdon', 'se_engancha']),
     ('madera5', 'Madera 5', 'madera', 'La madera fácil: perdona el mal contacto y llega al green de un par 5.', 'Am B|B|B Ve|Ve A', ['perdon', 'cae_suave']),
     ('madera7', 'Madera 7', 'madera', 'Bola alta y suave que sale bien del rough.', 'B|B Ve|B Ve|A Ve', ['corta_hierba', 'cae_suave']),
     ('madera9', 'Madera 9', 'madera', 'La más alta de las maderas: sale del rough y frena, pero el viento la mueve.', 'B Ve|B Ve|Ve|A', ['corta_hierba', 'cae_suave', 'expuesto']),
-    ('hibrido2', 'Híbrido 2', 'hibrido', 'Sale raso del rough y corre mucho por la calle.', 'F|R F|Ve A', ['corta_hierba', 'rodada', 'sin_backspin']),
+    ('hibrido2', 'Híbrido 2', 'hibrido', 'Pegada máxima desde cualquier sitio, también desde el rough.', 'F|R F|Ve A', ['corta_hierba', 'potente', 'sin_backspin']),
     ('hibrido3', 'Híbrido 3', 'hibrido', 'El comodín para salir lejos del rough.', 'R F|R Am|Ve A', ['corta_hierba', 'sin_backspin']),
     ('hibrido4', 'Híbrido 4', 'hibrido', 'Sustituye a los hierros largos: misma distancia, mucho más fácil.', 'R Am|Am B|Ve A', ['corta_hierba', 'perdon']),
     ('hibrido5', 'Híbrido 5', 'hibrido', 'El híbrido más alto: perdona, sale del rough y para en el green.', 'Am B|B Ve|A', ['corta_hierba', 'perdon', 'cae_suave']),
-    ('hierro1', 'Hierro 1', 'hierro', 'Hierro de salida: bola rasa que corre mucho. Solo para manos expertas.', 'R F|R Am|B Ve', ['golpe_raso', 'rodada', 'exigente']),
+    ('hierro1', 'Hierro 1', 'hierro', 'Hierro de salida: bola rasa que corre mucho, pero solo rinde desde el tee.', 'R F|R Am|B Ve', ['golpe_raso', 'rodada', 'solo_tee']),
     ('hierro2', 'Hierro 2', 'hierro', 'Bola baja que no sufre con el viento, pero castiga el mal contacto.', 'R F|Am|A Ve', ['golpe_raso', 'exigente']),
     ('hierro3', 'Hierro 3', 'hierro', 'Trayectoria baja y estable con viento a favor o en contra.', 'R Am|Am B|A', ['penetrante', 'exigente']),
     ('hierro4', 'Hierro 4', 'hierro', 'El hierro largo más manejable: permite trabajar la curva.', 'R Am|B|A Vi', ['trabajable', 'exigente']),
@@ -75,7 +79,7 @@ PALOS = [
     ('hierro7', 'Hierro 7', 'hierro', 'El más versátil: curva a voluntad y perdona el mal contacto.', 'B Ve|Ve|A Vi', ['trabajable', 'perdon']),
     ('hierro8', 'Hierro 8', 'hierro', 'Para atacar el green: se ajusta la distancia y la bola frena.', 'B Ve|Ve A|Vi', ['dosificable', 'efecto']),
     ('hierro9', 'Hierro 9', 'hierro', 'Aproximación corta con hierro: la bola frena y se queda en el green.', 'Ve A|A|Vi', ['efecto', 'cae_suave']),
-    ('pitching', 'Pitching wedge', 'wedge', 'Aproximaciones de media distancia, con golpe completo o medio.', 'B Ve|A Vi', ['medio_golpe', 'efecto']),
+    ('pitching', 'Pitching wedge', 'wedge', 'Aproximaciones de media distancia. Lo llevan todos los jugadores y no tiene rasgos.', 'B Ve|A Vi', []),
     ('gap', 'Gap wedge', 'wedge', 'Cubre el hueco entre el pitching y el sand: distancia a medida.', 'Ve A|A Vi', ['dosificable', 'medio_golpe']),
     ('sand', 'Sand wedge', 'wedge', 'Saca la bola del búnker y la frena, pero vuela alta.', 'A Vi|Vi', ['explosion', 'efecto', 'expuesto']),
     ('lob', 'Lob wedge', 'wedge', 'Golpes muy cortos y altos que caen muertos o incluso retroceden.', 'Vi|Vi', ['flop', 'retroceso', 'expuesto']),
@@ -103,13 +107,14 @@ def construir():
             'tramos': [{'tramo': t, 'dados': g} for t, g in zip(roles, grupos)],
             'rasgos': rasgos,
             'distancia': {'m': [round(lo * 7), round(hi * 7)], 'cm': [round(lo * 2), round(hi * 2)]},
+            'bolsa': 'fijo' if pid in FIJOS else 'draft' if fam in DRAFT_FAMILIAS else 'fuera',
         })
     usados = {r for p in palos for r in p['rasgos']}
     assert usados == set(RASGOS), set(RASGOS) ^ usados
     return {
         'version': 2,
-        'notas': 'Catálogo de palos. Cada jugador lleva 4 palos por hoyo, más el putter. Distancia: media con la combinación de dados más corta y la más larga que permite el palo, cayendo en calle, sin viento ni efecto ni rasgos. Generado con tools/palos.py.',
-        'por_hoyo': 4,
+        'notas': 'Catálogo de palos. Cada jugador lleva Drive y Pitching wedge fijos, 2 palos del draft (maderas, híbridos y hierros) y el putter. Distancia: media con la combinación de dados más corta y la más larga que permite el palo, cayendo en calle, sin viento ni efecto ni rasgos. Generado con tools/palos.py.',
+        'bolsa': {'fijos': FIJOS, 'draft': POR_DRAFT, 'familias_draft': DRAFT_FAMILIAS},
         'familias': [{'id': f, 'nombre': n, 'descripcion': d} for f, n, d in FAMILIAS],
         'rasgos': {k: {'nombre': n, 'tramo': t, 'tipo': ti, 'efecto': e} for k, (n, t, ti, e) in RASGOS.items()},
         'palos': palos,
@@ -132,11 +137,22 @@ def markdown(cat):
     w('# Palos\n')
     w('Catálogo de palos del juego. Cada ficha dice qué dados tira el palo en cada tramo y sus **rasgos**, las peculiaridades que lo distinguen de los demás. Los datos también están en [`palos.json`](palos.json), y las fichas para imprimir en [`fichas.html`](https://tortajet.github.io/golf-dados/fichas.html).\n')
     w('> Este documento se genera con `python3 tools/palos.py`. Para cambiar un palo o un rasgo, edita el script y vuelve a ejecutarlo.\n')
-    w('## Elegir los palos del hoyo\n')
-    w('- Al empezar cada hoyo, después de revelar el hoyo y su carta de viento, cada jugador elige **4 palos** del catálogo. El putter no cuenta: siempre se lleva.')
-    w('- Como se elige después de ver el viento, los rasgos de viento pesan en la decisión: con fuerza 3, el Drive (Expuesto al viento) es arriesgado y la Madera 3 o el Hierro 2 se vuelven atractivos.')
-    w('- Solo se puede golpear con los 4 palos elegidos. Desde el búnker valen los que permitan sus reglas (ver [`golpe.md`](golpe.md)). Si no llevas ninguno válido, juegas el más corto de la bolsa solo con golpe y rebote, el golpe baja dos grados y sin rasgos de ventaja.')
-    w('- El simulador (`index.html`) tiene el catálogo completo, la bolsa de 4 palos y aplica todos los rasgos salvo Trabajable, que solo cambia el orden de las decisiones en la mesa.\n')
+    w('## La bolsa y el draft\n')
+    w('Cada jugador lleva **4 palos**, más el putter:\n')
+    w('- **Drive y Pitching wedge**, que lleva todo el mundo. Son los palos de referencia y no tienen rasgos.')
+    w('- **2 palos del draft**, elegidos entre las maderas, los híbridos y los hierros. Son los que tienen rasgos.\n')
+    w('Con el Pitching wedge siempre en la bolsa, todos los jugadores tienen un palo corto y un palo válido para salir de cualquier búnker.\n')
+    w('### Draft de palos\n')
+    w('1. Al empezar la partida se ponen boca arriba las fichas de draft: maderas (salvo el Drive), híbridos y hierros. Hay una ficha de cada palo.')
+    w('2. **Primera ronda:** cada jugador elige 1 palo, por turnos. El orden se sortea.')
+    w('3. **Segunda ronda:** cada jugador elige otro palo, en orden inverso: quien eligió el último elige ahora el primero.')
+    w('4. **Cambio en cada hoyo:** después de revelar el hoyo y su carta de viento, cada jugador puede cambiar 1 de sus 2 palos por uno de los que siguen en la mesa. Empieza quien hizo peor resultado en el hoyo anterior. Así el viento sigue pesando en la elección.\n')
+    n = sum(p['bolsa'] == 'draft' for p in cat['palos'])
+    w(f'Hay {n} fichas de draft, así que con 6 jugadores (12 elecciones) quedan {n - 12} en la mesa para los cambios.\n')
+    fuera = [p['nombre'] for p in cat['palos'] if p['bolsa'] == 'fuera']
+    if fuera:
+        w(f"**Fuera del draft:** {', '.join(fuera)}. Siguen en el catálogo, pero de momento no se juegan.\n")
+    w('El simulador (`index.html`) tiene el catálogo completo y esta bolsa, y aplica todos los rasgos salvo Trabajable, que solo cambia el orden de las decisiones en la mesa.\n')
     w('## Cómo se lee una ficha\n')
     w('- **Tramos:** un dado por tramo, en orden: golpe, vuelo (si lo hay) y rebote, con los colores permitidos en cada uno.')
     w('- **Rasgos:** reglas propias del palo. Cada rasgo dice a qué tramo afecta y si es una ventaja, un inconveniente o una restricción.')
@@ -188,7 +204,7 @@ def markdown(cat):
     w('## Fuera del catálogo\n')
     w('Existen otros palos poco habituales que no se han incluido: maderas 11 y superiores, mini driver, híbrido 6, chipper y wedges de más de 60°. El putter no tiene ficha: se usa siempre en el green (ver [`green.md`](green.md)).\n')
     w('## Pendiente\n')
-    w('- **Bolsa sin palos cortos:** con 4 palos se puede llegar cerca del green sin ningún palo que haga menos de 100 m, y entonces la bola se pasa una y otra vez. Falta decidir si hace falta una regla (por ejemplo, golpe a media potencia con cualquier palo) o si es parte del riesgo al elegir la bolsa.')
+    w('- Decidir qué hacer con Gap wedge, Sand wedge y Lob wedge, que ahora quedan fuera del draft.')
     w('- Medir con el simulador cuánto vale cada rasgo y equilibrar los palos.')
     w('- El hueco entre el Hierro 9 (121 m de media) y el Pitching wedge (95 m) es el mayor de la escalera.')
     return '\n'.join(o) + '\n'
